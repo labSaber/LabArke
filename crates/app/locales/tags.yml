@@ -1,0 +1,140 @@
+_version: 2
+
+tag.word:
+  en: "tag"
+  zh-CN: "标签"
+tag.between:
+  en: ", "
+  zh-CN: "、"
+tag.on_item:
+  en: "Tags: %{tags}"
+  zh-CN: "标签：%{tags}"
+tag.holds_named:
+  en: "%{count} “%{tag}” inside"
+  zh-CN: "里面有 %{count} 个“%{tag}”"
+tag.holds:
+  en: "%{count} inside"
+  zh-CN: "内有 %{count} 个"
+
+# ─── Colors (the others are `accent.*`)
+tag.color:
+  en: "Color"
+  zh-CN: "颜色"
+tag.orange:
+  en: "Orange"
+  zh-CN: "橙色"
+tag.yellow:
+  en: "Yellow"
+  zh-CN: "黄色"
+tag.gray:
+  en: "Gray"
+  zh-CN: "灰色"
+
+# ─── The list of tags
+tag.list:
+  en: "Tags"
+  zh-CN: "标签"
+tag.find:
+  en: "Find or add a tag"
+  zh-CN: "查找或新建标签"
+tag.empty:
+  en: "Type a few letters to make a tag"
+  zh-CN: "打几个字就能创建"
+tag.make:
+  en: "Create “%{name}”"
+  zh-CN: "创建“%{name}”"
+tag.made:
+  en: "Created “%{name}”"
+  zh-CN: "已创建“%{name}”"
+tag.taken:
+  en: "There is already a tag called “%{name}”"
+  zh-CN: "已经有叫“%{name}”的标签"
+tag.name:
+  en: "Tag name"
+  zh-CN: "标签名称"
+tag.edit:
+  en: "Edit tag"
+  zh-CN: "编辑标签"
+tag.delete:
+  en: "Delete"
+  zh-CN: "删除"
+tag.delete_on_one:
+  en: "Delete (on %{count} item)"
+  zh-CN: "删除（贴了 %{count} 个）"
+tag.delete_on_other:
+  en: "Delete (on %{count} items)"
+  zh-CN: "删除（贴了 %{count} 个）"
+tag.deleted:
+  en: "Deleted the tag “%{name}”"
+  zh-CN: "已删除标签“%{name}”"
+tag.show_names:
+  en: "Show names"
+  zh-CN: "显示文字"
+tag.pinned:
+  en: "Kept highlighted"
+  zh-CN: "已固定高亮"
+tag.matches_one:
+  en: "%{count} match"
+  zh-CN: "%{count} 个符合"
+tag.matches_other:
+  en: "%{count} matches"
+  zh-CN: "%{count} 个符合"
+tag.several_one:
+  en: "%{count} tag"
+  zh-CN: "%{count} 个标签"
+tag.several_other:
+  en: "%{count} tags"
+  zh-CN: "%{count} 个标签"
+tag.list_all_one:
+  en: "List it"
+  zh-CN: "列出全部 %{count} 个"
+tag.list_all_other:
+  en: "List all %{count}"
+  zh-CN: "列出全部 %{count} 个"
+tag.unpin:
+  en: "Stop highlighting %{tag}"
+  zh-CN: "不再高亮 %{tag}"
+
+# ─── Putting tags on items
+tag.add:
+  en: "Add tag"
+  zh-CN: "贴上标签"
+# Read out after a tag's name in the menu when the items already have it.
+tag.has:
+  en: "Added"
+  zh-CN: "已贴上"
+tag.stick:
+  en: "Tag one item after another"
+  zh-CN: "连续贴"
+tag.sticking:
+  en: "Tagging with “%{tag}” · Esc ends"
+  zh-CN: "正在贴“%{tag}”· Esc 结束"
+tag.stuck_one:
+  en: "“%{tag}”: %{count} item"
+  zh-CN: "“%{tag}”贴了 %{count} 个"
+tag.stuck_other:
+  en: "“%{tag}”: %{count} items"
+  zh-CN: "“%{tag}”贴了 %{count} 个"
+tag.unstuck_one:
+  en: "“%{tag}” removed from %{count} item"
+  zh-CN: "“%{tag}”从 %{count} 个项目去掉了"
+tag.unstuck_other:
+  en: "“%{tag}” removed from %{count} items"
+  zh-CN: "“%{tag}”从 %{count} 个项目去掉了"
+tag.not_here:
+  en: "Items here can't have tags"
+  zh-CN: "这里的项目不能贴标签"
+
+# ─── Turning them off and on
+tag.turn_off:
+  en: "Turn off tags"
+  zh-CN: "关闭标签功能"
+tag.turn_on:
+  en: "Turn on tags"
+  zh-CN: "开启标签功能"
+tag.turned_off:
+  en: "Tags are off. Right-click the row at the bottom to turn them on again"
+  zh-CN: "标签已关闭。在底部这一行点右键可以再打开"
+tag.setting_desc:
+  en: "Colored marks on files and folders that you can find them by"
+  zh-CN: "在文件和文件夹上贴彩色标记，之后用它来找"

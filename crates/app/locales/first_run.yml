@@ -1,38 +1,18 @@
 _version: 2
-# UI text: getting started and staying current (onboarding, the welcome page, What's new,
-# updates). The UI text is split by topic over the files of this folder; rust-i18n reads them all.
-# To add a language, run `cargo xtask i18n add <code>`: it adds the language to
-# crates/lang and writes the texts to translate.
-# %{name} is substituted; %USERPROFILE% (no braces) is left as is.
 
 start.too_old:
   en: "This version of Windows is too old for Arke. It needs Windows 10 version 1809, Windows Server 2019 or later."
   zh-CN: "此 Windows 版本太旧，无法运行 Arke。需要 Windows 10 1809、Windows Server 2019 或更新的版本。"
-welcome.later_hint:
-  en: "You can change these later in Settings › General and Settings › Integration"
-  zh-CN: "之后可以在 设置 › 常规 和 设置 › 集成 中更改"
-# ─── Welcome page sections (first run, Settings > About, command palette)
 onboarding.welcome:
   en: "Welcome to Arke"
   zh-CN: "欢迎使用 Arke"
-onboarding.source_title:
-  en: "Where are you coming from?"
-  zh-CN: "你之前用哪个文件管理器？"
-onboarding.source_desc:
-  en: "Arke can work the way you're used to. Everything can be changed later in Settings."
-  zh-CN: "Arke 可以按你习惯的方式工作。之后都能在设置中更改。"
+
+
 onboarding.from_explorer:
   en: "Windows File Explorer"
   zh-CN: "Windows 文件资源管理器"
-onboarding.changes:
-  en: "Get started changes:"
-  zh-CN: "点击“开始使用”后会更改："
-onboarding.no_changes:
-  en: "Arke already works this way."
-  zh-CN: "Arke 已经是这样设置的。"
-onboarding.column:
-  en: "%{name} column"
-  zh-CN: "“%{name}”列"
+
+
 onboarding.on:
   en: "On"
   zh-CN: "开启"
@@ -40,17 +20,15 @@ onboarding.off:
   en: "Off"
   zh-CN: "关闭"
 onboarding.look_title:
-  en: "Pick a look"
-  zh-CN: "选择外观"
+  en: "Pick a look you like"
+  zh-CN: "选个喜欢的样子"
 onboarding.look_desc:
-  en: "Changes show right away."
-  zh-CN: "选择后立即生效。"
+  en: "It applies right away, to this page too."
+  zh-CN: "选了马上生效，整页也会跟着换。"
 onboarding.connect_title:
   en: "Open folders in Arke?"
   zh-CN: "要用 Arke 打开文件夹吗？"
-onboarding.connect_desc:
-  en: "Choose how much of File Explorer's work Arke takes on."
-  zh-CN: "选择让 Arke 接手多少文件资源管理器的工作。"
+
 onboarding.takeover_off:
   en: "Keep File Explorer"
   zh-CN: "继续使用文件资源管理器"
@@ -70,45 +48,14 @@ onboarding.takeover_all:
   zh-CN: "包括 Win+E"
 onboarding.takeover_all_desc:
   en: "Win+E and the File Explorer icon open Arke too"
-  zh-CN: "Win+E 和文件资源管理器图标也打开 Arke"
-onboarding.registry_note:
-  en: "Arke registers itself for your account only, under HKEY_CURRENT_USER\\Software\\Classes. Turning it off puts back exactly what was there."
-  zh-CN: "Arke 只为你的账户注册，位置在 HKEY_CURRENT_USER\\Software\\Classes。关闭时会原样还原。"
-onboarding.registry_none:
-  en: "Nothing changes in Windows."
-  zh-CN: "不会更改 Windows 的任何设置。"
+  zh-CN: "Win+E 和任务栏的文件资源管理器也打开 Arke"
+
+
 onboarding.background_needed:
   en: "Needed to open folders in Arke"
   zh-CN: "用 Arke 打开文件夹时必须开启"
-onboarding.pins_title:
-  en: "Bring your Quick access folders"
-  zh-CN: "导入快速访问中的文件夹"
-onboarding.pins_desc:
-  en: "Folders pinned in File Explorer, added to your favorites. File Explorer stays as it is."
-  zh-CN: "把文件资源管理器中固定的文件夹添加到收藏夹。文件资源管理器不会被改动。"
-onboarding.pins_reading:
-  en: "Reading Quick access…"
-  zh-CN: "正在读取快速访问…"
-onboarding.pins_failed:
-  en: "File Explorer's Quick access couldn't be read."
-  zh-CN: "无法读取文件资源管理器的快速访问。"
-# The same section on Linux: the folders bookmarked in the file manager (GTK's bookmarks, shared by
-# GNOME Files, Caja, Nemo and Thunar).
-onboarding.pins_title_linux:
-  en: "Bring your bookmarked folders"
-  zh-CN: "导入书签中的文件夹"
-onboarding.pins_desc_linux:
-  en: "Folders bookmarked in your file manager, added to your favorites. The file manager stays as it is."
-  zh-CN: "把文件管理器书签中的文件夹添加到收藏夹。文件管理器不会被改动。"
-onboarding.pins_reading_linux:
-  en: "Reading bookmarks…"
-  zh-CN: "正在读取书签…"
-onboarding.pins_failed_linux:
-  en: "The file manager's bookmarks couldn't be read."
-  zh-CN: "无法读取文件管理器的书签。"
-onboarding.pins_none:
-  en: "Everything pinned there is already in your favorites."
-  zh-CN: "那里固定的文件夹都已经在收藏夹中了。"
+
+
 onboarding.settings_title:
   en: "Welcome page"
   zh-CN: "欢迎页"
@@ -120,77 +67,109 @@ onboarding.settings_open:
   zh-CN: "重新打开"
 # ─── Welcome page (first run's first tab; `onboarding.*` above are its sections)
 welcome.lead:
-  en: "Already set the way most people like it: press Get started. You can change any of it later in Settings."
-  zh-CN: "已经按多数人的习惯选好了，点“开始使用”就好。之后都能在“设置”里改。"
+  en: "Pick the way you like to work; the picture follows."
+  zh-CN: "先选一个你习惯的用法，预览会跟着变。"
 welcome.start:
   en: "Get started"
   zh-CN: "开始使用"
-welcome.customize:
-  en: "Customize"
-  zh-CN: "自定义"
-welcome.sum_source:
-  en: "Coming from"
-  zh-CN: "之前用的工具"
+welcome.step_habits:
+  en: "Habits"
+  zh-CN: "习惯"
+welcome.step_know:
+  en: "Get to know Arke"
+  zh-CN: "认识 Arke"
+welcome.next:
+  en: "Next"
+  zh-CN: "下一步"
+welcome.back:
+  en: "Back"
+  zh-CN: "上一步"
+welcome.skip:
+  en: "Start right away"
+  zh-CN: "直接开始使用"
+welcome.source_arke_desc:
+  en: "Tabs in the sidebar, dates like “Today” and “Yesterday”"
+  zh-CN: "标签页在侧边栏，日期写“今天”“昨天”"
+welcome.source_explorer_desc:
+  en: "Tabs on top, dates in full"
+  zh-CN: "标签页在顶部，日期写完整"
+welcome.source_commander_desc:
+  en: "Columns for the extension and the attributes, and dragging copies"
+  zh-CN: "扩展名、属性各占一列，拖动默认是复制"
+welcome.source_opus_desc:
+  en: "Tabs on top, folders always first"
+  zh-CN: "标签页在顶部，文件夹始终排在最前"
+welcome.source_finder_desc:
+  en: "Large icons, folders mixed with files"
+  zh-CN: "大图标，文件夹和文件混着排"
+welcome.source_now:
+  en: "Keep my settings"
+  zh-CN: "保持现在的设置"
+welcome.connect_lead:
+  en: "You can change it later in Settings; turning it off puts everything back."
+  zh-CN: "之后能在设置里改，关掉就恢复原样。"
+welcome.know_lead:
+  en: "The things you'll use most. This page can be opened again any time."
+  zh-CN: "先看几样最常用的，这一页之后随时能再打开。"
+welcome.background_faster:
+  en: "Opens faster next time"
+  zh-CN: "下次打开更快"
+welcome.demo_explorer:
+  en: "File Explorer"
+  zh-CN: "文件资源管理器"
+welcome.demo_browser:
+  en: "Browser"
+  zh-CN: "浏览器"
+welcome.demo_downloaded:
+  en: "Download complete"
+  zh-CN: "下载完成"
+welcome.demo_show:
+  en: "Show in folder"
+  zh-CN: "在文件夹中显示"
+welcome.know_search:
+  en: "Search the whole computer"
+  zh-CN: "搜索整台电脑"
+welcome.know_search_text:
+  en: "Press %{keys} and type a few letters. No need to know which folder it's in."
+  zh-CN: "按 %{keys} 打几个字，不用先找到它在哪个文件夹。"
+welcome.know_split:
+  en: "Two folders side by side"
+  zh-CN: "两个文件夹并排"
+welcome.know_split_text:
+  en: "Drag a tab to the right half to compare folders, and drag files straight across."
+  zh-CN: "把标签页拖到右半边，就能对照着看、直接拖过去。"
+welcome.know_tags_text:
+  en: "Drag a tag from the lower right onto a file. It stays when the file is moved or renamed."
+  zh-CN: "从右下角把标签拖到文件上，移动或改名后都还在。"
+welcome.know_workspaces_text:
+  en: "A set of tabs kept as one icon. Click to switch to another set."
+  zh-CN: "一组标签页存成一个图标，点一下就换一组。"
+welcome.know_shelf_text:
+  en: "Collect files from different folders, then drop them all where they belong."
+  zh-CN: "从不同文件夹收集文件，到了目的地一次放下。"
+welcome.know_menu:
+  en: "Your own right-click menu"
+  zh-CN: "自己的右键菜单"
+welcome.know_menu_text:
+  en: "Add your own programs and scripts, and put everything in the order you like."
+  zh-CN: "加上自己的程序或脚本，顺序也能自己排。"
+
+
 welcome.sum_look:
   en: "Look"
   zh-CN: "外观"
 welcome.sum_connect:
   en: "Opening folders"
   zh-CN: "打开文件夹"
-welcome.sum_pins:
-  en: "Quick access"
-  zh-CN: "快速访问"
+
 welcome.source_arke:
-  en: "Arke as it is"
-  zh-CN: "保持 Arke 的设置"
+  en: "Arke's own way"
+  zh-CN: "Arke 原本的样子"
 welcome.source_keep:
   en: "Arke's settings stay as they are."
   zh-CN: "Arke 的设置保持不变。"
-welcome.source_sub_one:
-  en: "1 setting is set the way it works there"
-  zh-CN: "%{count} 项设置改为那边的习惯"
-welcome.source_sub_other:
-  en: "%{count} settings are set the way it works there"
-  zh-CN: "%{count} 项设置改为那边的习惯"
-welcome.pins_nothing:
-  en: "No folders to bring in"
-  zh-CN: "没有要导入的文件夹"
-welcome.pins_value_one:
-  en: "Bring 1 pinned folder to your favorites"
-  zh-CN: "导入 %{count} 个固定的文件夹到收藏夹"
-welcome.pins_value_other:
-  en: "Bring %{count} pinned folders to your favorites"
-  zh-CN: "导入 %{count} 个固定的文件夹到收藏夹"
-welcome.pins_sub:
-  en: "%{names}. File Explorer stays as it is."
-  zh-CN: "%{names}；文件资源管理器不会被改动。"
-welcome.pins_sub_linux:
-  en: "%{names}. The file manager stays as it is."
-  zh-CN: "%{names}；文件管理器不会被改动。"
-welcome.sum_pins_linux:
-  en: "Bookmarks"
-  zh-CN: "书签"
-welcome.will_title:
-  en: "Get started will:"
-  zh-CN: "点击“开始使用”会："
-welcome.will_nothing:
-  en: "Get started changes nothing: every setting stays as it is."
-  zh-CN: "点击“开始使用”不会更改任何设置。"
-welcome.will_preset_one:
-  en: "Set 1 setting the way %{program} works"
-  zh-CN: "把 %{count} 项设置改为 %{program} 的习惯"
-welcome.will_preset_other:
-  en: "Set %{count} settings the way %{program} works"
-  zh-CN: "把 %{count} 项设置改为 %{program} 的习惯"
-welcome.will_setting:
-  en: "%{name}: %{value}"
-  zh-CN: "%{name}：%{value}"
-welcome.will_pins_one:
-  en: "Add 1 folder to your favorites"
-  zh-CN: "把 %{count} 个文件夹添加到收藏夹"
-welcome.will_pins_other:
-  en: "Add %{count} folders to your favorites"
-  zh-CN: "把 %{count} 个文件夹添加到收藏夹"
+
+
 welcome.tip:
   en: "You can open the welcome page again in Settings › About."
   zh-CN: "之后可以在 设置 › 关于 重新打开欢迎页。"

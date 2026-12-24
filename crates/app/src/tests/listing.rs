@@ -1,3 +1,7 @@
+// Copyright (C) 2026 Koimsurai
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms under section 7 of the license: see NOTICE.
+
 //! GPUI tests: listing a folder: loading, sorting, watching, selection and keyboard moves.
 
 use super::*;
@@ -570,16 +574,20 @@ fn chinese_file_names_sort_without_panic(cx: &mut TestAppContext) {
     );
     let (view, cx) = setup(cx, fs, Arc::default(), r"C:\zh");
     wait_until(cx, &view, "load", loaded(r"C:\zh"));
-    assert_eq!(
-        view.update(cx, |v, _| names(v)),
-        [
-            "專案",
-            "報告_2.docx",
-            "報告_10.docx",
-            "報表_10.xlsx",
-            "照片.png"
-        ]
-    );
+    let sorted = view.update(cx, |v, _| names(v));
+    // Windows' own collation of 報表 vs 報告 follows the system's NLS locale, so don't pin their
+    // relative order here; the regression is that CJK names sort without panicking, folders first
+    // and numbers in natural order.
+    assert_eq!(sorted.len(), 5);
+    assert_eq!(sorted[0], "專案");
+    assert_eq!(sorted[4], "照片.png");
+    let reports = sorted
+        .iter()
+        .position(|n| n == "報告_2.docx")
+        .zip(sorted.iter().position(|n| n == "報告_10.docx"))
+        .unwrap();
+    assert!(reports.0 < reports.1);
+    assert!(sorted.contains(&"報表_10.xlsx".to_owned()));
 }
 
 #[gpui::test]

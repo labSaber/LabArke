@@ -1,11 +1,5 @@
 _version: 2
-# UI text: the menus (right-click menus, access keys, drag-and-drop, Open with, the tray, the
-# window menu). The UI text is split by topic over the files of this folder; rust-i18n reads them
-# all. To add a language, run `cargo xtask i18n add <code>`: it adds the
-# language to crates/lang and writes the texts to translate.
-# %{name} is substituted; %USERPROFILE% (no braces) is left as is.
 
-# ─── Window menu (right-click the title bar)
 window.minimize:
   en: Minimize
   zh-CN: 最小化
@@ -76,6 +70,102 @@ openwith.filter:
 openwith.remove:
   en: Remove
   zh-CN: 移除
+owncmd.title:
+  en: "Custom commands"
+  zh-CN: "自定义命令"
+owncmd.add:
+  en: "Add a command"
+  zh-CN: "添加命令"
+owncmd.add_desc:
+  en: "Runs a program or script on what is selected, from the context menu, the command palette or a shortcut"
+  zh-CN: "用程序或脚本处理所选项目，可从右键菜单、命令面板或快捷键运行"
+owncmd.add_button:
+  en: "Add…"
+  zh-CN: "添加…"
+owncmd.edit:
+  en: "Edit"
+  zh-CN: "编辑"
+owncmd.removed:
+  en: "Removed “%{name}”"
+  zh-CN: "已移除“%{name}”"
+owncmd.name:
+  en: "Name"
+  zh-CN: "名称"
+owncmd.name_hint:
+  en: "What the menu shows"
+  zh-CN: "菜单上显示的文字"
+owncmd.run:
+  en: "Command"
+  zh-CN: "命令"
+owncmd.run_hint:
+  en: "Program and its arguments"
+  zh-CN: "程序与参数"
+owncmd.ph_sources:
+  en: "All selected items"
+  zh-CN: "所有选中的项目"
+owncmd.ph_file:
+  en: "One item"
+  zh-CN: "单个项目"
+owncmd.ph_dir:
+  en: "Folder they are in"
+  zh-CN: "所在的文件夹"
+owncmd.ph_list:
+  en: "Text file listing the items"
+  zh-CN: "列出项目的文本文件"
+owncmd.shown_on:
+  en: "Show for"
+  zh-CN: "显示在"
+owncmd.on_files:
+  en: "Files"
+  zh-CN: "文件"
+owncmd.on_folders:
+  en: "Folders"
+  zh-CN: "文件夹"
+owncmd.on_background:
+  en: "Empty space in a folder"
+  zh-CN: "文件夹的空白处"
+owncmd.types:
+  en: "File types"
+  zh-CN: "文件类型"
+owncmd.types_hint:
+  en: "All types, or for example: jpg, png"
+  zh-CN: "所有类型，或例如：jpg, png"
+owncmd.save:
+  en: "Save"
+  zh-CN: "保存"
+owncmd.filter:
+  en: "Programs and scripts"
+  zh-CN: "程序和脚本"
+owncmd.no_name:
+  en: "Give the command a name."
+  zh-CN: "请输入命令的名称。"
+owncmd.no_program:
+  en: "Enter the program to run."
+  zh-CN: "请输入要运行的程序。"
+owncmd.nowhere:
+  en: "Choose at least one thing to show it for."
+  zh-CN: "请至少选择一种要显示的地方。"
+owncmd.unknown:
+  en: "{%{name}} isn't a placeholder. For a brace itself, write it twice."
+  zh-CN: "没有 {%{name}} 这个占位符。要输入大括号本身，请连写两个。"
+owncmd.braces:
+  en: "A brace has no partner. For a brace itself, write it twice."
+  zh-CN: "大括号没有成对。要输入大括号本身，请连写两个。"
+owncmd.failed:
+  en: "Couldn't run “%{name}”: %{error}"
+  zh-CN: "无法运行“%{name}”：%{error}"
+owncmd.too_many:
+  en: "Too many items for one command line. Select fewer, or use {list} in the command."
+  zh-CN: "项目太多，一行命令放不下。请少选一些，或在命令中改用 {list}。"
+owncmd.not_for_this:
+  en: "“%{name}” isn't for what is selected"
+  zh-CN: "“%{name}”不适用于当前选中的项目"
+owncmd.import_title:
+  en: "The file also has these commands. Each runs a program on this PC, so add them only if you trust the file."
+  zh-CN: "此文件还带有下列命令。每个命令都会在这台电脑上运行程序，信任文件来源后再添加。"
+owncmd.import_add:
+  en: "Add these commands"
+  zh-CN: "添加这些命令"
 menu.open_terminal:
   en: "Open in Terminal"
   zh-CN: "在终端中打开"
@@ -98,6 +188,21 @@ menu.group_none:
 menu.group_same_as_sort:
   en: Same as sort
   zh-CN: 与排序相同
+menu.group_other:
+  en: Other
+  zh-CN: 其他
+sort.folders_follow:
+  en: Follow sort
+  zh-CN: 跟随排序
+sort.folders_mixed:
+  en: Mixed
+  zh-CN: 混在一起
+sort.subfolders:
+  en: Also apply to subfolders
+  zh-CN: 也应用到子文件夹
+sort.subfolders_desc:
+  en: The view, sort, grouping and columns shown here, for every folder inside that has none of its own
+  zh-CN: 里面没有单独设置过的文件夹，都用这里的视图、排序、分组和列
 menu.folders_own_group:
   en: Folders as their own group
   zh-CN: 文件夹自成一组
@@ -135,6 +240,9 @@ menu.copy_relative_path:
 menu.paste:
   en: Paste
   zh-CN: 粘贴
+menu.paste_shortcut:
+  en: Paste shortcut
+  zh-CN: 粘贴快捷方式
 menu.paste_into:
   en: Paste into folder
   zh-CN: 粘贴到文件夹
@@ -216,6 +324,12 @@ menu.select_all:
 menu.move_to_new_folder:
   en: Move to new folder
   zh-CN: 移到新文件夹
+menu.extract_to_other_pane:
+  en: Extract to other pane
+  zh-CN: 解压到另一个窗格
+menu.compress_to_other_pane:
+  en: Compress to other pane
+  zh-CN: 压缩到另一个窗格
 menu.copy_to_other_pane:
   en: Copy to other pane
   zh-CN: 复制到另一个窗格
@@ -353,6 +467,12 @@ menu.format_drive:
 menu.disk_cleanup:
   en: Disk Cleanup
   zh-CN: 磁盘清理
+menu.add_to_start:
+  en: Add to Start menu
+  zh-CN: 添加到“开始”菜单
+menu.added_to_start:
+  en: "It's in the Start menu now, in the list of all apps. Right-click it there to pin it."
+  zh-CN: 已在“开始”菜单的“所有应用”列表里，要固定请在那里右键单击
 menu.properties:
   en: Properties
   zh-CN: 属性
@@ -369,6 +489,9 @@ dnd.items_one:
 dnd.items_other:
   en: "%{count} items"
   zh-CN: "%{count} 个项目"
+dnd.set_icon:
+  en: "Use as its icon"
+  zh-CN: "用作它的图标"
 dnd.menu_move:
   en: Move to %{dest}
   zh-CN: 移动到“%{dest}”
@@ -411,6 +534,9 @@ dnd.no_target:
 dnd.reading_shortcut:
   en: "Reading the shortcut…"
   zh-CN: "正在读取快捷方式…"
+dnd.open_beside:
+  en: Open side by side
+  zh-CN: 并排打开
 dnd.open_with:
   en: Open with %{dest}
   zh-CN: 用“%{dest}”打开
@@ -532,6 +658,15 @@ access.choose_app:
 access.choose_other:
   en: "C"
   zh-CN: "C"
+access.tags:
+  en: "-"
+  zh-CN: "J"
+access.tags_off:
+  en: "T"
+  zh-CN: "T"
+access.tags_on:
+  en: "T"
+  zh-CN: "T"
 access.shelf:
   en: "L"
   zh-CN: "L"
@@ -582,6 +717,9 @@ access.rename:
 access.delete:
   en: "D"
   zh-CN: "D"
+access.paste_shortcut:
+  en: "S"
+  zh-CN: "S"
 access.paste:
   en: "P"
   zh-CN: "P"
@@ -602,7 +740,7 @@ access.open_explorer:
   zh-CN: "X"
 # access.open_explorer on Linux, as access.reveal_linux.
 access.open_explorer_linux:
-  en: "F"
+  en: "N"
   zh-CN: "X"
 access.view:
   en: "V"
@@ -671,8 +809,8 @@ access.drop_cancel:
   en: "A"
   zh-CN: "A"
 access.sync:
-  en: "N"
-  zh-CN: "N"
+  en: "Y"
+  zh-CN: "Y"
 access.compare:
   en: "M"
   zh-CN: "M"
@@ -682,6 +820,15 @@ access.move_list:
 access.move_tiles:
   en: "V"
   zh-CN: "V"
+access.move_group:
+  en: "U"
+  zh-CN: "U"
+access.change_icon:
+  en: "G"
+  zh-CN: "G"
+access.reset_icon:
+  en: "F"
+  zh-CN: "F"
 access.disconnect:
   en: "D"
   zh-CN: "D"
@@ -733,6 +880,15 @@ access.reopen_tab:
 access.unsplit:
   en: "B"
   zh-CN: "B"
+access.tab_side:
+  en: "S"
+  zh-CN: "S"
+access.tab_beside:
+  en: "S"
+  zh-CN: "S"
+access.tab_copy_side:
+  en: "N"
+  zh-CN: "N"
 access.close_side:
   en: "S"
   zh-CN: "S"

@@ -1,11 +1,5 @@
 _version: 2
-# UI text: the window around the panes (the sidebar, Home, workspaces, the command palette and
-# its commands, the layout editor, screen reader names). The UI text is split by topic over the
-# files of this folder; rust-i18n reads them all. To add a language, run `cargo xtask i18n add
-# <code>`: it adds the language to crates/lang and writes the texts to translate.
-# %{name} is substituted; %USERPROFILE% (no braces) is left as is.
 
-# ─── Sidebar
 sidebar.this_pc:
   en: This PC
   zh-CN: 此电脑
@@ -94,9 +88,45 @@ sidebar.open_in_new_tab:
 sidebar.move_to_list:
   en: Move to the list below
   zh-CN: 移到下面的列表
+sidebar.change_icon:
+  en: Change icon…
+  zh-CN: 更改图标…
+sidebar.reset_icon:
+  en: Restore default icon
+  zh-CN: 还原默认图标
+sidebar.icon_pick_title:
+  en: Choose an icon
+  zh-CN: 选择图标
+sidebar.icon_filter:
+  en: Icons and images
+  zh-CN: 图标和图片
+sidebar.icon_unusable:
+  en: "That file can't be used as an icon. Choose an icon or image saved on this PC."
+  zh-CN: 这个文件不能用作图标。请选择保存在这台电脑上的图标或图片。
 sidebar.move_to_tiles:
   en: Move to the tiles
   zh-CN: 移到磁贴
+sidebar.move_to_group:
+  en: Move to group
+  zh-CN: 移到分组
+sidebar.no_group:
+  en: No group
+  zh-CN: 不分组
+sidebar.new_group:
+  en: New group…
+  zh-CN: 新建分组…
+sidebar.new_group_name:
+  en: New group
+  zh-CN: 新分组
+sidebar.delete_group:
+  en: Delete group
+  zh-CN: 删除分组
+sidebar.group_removed:
+  en: "Group “%{name}” deleted; its favorites are still in the list"
+  zh-CN: "已删除分组“%{name}”，其中的收藏仍在列表中"
+sidebar.group_empty:
+  en: Drag favorites here
+  zh-CN: 将收藏拖到此处
 sidebar.show_all_as_list:
   en: Show all as list
   zh-CN: 全部以列表显示
@@ -196,6 +226,15 @@ sidebar.scroll_tabs_left:
 sidebar.scroll_tabs_right:
   en: Scroll tabs right
   zh-CN: 向右滚动标签页
+sidebar.tab_side:
+  en: Move to the other side
+  zh-CN: 移到另一侧
+sidebar.tab_beside:
+  en: Show beside the current tab
+  zh-CN: 与当前标签页并排
+sidebar.tab_copy_side:
+  en: Open on the other side too
+  zh-CN: 在另一侧也打开
 sidebar.close_side:
   en: Close active side
   zh-CN: 关闭当前这一侧
@@ -224,6 +263,9 @@ sidebar.map_drive:
 sidebar.disconnect_drive:
   en: Disconnect network drive
   zh-CN: 断开网络驱动器
+sidebar.drive_unconnected:
+  en: Not connected
+  zh-CN: 未连接
 sidebar.require_secure:
   en: "Require a secure connection"
   zh-CN: "改回只用加密连接"
@@ -262,36 +304,84 @@ sidebar.drop_to_pin_tab:
 sidebar.close_all_tabs:
   en: Close all tabs
   zh-CN: 关闭所有标签页
+workspaces.unsaved:
+  en: "Unsaved tabs"
+  zh-CN: "未保存的标签页"
+workspaces.delete_unsaved:
+  en: "Delete unsaved tabs"
+  zh-CN: "删除未保存的标签页"
+workspaces.unsaved_deleted:
+  en: "Deleted the unsaved tabs"
+  zh-CN: "已删除未保存的标签页"
+workspaces.save_these:
+  en: "Save the open tabs as a workspace"
+  zh-CN: "把当前的标签页存为工作区"
+workspaces.auto:
+  en: "Remember tabs automatically"
+  zh-CN: "自动记住标签页"
+workspaces.open_first:
+  en: "Open first when Arke starts"
+  zh-CN: "打开 Arke 时先开这个"
+workspaces.delete_this:
+  en: "Delete workspace"
+  zh-CN: "删除工作区"
+workspaces.icon_letter:
+  en: "First letter of the name"
+  zh-CN: "名称的第一个字"
+glyph.cloud:
+  en: "Cloud"
+  zh-CN: "云"
+glyph.globe:
+  en: "Globe"
+  zh-CN: "地球"
+glyph.terminal:
+  en: "Terminal"
+  zh-CN: "终端"
+glyph.phone:
+  en: "Phone"
+  zh-CN: "手机"
+glyph.link:
+  en: "Link"
+  zh-CN: "链接"
+glyph.calendar:
+  en: "Calendar"
+  zh-CN: "日历"
+glyph.clock:
+  en: "Clock"
+  zh-CN: "时钟"
+glyph.tag:
+  en: "Tag"
+  zh-CN: "标签"
+glyph.brush:
+  en: "Brush"
+  zh-CN: "画笔"
+glyph.bolt:
+  en: "Lightning"
+  zh-CN: "闪电"
+glyph.sun:
+  en: "Sun"
+  zh-CN: "太阳"
+glyph.lock:
+  en: "Lock"
+  zh-CN: "锁"
+workspaces.icon_file:
+  en: "Choose a file…"
+  zh-CN: "选择文件…"
+workspaces.icon_changed:
+  en: "Changed the icon of “%{name}”"
+  zh-CN: "已更换“%{name}”的图标"
 workspaces.title:
   en: Workspaces
   zh-CN: 工作区
-workspaces.intro:
-  en: Save these tabs to come back to them later. Opening a workspace replaces the open tabs; pinned tabs stay.
-  zh-CN: 保存当前的标签页，之后随时回来。打开工作区会替换当前的标签页，固定的标签页会保留。
 workspaces.name_hint:
   en: Name
   zh-CN: 名称
 workspaces.default_name:
   en: Workspace
   zh-CN: 工作区
-workspaces.save:
-  en: Save
-  zh-CN: 保存
-workspaces.replace:
-  en: Replace
-  zh-CN: 替换
-workspaces.saved:
-  en: Saved
-  zh-CN: 已保存
-workspaces.none:
-  en: No saved workspaces yet
-  zh-CN: 还没有保存的工作区
 workspaces.rename:
   en: Rename
   zh-CN: 重命名
-workspaces.delete:
-  en: Delete
-  zh-CN: 删除
 workspaces.deleted:
   en: Deleted workspace “%{name}”
   zh-CN: 已删除工作区“%{name}”
@@ -307,12 +397,15 @@ workspaces.tabs_one:
 workspaces.tabs_other:
   en: "%{count} tabs"
   zh-CN: "%{count} 个标签页"
-workspaces.tabs_split_one:
-  en: "1 tab, %{panes} panes"
-  zh-CN: "%{count} 个标签页，%{panes} 个窗格"
-workspaces.tabs_split_other:
-  en: "%{count} tabs, %{panes} panes"
-  zh-CN: "%{count} 个标签页，%{panes} 个窗格"
+workspaces.keeps_tabs_one:
+  en: Saves the tab open now
+  zh-CN: "会保存现在打开的 %{count} 个标签页"
+workspaces.keeps_tabs_other:
+  en: "Saves the %{count} tabs open now"
+  zh-CN: "会保存现在打开的 %{count} 个标签页"
+workspaces.create:
+  en: Create
+  zh-CN: 创建
 workspaces.save_tabs:
   en: "Save tabs as workspace…"
   zh-CN: "将标签页保存为工作区…"
@@ -375,11 +468,11 @@ cmd.command_palette:
   en: Show all commands
   zh-CN: 显示所有命令
 cmd.go_to_folder:
-  en: Go to folder
-  zh-CN: 前往文件夹
+  en: "New tab: go to folder"
+  zh-CN: 新建标签页：前往文件夹
 cmd.new_tab:
-  en: New tab
-  zh-CN: 新建标签页
+  en: New tab here
+  zh-CN: 在当前文件夹打开新标签页
 cmd.duplicate_tab:
   en: Duplicate tab
   zh-CN: 复制标签页
@@ -401,6 +494,15 @@ cmd.next_tab:
 cmd.prev_tab:
   en: Previous tab
   zh-CN: 上一个标签页
+cmd.toggle_split:
+  en: Split into two panes, or back to one
+  zh-CN: 拆分为两个窗格／取消拆分
+cmd.swap_panes:
+  en: Swap the two panes
+  zh-CN: 交换两侧窗格
+cmd.same_folder_in_other_pane:
+  en: Open this folder in the other pane
+  zh-CN: 在另一侧窗格打开当前文件夹
 cmd.toggle_sync_browsing:
   en: Synchronized browsing
   zh-CN: 同步浏览
@@ -425,9 +527,30 @@ cmd.open_settings:
 cmd.open_setup_guide:
   en: Welcome page
   zh-CN: 欢迎页
+cmd.toggle_takeover:
+  en: Turn “Open folders in Arke” on or off
+  zh-CN: 开启或关闭“用 Arke 打开文件夹”
+takeover.now:
+  en: "Open folders in Arke: %{state}"
+  zh-CN: "用 Arke 打开文件夹：%{state}"
+cmd.quit:
+  en: Quit Arke
+  zh-CN: 退出 Arke
 cmd.edit_layout:
   en: Edit layout
   zh-CN: 编辑布局
+cmd.show_shelf:
+  en: Show shelf
+  zh-CN: 显示暂存架
+cmd.shelf_copy_here:
+  en: "Shelf: copy items here"
+  zh-CN: "暂存架：将项目复制到此处"
+cmd.shelf_move_here:
+  en: "Shelf: move items here"
+  zh-CN: "暂存架：将项目移动到此处"
+cmd.clear_shelf:
+  en: Clear shelf
+  zh-CN: 清空暂存架
 cmd.read_status_line:
   en: Read status line
   zh-CN: 朗读状态栏
@@ -494,6 +617,9 @@ cmd.copy:
 cmd.cut:
   en: Cut
   zh-CN: 剪切
+cmd.paste_shortcut:
+  en: Paste shortcut
+  zh-CN: 粘贴快捷方式
 cmd.paste:
   en: Paste
   zh-CN: 粘贴
@@ -506,6 +632,9 @@ cmd.delete_permanently:
 cmd.rename:
   en: Rename
   zh-CN: 重命名
+cmd.properties:
+  en: Properties
+  zh-CN: 属性
 cmd.new_folder:
   en: New folder
   zh-CN: 新建文件夹
@@ -742,6 +871,15 @@ layout.sidebar_reset:
 layout.to_pane_bar:
   en: "Move to pane bar"
   zh-CN: "移到窗格栏"
+layout.region_foot:
+  en: "Sidebar bottom row"
+  zh-CN: "侧边栏底部"
+layout.to_foot:
+  en: "Move to the bottom row"
+  zh-CN: "移到底部"
+layout.to_list:
+  en: "Move to the list above"
+  zh-CN: "移到上面的列表"
 layout.to_sidebar:
   en: "Move to sidebar"
   zh-CN: "移回侧边栏顶端"

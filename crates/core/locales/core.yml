@@ -1,5 +1,5 @@
 _version: 2
-# ─── Type column (format::type_label)
+
 type.folder:
   en: Folder
   zh-CN: 文件夹
@@ -283,6 +283,10 @@ query.dm.thismonth:
 query.dm.thisyear:
   en: thisyear
   zh-CN: 今年
+# The word before the colon in `tag:work`. Commas separate several that are understood.
+query.tag:
+  en: tag,tags
+  zh-CN: 标签
 # ─── Network locations (SMB)
 io.net_not_found:
   en: "Can't find the network path; check the server name and that the server is on"

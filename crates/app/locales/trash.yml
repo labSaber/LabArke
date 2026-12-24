@@ -1,11 +1,5 @@
 _version: 2
-# UI text: the Linux wording of the texts that name the Recycle Bin. Linux desktops call it the
-# Trash (GNOME's and KDE's own word in each language), so on Linux `texts.rs` shows `<key>_trash`
-# in place of `<key>` when this file has one; Windows never reads these. A key here holds the same
-# text as its base key with the bin's name changed, and the same %{placeholders}; languages that
-# already use the desktops' word (de, fr, ko, pt-BR, ru, zh-CN) repeat the text so every key has
-# every language. Not here, on purpose: fail.bad_name*, fail.why_bad_name (Windows file name
-# rules) and settings.show_protected_desc ($Recycle.Bin is a folder name).
+
 confirm.recycle_title_trash:
   en: "Move to Trash?"
   zh-CN: "移到回收站？"

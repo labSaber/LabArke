@@ -1,3 +1,7 @@
+// Copyright (C) 2026 Koimsurai
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms under section 7 of the license: see NOTICE.
+
 //! The resident Arke: a launch handing its request over to it, the requests it answers, and
 //! quitting with the last window when it shouldn't stay.
 
@@ -110,7 +114,6 @@ pub(crate) fn start_resident_service(
             cx.update(crate::platform::sys::apply_activation_token);
             let handled = cx.update(|cx| match request {
                 Request::Quit => {
-                    update_quiet::quit(update_quiet::QuitReason::Other, cx);
                     true
                 }
                 Request::Select { folder, items } => {

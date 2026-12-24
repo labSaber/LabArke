@@ -1,11 +1,5 @@
 _version: 2
-# UI text: browsing a folder (the list, columns, views, selection, search and filters, the
-# preview, Properties, the path bar, split view). The UI text is split by topic over the files of
-# this folder; rust-i18n reads them all. To add a language, run `cargo xtask i18n add <code>`
-#: it adds the language to crates/lang and writes the texts to translate.
-# %{name} is substituted; %USERPROFILE% (no braces) is left as is.
 
-# ─── Known folders and drives (win::load_places)
 place.profile:
   en: "User folder"
   zh-CN: "用户文件夹"
@@ -577,6 +571,13 @@ list.search_in_prompt:
 list.no_match:
   en: No matching items
   zh-CN: 没有匹配的项目
+# The folder searched couldn't be listed at all: gone, not connected, or refused.
+list.search_failed:
+  en: "Couldn't search “%{name}”"
+  zh-CN: "无法搜索“%{name}”"
+list.search_failed_hint:
+  en: "The folder was moved or deleted, its drive or server isn't connected, or you don't have access to it"
+  zh-CN: "文件夹已移动或删除、所在的驱动器或服务器没有连接，或你没有访问权限"
 list.similar:
   en: Similar results
   zh-CN: 相近结果
@@ -625,6 +626,10 @@ list.empty_drop:
 list.failed_title:
   en: "Couldn't open “%{name}”"
   zh-CN: 无法打开“%{name}”
+# Under why a folder couldn't be opened, in a tab that came back with a search.
+list.search_waits:
+  en: "The search for “%{query}” runs once the folder opens"
+  zh-CN: "文件夹打开后会继续搜索“%{query}”"
 list.failed_edit:
   en: Edit path
   zh-CN: 编辑路径
@@ -822,6 +827,18 @@ props.no_app:
 props.change:
   en: Change…
   zh-CN: 更改…
+props.network_sharing:
+  en: Network sharing
+  zh-CN: 网络共享
+props.shared:
+  en: Shared
+  zh-CN: 已共享
+props.not_shared:
+  en: Not shared
+  zh-CN: 未共享
+props.share:
+  en: Share…
+  zh-CN: 共享…
 props.shortcut_target:
   en: Target
   zh-CN: 目标
@@ -915,6 +932,13 @@ props.cat_other:
 props.close:
   en: Close
   zh-CN: 关闭
+# The two sides of a split window, each with its own row of tabs (screen readers).
+split.left_side:
+  en: Left side
+  zh-CN: 左侧
+split.right_side:
+  en: Right side
+  zh-CN: 右侧
 # ─── Tab dragging
 split.drop_here:
   en: Drop to open “%{name}” side by side
@@ -931,6 +955,15 @@ preview.bitrate:
 preview.frame_rate:
   en: Frame rate
   zh-CN: 帧速率
+preview.program:
+  en: Description
+  zh-CN: 文件说明
+preview.version:
+  en: Version
+  zh-CN: 版本
+preview.company:
+  en: Company
+  zh-CN: 公司
 preview.nothing_selected:
   en: Select an item to preview it
   zh-CN: "选择要预览的项目"

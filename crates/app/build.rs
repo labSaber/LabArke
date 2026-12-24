@@ -1,12 +1,16 @@
+// Copyright (C) 2026 Koimsurai
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms under section 7 of the license: see NOTICE.
+
 //! Build info and Windows resources.
 //!
-//! - Version, channel, commit and release repo come from env vars set by `cargo xtask build`;
+//! - Version, channel, commit and update source come from env vars set by `cargo xtask build`;
 //!   unset means a dev build. `build_info.rs` reads them with `env!`.
 //!   - `ARKE_VERSION`: full version (`0.2.0`, `0.2.0-rc.1`, `0.2.0-nightly.20261110`), defaults to
 //!     the Cargo version
 //!   - `ARKE_CHANNEL`: `stable`, `rc`, `nightly`; defaults to `dev`
 //!   - `ARKE_COMMIT`: short commit hash; defaults to asking git
-//!   - `ARKE_RELEASES_REPO`: GitHub repo used for issue/report links (`owner/name`)
+//!   - `ARKE_RELEASES_REPO`: GitHub repo with releases (`owner/name`); empty disables update checks
 //! - Icon and file version info (`arke.rc` template). The icon is generated from SVG by
 //!   `cargo run -p genicon`.
 
@@ -51,7 +55,7 @@ fn pack(name: &str, text: &str) {
 
 /// The license texts, each compressed as its file name with `.z`.
 fn pack_documents(root: &Path) {
-    for name in ["THIRD_PARTY_LICENSES.md"] {
+    for name in ["LICENSE", "THIRD_PARTY_LICENSES.md"] {
         let path = root.join(name);
         println!("cargo:rerun-if-changed={}", path.display());
         let text = std::fs::read_to_string(&path)
@@ -98,6 +102,76 @@ fn pack_interface_texts(manifest: &Path) {
     let out = PathBuf::from(std::env::var("OUT_DIR").unwrap_or_default());
     if let Err(e) = std::fs::write(out.join("languages.rs"), code) {
         panic!("writing languages.rs: {e}");
+    }
+}
+
+/// A folder's pictures by name: the light theme's and the dark one's (`name.webp`,
+/// `name-dark.webp`).
+type Pictures = std::collections::BTreeMap<String, [Option<PathBuf>; 2]>;
+
+/// Adds the pictures in `dir` to `media`, over those of the same name.
+fn read_pictures(dir: &Path, media: &mut Pictures) {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    for path in entries.flatten().map(|e| e.path()) {
+        let Some(stem) = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .and_then(|n| n.strip_suffix(".webp"))
+        else {
+            continue;
+        };
+        let (name, slot) = stem.strip_suffix("-dark").map_or((stem, 0), |n| (n, 1));
+        media.entry(name.to_owned()).or_default()[slot] = Some(path.clone());
+    }
+}
+
+/// The welcome page's tour pictures, as `OUT_DIR/pictures.rs` for `tour_media.rs`: `TOUR`,
+/// listing `(name, light WebP, dark WebP)` from `assets/tour`.
+fn pictures(manifest: &Path) {
+    let tour = manifest.join("assets/tour");
+    // A folder that doesn't exist would rerun the script on every build: then watch its parent.
+    let watched = if tour.is_dir() {
+        tour.clone()
+    } else {
+        manifest.join("assets")
+    };
+    println!("cargo:rerun-if-changed={}", watched.display());
+
+    let mut media = Pictures::new();
+    read_pictures(&tour, &mut media);
+
+    // Each picture's bytes, and the static that has them.
+    let mut kept: std::collections::HashMap<Vec<u8>, usize> = std::collections::HashMap::new();
+    let mut statics = String::new();
+    let mut rows = String::new();
+    for (name, paths) in media {
+        let [light, dark] = paths.map(|path| {
+            let Some(path) = path else {
+                return "None".to_owned();
+            };
+            let bytes = std::fs::read(&path)
+                .unwrap_or_else(|e| panic!("cannot read {}: {e}", path.display()));
+            let (many, size) = (kept.len(), bytes.len());
+            let at = *kept.entry(bytes).or_insert_with(|| {
+                let path = path.display().to_string();
+                let _ = writeln!(
+                    statics,
+                    "static P{many}: [u8; {size}] = *include_bytes!({path:?});"
+                );
+                many
+            });
+            format!("Some(&P{at})")
+        });
+        let _ = writeln!(rows, "    ({name:?}, {light}, {dark}),");
+    }
+    let code = format!("{statics}static TOUR: &[BuiltMedia] = &[
+{rows}];
+");
+    let out = PathBuf::from(std::env::var("OUT_DIR").unwrap_or_default());
+    if let Err(e) = std::fs::write(out.join("pictures.rs"), code) {
+        panic!("writing pictures.rs: {e}");
     }
 }
 
@@ -230,6 +304,7 @@ fn main() {
         }
     }
 
+    pictures(&manifest);
     pack_documents(&manifest.join("../.."));
     pack_interface_texts(&manifest);
     delay_load();

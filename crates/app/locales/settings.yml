@@ -1,9 +1,4 @@
 _version: 2
-# UI text: the settings page (settings.*, the shortcuts, menu and backup pages, uninstall, reports).
-# The UI text is split by topic over the files of this folder; rust-i18n reads them all. To add a
-# language, run `cargo xtask i18n add <code>`: it adds the language to
-# crates/lang and writes the texts to translate.
-# %{name} is substituted; %USERPROFILE% (no braces) is left as is.
 
 settings.title:
   en: Settings
@@ -71,6 +66,12 @@ tint.white:
 settings.theme_gray:
   en: Dark gray
   zh-CN: 深灰
+settings.theme_pure_black:
+  en: Pure black
+  zh-CN: 纯黑
+settings.pure_black_note:
+  en: "Leaves out the window background and tint"
+  zh-CN: "不应用背景质感与背景色调"
 settings.dark_style:
   en: Dark style
   zh-CN: 深色样式
@@ -161,6 +162,12 @@ settings.background_opacity:
 settings.browse:
   en: "Browse…"
   zh-CN: "浏览…"
+settings.chosen_folder:
+  en: A folder you choose
+  zh-CN: 指定的文件夹
+settings.folder_to_open:
+  en: Folder to open
+  zh-CN: 要打开的文件夹
 settings.background_pick_title:
   en: Choose a background image
   zh-CN: 选择背景图片
@@ -239,6 +246,15 @@ menuorder.hidden:
 menuorder.always_shown:
   en: "This one is always shown"
   zh-CN: "这个项目始终会显示"
+menuorder.icon_row:
+  en: "Icon row"
+  zh-CN: "图标行"
+menuorder.icons_refused:
+  en: "Only items with an icon and no submenu"
+  zh-CN: "只能放有图标、没有子菜单的项目"
+menuorder.icons_swapped:
+  en: "Swapped with %{name}"
+  zh-CN: "已和“%{name}”对调"
 menuorder.shown:
   en: "Shown in the menu again"
   zh-CN: "已放回菜单"
@@ -248,6 +264,51 @@ menuorder.add_line:
 menuorder.line:
   en: "Separator"
   zh-CN: "分隔线"
+menuorder.add_group:
+  en: "Add group"
+  zh-CN: "新建分组"
+menuorder.group_new:
+  en: "New group"
+  zh-CN: "新分组"
+menuorder.group_name:
+  en: "Group name"
+  zh-CN: "分组名称"
+menuorder.group_apart:
+  en: "Ungroup"
+  zh-CN: "拆开分组"
+menuorder.group_apart_done:
+  en: "%{name} ungrouped"
+  zh-CN: "已拆开“%{name}”"
+menuorder.group_row:
+  en: "%{name}, group, items: %{count}"
+  zh-CN: "%{name}，分组，%{count} 个项目"
+menuorder.group_empty:
+  en: "Drag items here"
+  zh-CN: "把项目拖进来"
+menuorder.group_elsewhere:
+  en: "Nothing in this group belongs in this kind of menu, so it isn't shown there. You can still drag items here."
+  zh-CN: "这种菜单里没有它的项目，所以不会显示。可以把项目拖进来。"
+menuorder.main_only:
+  en: "This one can only be in the main menu"
+  zh-CN: "这个项目只能放在主菜单"
+menuorder.group_in:
+  en: "Moved into %{name}"
+  zh-CN: "已放进“%{name}”"
+menuorder.group_out:
+  en: "Moved out of %{name}"
+  zh-CN: "已移出“%{name}”"
+menuorder.group_keys:
+  en: "Right opens a group and Left goes back; Alt+Right puts the item into a group and Alt+Left takes it out; F2 renames a group"
+  zh-CN: "向右键打开分组，向左键回主菜单；Alt+向右键把项目放进分组，Alt+向左键移出；F2 重命名分组"
+menuorder.pin_keys:
+  en: "Enter pins another program's item to the menu or unpins it"
+  zh-CN: "Enter 键把其他程序的项目固定到菜单，或取消固定"
+menuorder.more_empty:
+  en: "Everything here is pinned to the menu or hidden"
+  zh-CN: "都固定到菜单或隐藏了"
+menuorder.more_unknown:
+  en: "Other programs' items show here once you have opened this kind of menu"
+  zh-CN: "打开过一次这种菜单后，其他程序的项目就会列在这里"
 menuorder.kind_file:
   en: "When right-clicking a file"
   zh-CN: "在文件上右键时"
@@ -437,9 +498,30 @@ backup.not_arke:
 backup.broken:
   en: "the backup is damaged (%{error})"
   zh-CN: 备份内容有问题（%{error}）
+settings.font_weight:
+  en: Font weight
+  zh-CN: 字体粗细
+settings.text_size:
+  en: Text size
+  zh-CN: 文字大小
+settings.text_size_system:
+  en: "Same as system (%{percent}%)"
+  zh-CN: "跟随系统（%{percent}%）"
 settings.ui_scale:
   en: Interface scale
   zh-CN: 界面缩放
+settings.file_icons:
+  en: File icons
+  zh-CN: 文件图标
+settings.file_icons_desc:
+  en: Files, folders and drives
+  zh-CN: 文件、文件夹和驱动器
+settings.file_icons_system:
+  en: Windows
+  zh-CN: Windows
+settings.file_icons_system_trash:
+  en: System
+  zh-CN: 系统
 settings.list_density:
   en: List density
   zh-CN: 列表密度
@@ -479,9 +561,6 @@ settings.new_tab_box:
 settings.new_tab_home:
   en: New tab with Home
   zh-CN: 新标签页打开主页
-settings.new_tab_here:
-  en: New tab here
-  zh-CN: 在当前文件夹打开新标签页
 settings.last_tab:
   en: When the last tab is closed
   zh-CN: 关闭最后一个标签页时
@@ -618,8 +697,8 @@ settings.folder_views:
   en: "Remember view for each folder"
   zh-CN: "记住每个文件夹的视图"
 settings.folder_views_desc:
-  en: "Folders reopen with the view, sort, grouping and columns you last picked there, and folders inside them follow, except for the grouping"
-  zh-CN: "文件夹会以上次选择的视图、排序、分组和列打开，里面的文件夹也跟着（分组除外）"
+  en: "Folders reopen with the view, sort, grouping and columns you last picked there. To use them in the folders inside as well, check “Also apply to subfolders” under the Sort button"
+  zh-CN: "文件夹会以上次选择的视图、排序、分组和列打开。要连里面的文件夹一起，在排序按钮里勾选“也应用到子文件夹”"
 settings.folder_views_reset:
   en: "Reset folder views"
   zh-CN: "重置文件夹视图"
@@ -754,9 +833,9 @@ settings.keep_running_takeover:
 settings.keep_running_desc:
   en: "Opens faster next time"
   zh-CN: "下次打开更快"
-settings.needs_keep_running:
-  en: "Needs “Keep running after closing windows”"
-  zh-CN: "需要开启“关闭窗口后继续在后台运行”"
+settings.also_keeps_running:
+  en: "Also turns on “Keep running after closing windows”"
+  zh-CN: "会一并开启“关闭窗口后继续在后台运行”"
 settings.takeover:
   en: "Open folders in Arke"
   zh-CN: "用 Arke 打开文件夹"
@@ -835,9 +914,21 @@ settings.drag_default_copy:
 settings.warn_extension:
   en: "Warn when changing a file extension"
   zh-CN: "更改扩展名时先提醒"
+settings.archives_as_folders:
+  en: Open archives as folders
+  zh-CN: 把压缩文件作为文件夹打开
+settings.archives_as_folders_desc:
+  en: Even when another program is their default
+  zh-CN: 即使默认由其他程序打开
 settings.double_click_up:
   en: "Double-click empty space to go up"
   zh-CN: "双击空白处返回上一级"
+settings.status_marks:
+  en: "Show status marks"
+  zh-CN: "显示状态标记"
+settings.status_marks_desc:
+  en: "Changes in Git and Subversion, and marks from programs such as Google Drive"
+  zh-CN: "Git 和 Subversion 的更改，以及 Google 云端硬盘等程序的标记"
 settings.folder_sizes:
   en: "Calculate folder sizes"
   zh-CN: "计算文件夹大小"
@@ -858,8 +949,8 @@ settings.version_line:
   en: "Version %{version}"
   zh-CN: "版本 %{version}"
 settings.about_legal:
-  en: "Arke is free software under the AGPL-3.0 and comes with no warranty."
-  zh-CN: "Arke 是采用 AGPL-3.0 许可证的自由软件，不提供任何担保。"
+  en: "Free software that you can pass on under the AGPL-3.0, with no warranty."
+  zh-CN: "自由软件，可依照 AGPL-3.0 再分发，不提供任何担保。"
 settings.source_code:
   en: "Source code"
   zh-CN: "源代码"
@@ -1095,8 +1186,8 @@ uninstall.step_jump_list:
   en: "The taskbar jump list"
   zh-CN: "任务栏的跳转列表"
 uninstall.step_data:
-  en: "Search index and log (%{path})"
-  zh-CN: "搜索索引和日志（%{path}）"
+  en: "Search index, log and downloaded updates (%{path})"
+  zh-CN: "搜索索引、日志和下载的更新（%{path}）"
 uninstall.step_settings:
   en: "Settings, favorites, workspaces and trusted hosts (%{path})"
   zh-CN: "设置、收藏夹、工作区和信任的主机（%{path}）"
@@ -1182,9 +1273,15 @@ shortcuts.search:
 shortcuts.press:
   en: Press a key (Esc to cancel)
   zh-CN: 请按下按键（Esc 取消）
-shortcuts.clear:
-  en: "Remove the shortcut of %{name}"
-  zh-CN: 移除“%{name}”的快捷键
+shortcuts.remove:
+  en: "Remove %{key} from %{name}"
+  zh-CN: 移除“%{name}”的 %{key}
+shortcuts.change:
+  en: "Change %{key}"
+  zh-CN: "更改 %{key}"
+shortcuts.add:
+  en: "Add another shortcut for %{name}"
+  zh-CN: 为“%{name}”再加一组快捷键
 shortcuts.none:
   en: Not set
   zh-CN: 未设置
@@ -1206,6 +1303,9 @@ shortcuts.global_failed:
 shortcuts.swap:
   en: Swap
   zh-CN: 互换
+shortcuts.take:
+  en: Use here
+  zh-CN: 改用在这里
 shortcuts.cancel:
   en: Cancel
   zh-CN: 取消
@@ -1397,6 +1497,9 @@ settings.index_hot_refresh:
 settings.index_hot_exclude_checked:
   en: "Exclude selected (%{count})"
   zh-CN: "排除所选（%{count}）"
+settings.unsaved_note:
+  en: "The settings file can't be read right now, so changes to the settings aren't being saved."
+  zh-CN: "目前无法读取设置文件，因此设置的更改不会保存。"
 settings.search_default_arke:
   en: Arke's own files
   zh-CN: Arke 自己的文件
