@@ -208,7 +208,7 @@ fn every_control_is_named(cx: &mut TestAppContext) {
             opened.push(format!("{page} › {name}"));
         }
     }
-    assert!(opened.len() > 5, "opened {opened:?}");
+    assert!(opened.len() >= 5, "opened {opened:?}");
 }
 
 /// F6 takes the focus round the areas, and a screen reader is told where it is each time.
@@ -1241,7 +1241,7 @@ fn tab_stays_in_the_remove_dialog(cx: &mut TestAppContext) {
     cx.dispatch_action(crate::workspace::OpenSettings);
     let t = tree(cx);
     cx.simulate_a11y_action(
-        node_id(&t, "About and updates"),
+        node_id(&t, "About"),
         gpui::AccessibleAction::Click,
     );
     let t = tree(cx);
@@ -1325,43 +1325,6 @@ fn tab_brings_a_text_field_into_view(cx: &mut TestAppContext) {
     assert!(
         now.top() >= gpui::px(0.) && now.bottom() <= view.height,
         "in view: {now:?} in {view:?}"
-    );
-}
-
-/// What's new works from the keyboard: Tab goes through the versions and the links at the
-/// bottom, each named, and Enter on the GitHub line opens it (#322).
-#[gpui::test]
-fn whats_new_links_work_from_the_keyboard(cx: &mut TestAppContext) {
-    let (ws, cx) = window(cx);
-    ws.update_in(cx, |ws, window, cx| {
-        ws.open_whats_new(crate::workspace::whats_new_page::Mode::Browse, window, cx);
-    });
-    let page = tree(cx);
-    assert_eq!(unnamed(&page), Vec::<String>::new(), "what's new");
-    let changelog = format!("Link {}", t!("whats_new.changelog"));
-    let star = format!("Link {}", t!("whats_new.star"));
-    let mut path = Vec::new();
-    for _ in 0..100 {
-        cx.simulate_keystrokes("tab");
-        let at = focus_desc(&tree(cx)).unwrap_or_default();
-        if at == star {
-            break;
-        }
-        path.push(at);
-    }
-    assert_eq!(
-        focus_desc(&tree(cx)).as_deref(),
-        Some(star.as_str()),
-        "Tab reaches the GitHub line; went {path:#?}"
-    );
-    assert!(
-        path.contains(&changelog),
-        "and the changelog before it; went {path:#?}"
-    );
-    press(cx, "enter");
-    assert_eq!(
-        cx.update(|_, cx| crate::workspace::update_page::opened_urls_for_test(cx)),
-        [crate::build_info::SOURCE_URL]
     );
 }
 
@@ -1592,85 +1555,6 @@ fn gpui_focused(tree: &Value) -> &Value {
     &tree["nodes"][key]
 }
 
-/// What's new: a version is a button read with what it is ("0.10.2 · What's new"), collapsed or
-/// expanded; Enter opens it, and its notes follow as a group Tab stops at, read with the notes and
-/// holding a text node per line (#322).
-#[gpui::test]
-fn whats_new_versions_open_from_the_keyboard(cx: &mut TestAppContext) {
-    let (ws, cx) = window(cx);
-    ws.update_in(cx, |ws, window, cx| {
-        ws.open_whats_new(crate::workspace::whats_new_page::Mode::Browse, window, cx);
-    });
-    let t = tree(cx);
-    let title = format!(" · {}", t!("whats_new.title"));
-    let folded = nodes(&t)
-        .find(|n| {
-            role(n) == "Button"
-                && label(n).contains(&title)
-                && n["aria"]["expanded"] == Value::Bool(false)
-        })
-        .expect("a folded version");
-    let name = label(folded).to_owned();
-    let version = name.split(" · ").next().unwrap_or_default().to_owned();
-    assert!(
-        actions(folded).contains(&"Expand"),
-        "a screen reader can open it: {:?}",
-        actions(folded)
-    );
-    let button = format!("Button {name}");
-    let mut path = Vec::new();
-    for _ in 0..300 {
-        cx.simulate_keystrokes("tab");
-        let at = focus_desc(&tree(cx)).unwrap_or_default();
-        if at == button {
-            break;
-        }
-        path.push(at);
-    }
-    assert_eq!(
-        focus_desc(&tree(cx)).as_deref(),
-        Some(button.as_str()),
-        "Tab reaches it; went {path:#?}"
-    );
-    press(cx, "enter");
-    let t = tree(cx);
-    assert_eq!(
-        named_as(&t, "Button", &name)["aria"]["expanded"],
-        Value::Bool(true),
-        "Enter opens it"
-    );
-    cx.simulate_keystrokes("tab");
-    let t = tree(cx);
-    let notes = gpui_focused(&t);
-    assert_eq!(
-        (role(notes), label(notes)),
-        ("Group", version.as_str()),
-        "Tab goes on to its notes"
-    );
-    assert!(
-        notes["aria"]["description"]
-            .as_str()
-            .is_some_and(|d| !d.trim().is_empty()),
-        "the notes are read with it: {notes}"
-    );
-    let lines = notes["children"].as_array().map_or_default(|c| {
-        c.iter()
-            .filter_map(|k| k.as_str())
-            .map(|k| &t["nodes"][k])
-            .filter(|n| role(n) == "Label" && n["aria"]["value"].is_string())
-            .count()
-    });
-    assert!(lines > 0, "each line is a text node: {notes}");
-
-    // The screen reader's Collapse folds it again.
-    cx.simulate_a11y_action(node_id(&t, &name), gpui::AccessibleAction::Collapse);
-    assert_eq!(
-        named_as(&tree(cx), "Button", &name)["aria"]["expanded"],
-        Value::Bool(false),
-        "Collapse folds it"
-    );
-}
-
 /// The welcome page opened from Settings › About is a tab of its own with the keyboard on Get
 /// started, so a screen reader reads it out; Tab goes down the page; Esc closes it and the
 /// Settings tab comes back with the keyboard in it (#322).
@@ -1680,7 +1564,7 @@ fn the_welcome_page_takes_the_focus_and_gives_it_back(cx: &mut TestAppContext) {
     cx.dispatch_action(crate::workspace::OpenSettings);
     let t = tree(cx);
     cx.simulate_a11y_action(
-        node_id(&t, "About and updates"),
+        node_id(&t, "About"),
         gpui::AccessibleAction::Click,
     );
     if !on_categories(&tree(cx)) {

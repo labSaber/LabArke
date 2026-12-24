@@ -356,9 +356,9 @@ fn a_settings_dropdown_closes_on_a_press_beside_it(cx: &mut TestAppContext) {
     cx.simulate_resize(size(px(1400.), px(3000.)));
     cx.dispatch_action(crate::workspace::OpenSettings);
     cx.run_until_parked();
-    settings_category(cx, &t!("settings.about"));
+    settings_category(cx, &t!("settings.appearance"));
     cx.run_until_parked();
-    for id in ["update", "update-channel"] {
+    for id in ["theme", "dark-shade"] {
         let at = cx.debug_bounds(id).expect(id).center();
         cx.simulate_click(at, Modifiers::none());
         cx.run_until_parked();

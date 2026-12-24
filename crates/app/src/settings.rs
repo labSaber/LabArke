@@ -1316,17 +1316,6 @@ pub(crate) struct Settings {
     pub(crate) shortcuts: std::collections::BTreeMap<String, Vec<String>>,
     /// Commands run from the command palette, newest first.
     pub(crate) recent_commands: Vec<String>,
-    /// Auto update: channel (`None` follows this build's channel), whether to check automatically,
-    /// and the last check time (Unix seconds).
-    pub(crate) update_channel_choice: Option<crate::build_info::Channel>,
-    pub(crate) update_auto: bool,
-    pub(crate) update_checked: Option<u64>,
-    /// The update whose notice bar was closed (`Some("0.4.0")`): it doesn't come back for that
-    /// version, only for a newer one.
-    pub(crate) update_dismissed: Option<String>,
-    /// Download route for updates (`update_route.rs`): empty for GitHub directly, an https prefix
-    /// or an HTTP proxy `host:port`. Only update checks and downloads use it.
-    pub(crate) update_route: String,
     /// Windows' RedirectionGuard is on for every program on this PC (a policy): the copy Arke
     /// started again through the desktop shell still had it, so later starts don't try that
     /// (`platform/src/windows/redirection_guard.rs`). Cleared by a start without it. Per machine:
@@ -1336,13 +1325,6 @@ pub(crate) struct Settings {
     /// `platform/src/windows/app_id.rs`); done again only for another ID. Per machine: not
     /// exported.
     pub(crate) taskbar_pins_id: Option<String>,
-    /// What's new (`whats_new.rs`): open it after an update, and the version it last saw (`None`
-    /// before Arke 0.4 recorded it).
-    pub(crate) whats_new_auto: bool,
-    pub(crate) whats_new_seen: Option<String>,
-    /// The update whose page was read before it was installed (`Some("0.12.0")`, from its
-    /// notice, the Updates card or the tray): after restarting into it, only a notice says so.
-    pub(crate) whats_new_previewed: Option<String>,
     /// "Open with": the apps (exe paths) the user added.
     pub(crate) open_with_extra: Vec<PathBuf>,
     /// Start in the background at Windows sign-in, via a shortcut in the Startup folder (no registry).
@@ -1501,16 +1483,8 @@ impl Default for Settings {
             mft_list: std::collections::BTreeMap::new(),
             shortcuts: std::collections::BTreeMap::new(),
             recent_commands: Vec::new(),
-            update_channel_choice: None,
-            update_auto: true,
-            update_checked: None,
-            update_dismissed: None,
-            update_route: String::new(),
             redirection_guard_by_policy: false,
             taskbar_pins_id: None,
-            whats_new_auto: true,
-            whats_new_seen: None,
-            whats_new_previewed: None,
             open_with_extra: Vec::new(),
             show_checkboxes: false,
             status_chip: true,
@@ -2767,12 +2741,6 @@ impl Settings {
         }
         out.retain(|p| !self.search_network_excluded.contains(p));
         out
-    }
-
-    pub(crate) fn update_channel(&self) -> crate::build_info::Channel {
-        self.update_channel_choice
-            .or_else(crate::build_info::built_channel)
-            .unwrap_or_default()
     }
 }
 
@@ -4069,7 +4037,6 @@ mod tests {
         "version": 99,
         "material": "glass",
         "theme": "sepia",
-        "update_channel_choice": "beta",
         "tint": {"gradient": ["#102030", "#405060"]},
         "density": "compact",
         "show_hidden": true,
@@ -4115,7 +4082,7 @@ mod tests {
                 other: object(serde_json::json!({"rating": 80})),
                 ..ColumnWidths::default()
             },
-            // `material`, `theme`, `update_channel_choice` and `tint`: their defaults.
+            // `material`, `theme` and `tint`: their defaults.
             other: future_keys(),
             ..Settings::default()
         };
@@ -4536,7 +4503,6 @@ mod tests {
             default_view: ViewMode::Columns,
             nav_scope: NavScope::WithinTab,
             language: Language::of("ja").unwrap(),
-            update_channel_choice: Some(crate::build_info::Channel::Rc),
             pinned: vec![p(r"D:\projects")],
             favorites: Some(vec![p(r"C:\Users\u\Desktop")]),
             net_places_removed: vec![p(r"\\nas\old")],

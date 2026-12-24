@@ -167,10 +167,7 @@ mod ui_stall;
 mod uninstall;
 mod update;
 mod update_quiet;
-mod update_route;
-mod update_sig;
 mod video_host;
-mod whats_new;
 mod window_place;
 mod workspace;
 
@@ -205,7 +202,7 @@ use crate::explorer::Services;
 use crate::follow_settings::{
     follow_autostart_setting, follow_drive_removals, follow_jump_list, follow_language_setting,
     follow_menu_learning, follow_pin_identity, follow_start_menu_setting, follow_takeover_setting,
-    follow_update_route, follow_win_e_hook, start_type_names,
+    follow_win_e_hook, start_type_names,
 };
 use crate::instance::{OpenRequest, Page, Request};
 use crate::open_request::{
@@ -360,8 +357,6 @@ fn app_main(mut args: Args) {
     if run_shell_host() || run_thumb_host() || run_video_host() || run_phone_host() {
         return;
     }
-    // Launched by the old version (auto-update): wait for it to exit before taking over residency.
-    update::wait_for_previous(&text_args());
     let started_at = Instant::now();
     // A launch in the background opens no window; any it opens later is no cold start.
     if !args.background {
@@ -616,7 +611,6 @@ fn app_main(mut args: Args) {
             cx,
         );
         follow_language_setting(&store, cx);
-        follow_update_route(&store, cx);
         let remotes = remote_shell::start(&store, cx);
         let system: Arc<dyn shell::Shell> = Arc::new(SystemShell);
         let archives = remote_shell::start_archives(Arc::clone(&system), &remotes, cx);
@@ -670,46 +664,15 @@ fn app_main(mut args: Args) {
                 cx,
             );
         }
-        // Auto-update: delete the old binary left from last time; check a bit after startup so it
-        // doesn't compete, then every hour while Arke keeps running (it can stay in the
-        // notification area for days). `auto_check` skips a tick that comes too soon after a check.
-        // A download that is waiting (from before Windows restarted) waits again; with
-        // automatic updates on it goes in when Arke quits (`update_quiet.rs`).
         if bench.is_none() {
-            let (pending_tx, pending_rx) = flume::bounded(1);
-            explorer::spawn_thread("update-cleanup", move || {
-                let pending = update::clean_up_old();
-                if pending.is_some() {
-                    update_quiet::probe_install_folder();
-                }
-                let _ = pending_tx.send(pending);
-            });
             update_quiet::mark_resident(resident, background);
             cx.on_app_quit(|cx| {
-                // Before the update goes in, which uses up why Arke quits.
                 platform::takeover::give_back_on_quit(update_quiet::quit_reason(), cx);
                 update_quiet::on_quit(cx);
                 platform::sys::before_quit();
                 // The process ends right after: the last lines (why it quit) go in the file first.
                 crashlog::flush(Duration::from_millis(200));
                 async {}
-            })
-            .detach();
-            cx.spawn(async move |cx| {
-                cx.background_executor()
-                    .timer(Duration::from_secs(15))
-                    .await;
-                if let Ok(Some(file)) = pending_rx.recv_async().await {
-                    cx.update(|cx| update_quiet::restore(file, cx));
-                }
-                // Hourly (`update::CHECK_EVERY_SECS` says why): nothing tells this PC that a
-                // release came out, so there is no event to wait for instead.
-                loop {
-                    cx.update(update::auto_check);
-                    cx.background_executor()
-                        .timer(Duration::from_secs(3600))
-                        .await;
-                }
             })
             .detach();
         }

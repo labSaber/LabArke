@@ -217,7 +217,7 @@ impl Workspace {
             },
             Target::Path(path) => path.clone(),
             Target::WebPage(url) => {
-                super::update_page::open_url(url, cx);
+                super::open_url::open_url(url, cx);
                 return;
             }
             Target::Workspace(name) => {

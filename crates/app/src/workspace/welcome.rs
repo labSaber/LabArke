@@ -1684,7 +1684,7 @@ impl Workspace {
     /// again, until its × is clicked. Read out as it appears; it doesn't take the keyboard. An
     /// update's notice, which takes the same corner, goes first.
     pub(super) fn render_welcome_tip(&self, cx: &mut Context<Self>) -> Option<AnyElement> {
-        if !self.pages.welcome_tip || crate::update::UpdateState::has_news(cx) {
+        if !self.pages.welcome_tip {
             return None;
         }
         let text = t!("welcome.tip").into_owned();
@@ -1730,72 +1730,6 @@ impl Workspace {
                 }),
         ))
     }
-}
-
-/// Whether What's new after an update offers the page: only the first time (it is recorded
-/// here), and not to someone who has been through it.
-pub(super) fn offer_once(cx: &mut App) -> bool {
-    let offer = current(cx).is_some_and(|s| !s.onboarding_done && !s.onboarding_offered);
-    if offer {
-        set(cx, |s| s.onboarding_offered = true);
-    }
-    offer
-}
-
-/// The What's new entry for someone who updated and hasn't been through the page, or `None`.
-/// The keyboard goes back to `page` when the welcome page closes (the entry is gone by then).
-pub(super) fn whats_new_entry(page: FocusHandle, cx: &App) -> Option<AnyElement> {
-    if current(cx).is_none_or(|s| s.onboarding_done) {
-        return None;
-    }
-    let open = crate::components::Button::new(
-        "whats-new-guide-open",
-        t!("onboarding.whats_new_open").into_owned(),
-    )
-    .variant(crate::components::ButtonVariant::Primary)
-    .key_stop()
-    .on_click(move |_, window, cx| open_guide(Some(page.clone()), window, cx));
-    Some(
-        div()
-            .id("whats-new-guide")
-            .debug_selector(|| "whats-new-guide".to_owned())
-            .p(theme::s_16())
-            .flex()
-            .items_center()
-            .gap(theme::s_12())
-            .rounded(theme::r_8())
-            .border_1()
-            .border_color(theme::signal_line())
-            .bg(theme::signal_wash())
-            .child(
-                svg()
-                    .path(Icon::Bolt.path())
-                    .flex_none()
-                    .size(theme::icon())
-                    .text_color(theme::signal()),
-            )
-            .child(
-                div()
-                    .flex_1()
-                    .min_w_0()
-                    .flex()
-                    .flex_col()
-                    .gap(theme::s_2())
-                    .child(
-                        div()
-                            .font_weight(theme::FW_STRONG)
-                            .child(t!("onboarding.whats_new_title").into_owned()),
-                    )
-                    .child(
-                        div()
-                            .text_size(theme::fs_12())
-                            .text_color(theme::text_muted())
-                            .child(t!("onboarding.whats_new_body").into_owned()),
-                    ),
-            )
-            .child(open)
-            .into_any_element(),
-    )
 }
 
 // --- Mini previews, drawn in the current theme ---

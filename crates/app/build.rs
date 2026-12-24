@@ -1,12 +1,12 @@
 //! Build info and Windows resources.
 //!
-//! - Version, channel, commit and update source come from env vars set by `cargo xtask build`;
+//! - Version, channel, commit and release repo come from env vars set by `cargo xtask build`;
 //!   unset means a dev build. `build_info.rs` reads them with `env!`.
 //!   - `ARKE_VERSION`: full version (`0.2.0`, `0.2.0-rc.1`, `0.2.0-nightly.20261110`), defaults to
 //!     the Cargo version
 //!   - `ARKE_CHANNEL`: `stable`, `rc`, `nightly`; defaults to `dev`
 //!   - `ARKE_COMMIT`: short commit hash; defaults to asking git
-//!   - `ARKE_RELEASES_REPO`: GitHub repo with releases (`owner/name`); empty disables update checks
+//!   - `ARKE_RELEASES_REPO`: GitHub repo used for issue/report links (`owner/name`)
 //! - Icon and file version info (`arke.rc` template). The icon is generated from SVG by
 //!   `cargo run -p genicon`.
 
@@ -33,35 +33,6 @@ fn git_commit() -> String {
         .ok()
         .filter(|o| o.status.success())
         .map_or_default(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
-}
-
-/// What's new in an RC or nightly build: its changes aren't in the changelogs yet, so the
-/// pending changesets go into `OUT_DIR/pending_changesets.txt` (separated by a U+001E line) for
-/// `whats_new.rs`. Stable and dev builds get an empty file.
-fn pending_changesets(manifest: &std::path::Path, channel: &str) {
-    let dir = manifest.join("../../.changeset");
-    println!("cargo:rerun-if-changed={}", dir.display());
-    let mut texts: Vec<(PathBuf, String)> = Vec::new();
-    if matches!(channel, "rc" | "nightly")
-        && let Ok(entries) = std::fs::read_dir(&dir)
-    {
-        for path in entries.flatten().map(|e| e.path()) {
-            let changeset = path.extension().is_some_and(|e| e == "md")
-                && path.file_name().is_some_and(|n| n != "README.md");
-            if changeset && let Ok(text) = std::fs::read_to_string(&path) {
-                texts.push((path, text));
-            }
-        }
-    }
-    texts.sort();
-    let joined: Vec<String> = texts.into_iter().map(|(_, t)| t).collect();
-    let out = PathBuf::from(std::env::var("OUT_DIR").unwrap_or_default());
-    if let Err(e) = std::fs::write(
-        out.join("pending_changesets.txt"),
-        joined.join("\n\u{1e}\n"),
-    ) {
-        panic!("writing pending_changesets.txt: {e}");
-    }
 }
 
 /// Writes `text`, compressed, to `OUT_DIR/name` for `texts.rs` to unpack.
@@ -132,70 +103,6 @@ fn pack_interface_texts(manifest: &Path) {
     let out = PathBuf::from(std::env::var("OUT_DIR").unwrap_or_default());
     if let Err(e) = std::fs::write(out.join("languages.rs"), code) {
         panic!("writing languages.rs: {e}");
-    }
-}
-
-/// The highlights' pictures for What's new, built into the exe: the last released version with
-/// highlights' in `assets/whats_new` (`cargo xtask version` puts them there), and for an RC or
-/// nightly build
-/// also its pending highlights' in `.changeset/media`. `OUT_DIR/whats_new_media.rs` lists them as
-/// `(name, light WebP, dark WebP)` for `whats_new.rs` (`name.webp` and `name-dark.webp`).
-fn whats_new_media(manifest: &Path, channel: &str) {
-    let released = manifest.join("assets/whats_new");
-    // A folder that doesn't exist would rerun the script on every build: then watch its parent.
-    let watched = if released.is_dir() {
-        released.clone()
-    } else {
-        manifest.join("assets")
-    };
-    println!("cargo:rerun-if-changed={}", watched.display());
-    let mut dirs = vec![released];
-    if matches!(channel, "rc" | "nightly") {
-        // Watched with the changesets (`pending_changesets`).
-        dirs.push(manifest.join("../../.changeset/media"));
-    }
-    let mut media: std::collections::BTreeMap<String, [Option<PathBuf>; 2]> =
-        std::collections::BTreeMap::new();
-    for dir in dirs {
-        let Ok(entries) = std::fs::read_dir(&dir) else {
-            continue;
-        };
-        for path in entries.flatten().map(|e| e.path()) {
-            let Some(stem) = path
-                .file_name()
-                .and_then(|n| n.to_str())
-                .and_then(|n| n.strip_suffix(".webp"))
-            else {
-                continue;
-            };
-            let (name, slot) = stem.strip_suffix("-dark").map_or((stem, 0), |n| (n, 1));
-            media.entry(name.to_owned()).or_default()[slot] = Some(path.clone());
-        }
-    }
-    let bytes = |path: Option<&PathBuf>| {
-        path.map_or_else(
-            || "None".to_owned(),
-            |p| {
-                format!(
-                    "Some(include_bytes!({:?}) as &[u8])",
-                    p.display().to_string()
-                )
-            },
-        )
-    };
-    let mut code = String::from("&[\n");
-    for (name, [light, dark]) in &media {
-        let _ = writeln!(
-            code,
-            "    ({name:?}, {}, {}),",
-            bytes(light.as_ref()),
-            bytes(dark.as_ref())
-        );
-    }
-    code.push_str("]\n");
-    let out = PathBuf::from(std::env::var("OUT_DIR").unwrap_or_default());
-    if let Err(e) = std::fs::write(out.join("whats_new_media.rs"), code) {
-        panic!("writing whats_new_media.rs: {e}");
     }
 }
 
@@ -328,8 +235,6 @@ fn main() {
         }
     }
 
-    pending_changesets(&manifest, &channel);
-    whats_new_media(&manifest, &channel);
     pack_documents(&manifest.join("../.."));
     pack_interface_texts(&manifest);
     delay_load();

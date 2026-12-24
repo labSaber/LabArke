@@ -1400,27 +1400,6 @@ pub(super) static ROWS: &[Row] = &[
         about::header,
     ),
     Row::new(
-        (P::About, G::AboutRows, 10),
-        "update",
-        "update.title",
-        about::update,
-    ),
-    Row::new(
-        (P::About, G::AboutRows, 20),
-        "whats-new",
-        "whats_new.link",
-        about::whats_new,
-    )
-    .sub(),
-    Row::new(
-        (P::About, G::AboutRows, 30),
-        "whats-new-auto",
-        "whats_new.auto",
-        about::whats_new_auto,
-    )
-    .sub()
-    .holds(on_off!(whats_new_auto)),
-    Row::new(
         (P::About, G::AboutRows, 40),
         "setup-guide",
         "onboarding.settings_title",
@@ -1432,14 +1411,6 @@ pub(super) static ROWS: &[Row] = &[
         "report.title",
         about::report,
     ),
-    Row::new(
-        (P::About, G::AboutAdvanced, 10),
-        "update-route",
-        "update.route",
-        about::update_route,
-    )
-    // A package manager owns the update (and its route) when the exe lives in its folder.
-    .when(|_| crate::update::package_manager().is_none()),
     Row::new(
         (P::About, G::AboutAdvanced, 20),
         "settings-file",
@@ -1632,9 +1603,7 @@ mod tests {
         let by_key = |key: &str| find(key).expect("the row exists");
         assert!(!by_key("status-chip").sub);
         assert_eq!(by_key("status-chip").group, by_key("show-checkboxes").group);
-        assert!(by_key("whats-new").sub && by_key("whats-new-auto").sub);
-        assert_eq!(by_key("whats-new").group, by_key("update").group);
-        for key in ["update-route", "settings-file", "uninstall"] {
+        for key in ["settings-file", "uninstall"] {
             assert_eq!(by_key(key).group, GroupId::AboutAdvanced, "{key}");
             assert!(!by_key(key).sub, "{key}");
         }

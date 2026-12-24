@@ -181,7 +181,6 @@ icons![
     Redo => "redo",
     CopyPath => "copy-path",
     Font => "font",
-    Update => "update",
     Feedback => "feedback",
     Tray => "tray",
     TabNew => "tab-new",

@@ -777,24 +777,6 @@ fn open_conout() {
     }
 }
 
-/// Waits up to `timeout` for the process `pid` to end; returns at once when there is no such
-/// process.
-pub fn wait_for_process(pid: u32, timeout: std::time::Duration) {
-    use windows::Win32::System::Threading::{
-        OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject,
-    };
-    let ms = u32::try_from(timeout.as_millis()).unwrap_or(u32::MAX);
-    // SAFETY: only requests wait access; no pointers.
-    if let Ok(handle) = unsafe { OpenProcess(PROCESS_SYNCHRONIZE, false, pid) } {
-        // SAFETY: OpenProcess returned a new handle that only this function holds.
-        let handle = unsafe { Owned::new(handle) };
-        // Ignored: the caller goes on the same way whether the process ended or the wait timed
-        // out.
-        // SAFETY: `handle` is open with wait access.
-        let _ = unsafe { WaitForSingleObject(*handle, ms) };
-    }
-}
-
 /// This thread at background priority: CPU, disk and memory.
 pub fn set_thread_background_priority() -> Result<(), impl std::fmt::Display> {
     use windows::Win32::System::Threading::{

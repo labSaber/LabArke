@@ -6,7 +6,7 @@ use rust_i18n::t;
 
 use crate::platform::tray::TrayCommand;
 
-pub(crate) use icon::{available, remove, set_takeover, set_update, set_visible};
+pub(crate) use icon::{available, remove, set_takeover, set_visible};
 
 /// The icon as a PNG, for a desktop that has none of Arke's in its icon theme (a portable
 /// copy, an install not yet run through the icon cache).
@@ -26,12 +26,11 @@ pub(crate) fn apply_activation_token(cx: &mut gpui::App) {
     }
 }
 
-/// The menu's words in the current language; `update` is the version of an update found.
-fn labels(update: Option<&str>) -> icon::Labels {
+/// The menu's words in the current language.
+fn labels() -> icon::Labels {
     icon::Labels {
         open: t!("tray.open").into_owned(),
         takeover: t!("tray.takeover").into_owned(),
         quit: t!("tray.quit").into_owned(),
-        update: update.map(|version| t!("tray.update", version = version).into_owned()),
     }
 }

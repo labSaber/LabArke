@@ -10,6 +10,4 @@ pub enum TrayCommand {
     ToggleTakeover,
     /// Quit Arke
     Quit,
-    /// Show the update that was found (its notes and Download)
-    Update,
 }

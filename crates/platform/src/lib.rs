@@ -23,7 +23,6 @@ pub mod disc;
 pub mod env_sync;
 pub mod error;
 pub mod hotkey;
-pub mod http;
 #[cfg(target_os = "linux")]
 pub mod linux;
 pub mod locale;

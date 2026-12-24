@@ -301,9 +301,6 @@ const STAYS_LOCAL: &[&str] = &[
     "explorer/view/context_bar.rs selection_button",
     "explorer/view/context_bar.rs extract_button",
     "explorer/bar_layout.rs edit_layout_button",
-    // Named like a control, but only lays out a version's highlight cards in What's new (one
-    // large, the others under it); `highlight_view` draws each card.
-    "workspace/whats_new_page.rs cards",
     // Shorthands for `view::buttons::ghost_button_inked`, which draws an IconButton.
     "explorer/view/buttons.rs ghost_button",
     "explorer/view/buttons.rs ghost_button_turned",
@@ -378,7 +375,6 @@ const STAYS_LOCAL: &[&str] = &[
     "workspace/settings_panel/rows.rs card",
     "workspace/settings_panel/appearance.rs font_card",
     "workspace/settings_panel/search_page.rs search_history_card",
-    "workspace/update_page.rs update_card",
     // Columns as toggled chips filled with the accent: no component has that look.
     "workspace/settings_panel/sorting.rs column_toggles",
     // Shorthands for `switch_with`, which draws the Switch component.
@@ -1523,52 +1519,8 @@ const SHARED_STATE: &[(&str, &str)] = &[
     ),
     ("update.rs FOUND", "how Arke was installed, read once"),
     (
-        "update.rs LAST_LOOK",
-        "when the program file was last checked for a replacement; never drawn",
-    ),
-    (
-        "update.rs MISSING",
-        "whether a package install has Arke's repository, read once",
-    ),
-    (
-        "update.rs JUST_UPDATED",
-        "this process is the new version; read at startup",
-    ),
-    (
-        "update.rs SETUP_RUNNING",
-        "an installer is running; read on a click, never drawn",
-    ),
-    (
-        "update.rs FAILED_SETUPS",
-        "installers that failed before this start; read before an update goes in, never drawn",
-    ),
-    (
-        "update_quiet.rs HEAD_START",
-        "started at sign-in; read at startup, never drawn",
-    ),
-    (
         "update_quiet.rs QUIT_REASON",
         "why the process quits; never drawn",
-    ),
-    (
-        "update_quiet.rs RESIDENT",
-        "whether this process stays in the background; never drawn",
-    ),
-    (
-        "update_quiet.rs WINDOW_WANTED",
-        "stops an update going in by itself, read on its background thread; never drawn",
-    ),
-    (
-        "update_quiet.rs WRITABLE",
-        "whether the install folder is writable, read once",
-    ),
-    (
-        "update_route.rs CURRENT",
-        "the update route, kept in step with the settings, which Settings follows",
-    ),
-    (
-        "update_route.rs LAST",
-        "the last update request's route, shown after UpdateState::set, which notifies",
     ),
     (
         "video_host.rs BLOCKED_UNTIL",
@@ -1869,10 +1821,6 @@ const NOT_DRAWN: &[(&str, &str)] = &[
         "a press comes from a finger; read when a drag starts",
     ),
     (
-        "update_quiet.rs HostGlobal",
-        "the updater's system access; never drawn",
-    ),
-    (
         "workspace.rs LastActiveWindow",
         "where folders from other programs open; never drawn",
     ),
@@ -1883,10 +1831,6 @@ const NOT_DRAWN: &[(&str, &str)] = &[
     (
         "workspace/welcome.rs WelcomeDecided",
         "the first run's welcome page was decided on at startup; never drawn",
-    ),
-    (
-        "workspace/whats_new_page.rs StartupDone",
-        "What's new was decided on at startup; never drawn",
     ),
 ];
 
@@ -2215,13 +2159,6 @@ const TEST_HOOKS: &[(&str, &str)] = &[
     ("app/properties.rs is_loaded_for_test", INSIDE),
     ("app/properties.rs is_stopped_for_test", INSIDE),
     ("app/properties.rs name_input_for_test", REACHES),
-    ("app/update.rs set_for_test", SETS_UP),
-    ("app/update_quiet.rs set_host_for_test", SETS_UP),
-    ("app/whats_new.rs set_localized_changelog_for_test", SETS_UP),
-    // A release's changelog with highlights, and their pictures, which the build only has for
-    // a real release.
-    ("app/whats_new.rs set_changelog_for_test", SETS_UP),
-    ("app/whats_new.rs set_media_for_test", SETS_UP),
     ("app/workspace.rs shared_preview_for_test", INSIDE),
     (
         "app/workspace/dialogs.rs archive_password_for_test",
@@ -2281,16 +2218,7 @@ const TEST_HOOKS: &[(&str, &str)] = &[
     ("app/workspace/tabstrip.rs strip_edges_for_test", DRAWN),
     ("app/workspace/tabstrip.rs strip_max_offset_for_test", DRAWN),
     ("app/workspace/tabstrip.rs strip_offset_for_test", DRAWN),
-    ("app/workspace/update_page.rs opened_urls_for_test", OUTSIDE),
     ("app/workspace/welcome.rs set_first_run_for_test", SETS_UP),
-    (
-        "app/workspace/whats_new_page.rs pretend_build_for_test",
-        SETS_UP,
-    ),
-    (
-        "app/workspace/whats_new_page.rs whats_new_for_test",
-        REACHES,
-    ),
     // Stands in for a server that keeps no extended attributes (#2228).
     ("platform/windows/fast_copy.rs refuse_eas_for_test", SETS_UP),
     // Stands in for security software that refuses Arke's own copy of a file.

@@ -38,7 +38,7 @@ pub(super) fn crumbs(cx: &mut VisualTestContext) -> Vec<String> {
 #[cfg_attr(not(windows), ignore = "written with Windows paths")]
 fn a_web_address_opens_in_the_browser(cx: &mut TestAppContext) {
     let opened = |cx: &mut VisualTestContext| {
-        cx.update(|_, cx| crate::workspace::update_page::opened_urls_for_test(cx))
+        cx.update(|_, cx| cx.try_global::<crate::workspace::open_url::OpenedUrls>().map(|u| u.0.clone()).unwrap_or_default())
     };
     let fs = FakeFs::new();
     fs.insert_many(r"C:\home", 1);

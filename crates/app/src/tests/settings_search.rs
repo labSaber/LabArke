@@ -327,8 +327,6 @@ fn every_page_is_searched(cx: &mut TestAppContext) {
             10,
             &[
                 "settings.settings_file",
-                "whats_new.link",
-                "whats_new.auto",
                 "onboarding.settings_title",
                 "report.title",
             ],

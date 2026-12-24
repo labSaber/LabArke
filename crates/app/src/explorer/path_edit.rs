@@ -166,7 +166,7 @@ impl Explorer {
             return;
         }
         if let Some(page) = self.typed_web_page(&text, cx) {
-            crate::workspace::update_page::open_url(&page, cx);
+            crate::workspace::open_url::open_url(&page, cx);
             return;
         }
         // Not a path (cmd, powershell, wt, `code .`, ...): run it in the current folder, like

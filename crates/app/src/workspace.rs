@@ -69,9 +69,8 @@ mod tooltips;
 // The uninstaller is Windows-only (`crate::uninstall`).
 #[cfg(windows)]
 mod uninstall_page;
-pub(crate) mod update_page;
+pub(crate) mod open_url;
 mod welcome;
-pub(crate) mod whats_new_page;
 pub(crate) use follow_rename::{Renames, follow_own_renames, follow_rename_everywhere};
 pub(crate) use home_page::home_on;
 pub(crate) use look::{apply_theme, chosen_accent};
@@ -170,9 +169,9 @@ pub(crate) fn bind_keys(cx: &mut App) {
     // go into the box and back (#1431).
     menuprefs::bind_keys(cx);
     menu_editor::bind_keys(cx);
-    // The folder keys also work on the pages that cover a tab (Home, Settings, the Recycle Bin,
-    // What's new), which step aside for the folder under them (#77).
-    for page in ["HomePage", "SettingsPage", "RecycleBin", "WhatsNewPage"] {
+    // The folder keys also work on the pages that cover a tab (Home, Settings, the Recycle Bin),
+    // which step aside for the folder under them (#77).
+    for page in ["HomePage", "SettingsPage", "RecycleBin"] {
         let page = Some(page);
         cx.bind_keys([
             KeyBinding::new("alt-left", crate::explorer::GoBack, page),
@@ -642,8 +641,6 @@ impl Workspace {
             }
             crate::session::activated(window.window_handle(), cx);
             crate::platform::sys::sync_ui_settings(cx);
-            // A package manager may have upgraded Arke while it ran in the background (#1920).
-            crate::update::landed_while_resident(cx);
             // "Follow Windows" accent: the system color may have just changed.
             this.sync_look(window, cx);
             this.recycle_refresh(cx);
@@ -687,7 +684,6 @@ impl Workspace {
             Stores::SHELF
                 | Stores::WORKSPACES
                 | Stores::PREFS
-                | Stores::UPDATE
                 | Stores::ADMIN_PROGRAMS,
             cx,
         );

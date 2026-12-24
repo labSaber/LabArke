@@ -22,7 +22,7 @@ use std::sync::Arc;
 
 use super::Workspace;
 use super::settings_panel::{SettingsEvent, SettingsPanel, expander};
-use super::update_page::{button, open_url};
+use super::open_url::{button, open_url};
 use crate::assets::Icon;
 use crate::build_info;
 use crate::settings::{Settings, SettingsStore};

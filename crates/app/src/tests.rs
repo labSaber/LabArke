@@ -102,7 +102,6 @@ mod properties_window;
 mod quick_look;
 mod quick_look_video;
 mod quiet_toasts;
-mod quiet_update;
 mod remote;
 mod row_marquee;
 mod scale;
@@ -141,7 +140,6 @@ mod touch;
 mod views;
 #[cfg(windows)]
 mod virtual_drop;
-mod whats_new;
 mod windows;
 mod workspaces_more;
 
@@ -2756,14 +2754,13 @@ fn tab_names(cx: &mut VisualTestContext) -> Vec<String> {
     tabs_read(cx).into_iter().map(|(name, _)| name).collect()
 }
 
-/// The page the shown tab shows (Home, Settings, the Recycle Bin, What's new), read from the
+/// The page the shown tab shows (Home, Settings, the Recycle Bin), read from the
 /// tab's name; `None` while it shows a folder.
 fn shown_page(cx: &mut VisualTestContext) -> Option<String> {
     let pages = [
         t!("home.title"),
         t!("settings.title"),
         t!("recycle.title"),
-        t!("whats_new.title"),
     ];
     tabs_read(cx)
         .into_iter()

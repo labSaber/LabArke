@@ -469,6 +469,6 @@ fn open_link(url: &str, cx: &mut App) {
     let lower = url.to_ascii_lowercase();
     if lower.starts_with("https://") || lower.starts_with("http://") || lower.starts_with("mailto:")
     {
-        crate::workspace::update_page::open_url(url, cx);
+        crate::workspace::open_url::open_url(url, cx);
     }
 }

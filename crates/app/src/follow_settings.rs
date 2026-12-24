@@ -13,7 +13,7 @@ use crate::global_search::GlobalSearch;
 use crate::open_request::{answer_taken_over, note_open_by, open_fresh};
 use crate::{
     child_hosts, drive_check, explorer, media, menu_rows, paths, platform, remote_shell, settings,
-    theme, update, update_route, workspace,
+    theme, update, workspace,
 };
 
 /// Drives removed, locked or dismounted from outside Arke: watchers on them were already closed
@@ -448,17 +448,6 @@ pub(crate) fn follow_menu_learning(store: &gpui::Entity<settings::SettingsStore>
 
 /// "Language" setting: switch when loaded or changed and redraw all windows (input placeholders
 /// update in new tabs only).
-/// Updates go through the download route in Settings (`update_route.rs`).
-pub(crate) fn follow_update_route(store: &gpui::Entity<settings::SettingsStore>, cx: &mut App) {
-    let apply = |store: &settings::SettingsStore| {
-        if store.loaded {
-            update_route::set(&store.settings.update_route);
-        }
-    };
-    apply(store.read(cx));
-    cx.observe(store, move |store, cx| apply(store.read(cx)))
-        .detach();
-}
 
 pub(crate) fn follow_language_setting(store: &gpui::Entity<settings::SettingsStore>, cx: &mut App) {
     let mut applied: Option<settings::Language> = None;

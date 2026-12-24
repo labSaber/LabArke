@@ -10,7 +10,6 @@ use std::time::{Duration, Instant};
 use gpui::Modifiers;
 
 use super::*;
-use crate::build_info::Channel;
 use crate::onboarding::Source;
 use crate::settings::{Density, Settings, SettingsStore, TabLayout, ThemeMode};
 
@@ -497,57 +496,3 @@ fn opens_again_from_settings_about(cx: &mut TestAppContext) {
     assert_eq!(shown_page(cx), Some(t!("settings.title").into_owned()));
 }
 
-/// Someone who updates gets an entry in What's new, not the page itself; the entry opens it,
-/// and is gone once the page was left.
-#[gpui::test]
-fn an_update_offers_the_page_in_whats_new(cx: &mut TestAppContext) {
-    // Versions with highlights: their pages open by themselves.
-    super::whats_new::use_highlights();
-    let (ws, cx) = start(cx);
-    change(cx, |s| s.whats_new_seen = Some("0.2.0".into()));
-    cx.update(|_, cx| {
-        SettingsStore::global(cx).update(cx, |s, _| s.set_first_run_for_test(false));
-        Workspace::pretend_build_for_test("0.3.0", Some(Channel::Stable), cx);
-    });
-    ws.update(cx, |_, cx| cx.notify());
-    cx.run_until_parked();
-    assert!(whats_new_tab(cx));
-    assert!(!welcome_tab(cx), "not the page itself");
-    click(cx, "whats-new-guide-open");
-    assert!(shown(cx));
-    cx.simulate_keystrokes("escape");
-    cx.run_until_parked();
-    assert!(!welcome_tab(cx));
-    assert!(cx.debug_bounds("whats-new-guide").is_none(), "done");
-}
-
-/// Whether a tab of the window shows What's new.
-fn whats_new_tab(cx: &mut VisualTestContext) -> bool {
-    let title = t!("whats_new.title");
-    tab_names(cx).iter().any(|name| *name == title)
-}
-
-/// The entry shows after the first update that has the page only, even if it wasn't used.
-#[gpui::test]
-fn the_whats_new_entry_shows_once(cx: &mut TestAppContext) {
-    super::whats_new::use_highlights();
-    let (ws, cx) = start(cx);
-    change(cx, |s| s.whats_new_seen = Some("0.2.0".into()));
-    for (version, entry) in [("0.3.0", true), ("0.4.0", false)] {
-        cx.update(|_, cx| {
-            SettingsStore::global(cx).update(cx, |s, _| s.set_first_run_for_test(false));
-            Workspace::pretend_build_for_test(version, Some(Channel::Stable), cx);
-        });
-        ws.update(cx, |_, cx| cx.notify());
-        cx.run_until_parked();
-        assert!(whats_new_tab(cx), "{version}: What's new opens");
-        assert_eq!(
-            cx.debug_bounds("whats-new-guide").is_some(),
-            entry,
-            "{version}"
-        );
-    }
-    let s = settings(cx);
-    assert!(s.onboarding_offered && !s.onboarding_done);
-    assert!(!welcome_tab(cx), "an update never opens the page");
-}

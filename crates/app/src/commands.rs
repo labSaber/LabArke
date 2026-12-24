@@ -24,13 +24,7 @@ use crate::settings::SettingsStore;
 const WORKSPACE: &[&str] = &["Workspace"];
 const EXPLORER: &[&str] = &["Explorer"];
 /// Also bound on the pages that cover a tab (`workspace.rs`).
-const EXPLORER_PAGES: &[&str] = &[
-    "Explorer",
-    "HomePage",
-    "SettingsPage",
-    "RecycleBin",
-    "WhatsNewPage",
-];
+const EXPLORER_PAGES: &[&str] = &["Explorer", "HomePage", "SettingsPage", "RecycleBin"];
 const LIST: &[&str] = &["FileList"];
 /// Where Tab walks the window's stops (`workspace/sidebar_keys.rs`).
 const TAB_STOPS: &[&str] = &[

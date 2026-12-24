@@ -97,8 +97,8 @@ pub(crate) use super::port::takeover::{
 };
 #[cfg(windows)]
 pub(crate) use super::windows::folder_handler::{
-    describe as describe_registration, follow_registration, give_back_for_missing,
-    give_back_on_quit, restore_cli, shell_allowed as registration_allowed,
+    describe as describe_registration, follow_registration, give_back_on_quit, restore_cli,
+    shell_allowed as registration_allowed,
 };
 /// Arke is quitting: elsewhere the registration names no program by its path, so nothing is
 /// given back.

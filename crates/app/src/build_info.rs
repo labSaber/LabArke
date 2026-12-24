@@ -1,10 +1,10 @@
-//! Version, channel and update source of this build (baked in by `build.rs` from env vars).
+//! Version, channel and release repo of this build (baked in by `build.rs` from env vars).
 
 /// Full version: `0.2.0`, `0.2.0-rc.1`, `0.2.0-nightly.20261110`
 pub(crate) const VERSION: &str = env!("ARKE_VERSION");
 /// Short commit hash (empty when built outside git)
 pub(crate) const COMMIT: &str = env!("ARKE_COMMIT");
-/// GitHub repo with releases (`owner/name`); empty disables update checks
+/// GitHub repo used for issue/report links (`owner/name`).
 pub(crate) const RELEASES_REPO: &str = env!("ARKE_RELEASES_REPO");
 /// Where Arke's source code is published (Settings › About › Source code).
 pub(crate) const SOURCE_URL: &str = "https://github.com/Koimsurai/Arke";

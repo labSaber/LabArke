@@ -594,7 +594,6 @@ impl Sidebar {
             return div().into_any_element();
         };
         if props.settings_open
-            || props.whats_new_open
             || props.welcome_open
             || ((props.recycle_open || props.home_open) && !can_back)
         {
@@ -617,7 +616,6 @@ impl Sidebar {
                     this.close_settings(&super::settings_panel::CloseSettings, window, cx);
                     this.close_recycle(window, cx);
                     this.close_home(window, cx);
-                    this.close_whats_new(window, cx);
                 }),
             );
             // The layout editor arranges it here too: over Home it found no Back (#1690).
@@ -877,14 +875,13 @@ impl Sidebar {
     }
 
     /// Settings, with a dot for a new version where the full sidebar shows "Update available".
-    fn rail_settings(&self, settings_open: bool, cx: &App) -> AnyElement {
+    fn rail_settings(&self, settings_open: bool, _cx: &App) -> AnyElement {
         rail_button(
             "rail-settings",
             icon(Icon::Settings, settings_open),
             &t!("settings.title"),
             settings_open,
         )
-        .children(update_dot(cx))
         .on_click(self.on_window(move |this, e: &ClickEvent, window, cx| {
             if this.ctrl_clicked_page(super::pages::PageKind::Settings, e.modifiers(), window, cx) {
                 return;
@@ -1508,16 +1505,3 @@ impl Sidebar {
     }
 }
 
-/// The new-version dot on the Settings button.
-fn update_dot(cx: &App) -> Option<AnyElement> {
-    crate::update::UpdateState::has_news(cx).then(|| {
-        div()
-            .absolute()
-            .top(crate::theme::scaled_px(6.))
-            .right(crate::theme::scaled_px(6.))
-            .size(crate::theme::scaled_px(7.))
-            .rounded(theme::R_FULL)
-            .bg(theme::signal())
-            .into_any_element()
-    })
-}

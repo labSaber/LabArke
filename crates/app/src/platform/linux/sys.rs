@@ -308,7 +308,7 @@ pub(crate) fn system_accent() -> Option<u32> {
 pub(crate) use super::instance::{
     Listener, apply_activation_token, ask, listen, quit_resident_of, resident_exists, send, serve,
 };
-pub(crate) use arke_platform::linux::instance::{process_exe, process_running, wait_for_process};
+pub(crate) use arke_platform::linux::instance::{process_exe, process_running};
 
 // What the desktop calls a file type, its icon, and whether a thumbnailer makes its pictures.
 pub(crate) use super::icons::{

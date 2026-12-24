@@ -6,7 +6,6 @@ mod admin;
 mod clipboard;
 mod drag_out;
 mod file_ops;
-pub(crate) mod http;
 mod icons;
 mod instance;
 pub(crate) mod shell;

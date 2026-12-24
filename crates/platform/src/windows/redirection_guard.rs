@@ -202,8 +202,7 @@ pub fn restart_unguarded(by_policy: impl FnOnce() -> bool) -> bool {
     }
 }
 
-/// Marks an Arke the installer starts (`installer/arke.iss`); an update's `--after-update 0` says
-/// the same.
+/// Marks an Arke the installer starts (`installer/arke.iss`).
 pub const FROM_SETUP_ARG: &str = "--from-setup";
 
 /// An Arke the installer started (`from_setup`) starts again through the desktop shell, like
@@ -413,8 +412,8 @@ mod tests {
     fn relaunch_keeps_the_arguments_as_they_came() {
         // What Setup's [Run] entries pass.
         assert_eq!(
-            parameters(r#""C:\Users\me\AppData\Local\Programs\Arke\arke.exe" --after-update 0"#),
-            "--relaunched --after-update 0"
+            parameters(r#""C:\Users\me\AppData\Local\Programs\Arke\arke.exe" --from-setup"#),
+            "--relaunched --from-setup"
         );
         assert_eq!(
             parameters(r#""C:\Program Files\Arke\arke.exe" --background"#),

@@ -286,8 +286,6 @@ pub(super) struct SidebarProps {
     pub(super) recycle_open: bool,
     /// Settings is showing in the active tab: its button is marked, and clicking it closes it.
     pub(super) settings_open: bool,
-    /// What's New is showing in the active tab: Back closes it.
-    pub(super) whats_new_open: bool,
     /// The welcome page is showing in the active tab: Back closes it, changing nothing.
     pub(super) welcome_open: bool,
     /// The window's active pane, whose places the sidebar lists and whose icons it draws.
@@ -307,7 +305,6 @@ impl SidebarProps {
         self.home_open
             || self.settings_open
             || self.recycle_open
-            || self.whats_new_open
             || self.welcome_open
     }
 }
@@ -554,7 +551,7 @@ impl Sidebar {
             props: SidebarProps::default(),
             view_watch: None,
             _stores_watch: crate::redraw::follow(
-                Stores::SETTINGS | Stores::SHELF | Stores::WORKSPACES | Stores::UPDATE,
+                Stores::SETTINGS | Stores::SHELF | Stores::WORKSPACES,
                 cx,
             ),
             tree: Tree::default(),
@@ -1095,7 +1092,6 @@ impl Workspace {
             home_open: self.home_open(),
             recycle_open: self.recycle_open(),
             settings_open: self.settings_open(),
-            whats_new_open: self.whats_new_open(),
             welcome_open: self.welcome_open(),
             view: Some(self.active_view().clone()),
             nav_tips: (self.nav_tip(true, cx), self.nav_tip(false, cx)),

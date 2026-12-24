@@ -271,9 +271,6 @@ pub(crate) mod tray {
     /// The menu's "Open folders in Arke" check mark: no menu here.
     pub(crate) fn set_takeover(_on: bool) {}
 
-    /// The menu's update entry: no menu here.
-    pub(crate) fn set_update(_version: Option<String>) {}
-
     /// Takes the icon away: there is none.
     pub(crate) fn remove() {}
 
@@ -284,35 +281,3 @@ pub(crate) mod tray {
 /// HTTPS GETs: Arke has no HTTP stack of its own, and the system's isn't wired up here, so every
 /// request fails.
 #[cfg(not(target_os = "linux"))] // Ported: `linux/http.rs`.
-pub(crate) mod http {
-    use crate::platform::http::HttpError;
-
-    /// Why every request fails here.
-    fn unsupported() -> HttpError {
-        HttpError::System("HTTP is not supported on this system yet".to_owned())
-    }
-
-    /// GETs `url` as text: fails, see the module.
-    pub(crate) fn get_text(_url: &str, _headers: &[&str]) -> Result<String, HttpError> {
-        Err(unsupported())
-    }
-
-    /// GETs `url` as text through `proxy`: fails, see the module.
-    pub(crate) fn get_text_via(
-        _url: &str,
-        _headers: &[&str],
-        _proxy: Option<&str>,
-    ) -> Result<String, HttpError> {
-        Err(unsupported())
-    }
-
-    /// GETs `url` into `file` through `proxy`: fails, see the module.
-    pub(crate) fn get_resumed_via(
-        _url: &str,
-        _file: &mut std::fs::File,
-        _progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
-        _proxy: Option<&str>,
-    ) -> Result<(), HttpError> {
-        Err(unsupported())
-    }
-}

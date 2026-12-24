@@ -24,14 +24,12 @@ pub struct Labels {
     pub takeover: String,
     /// Quits Arke.
     pub quit: String,
-    /// Shows the update that was found; `None` when there is none.
-    pub update: Option<String>,
 }
 
 /// What the app gives once: where the commands go, the menu's words and the icon.
 struct Setup {
     commands: flume::Sender<TrayCommand>,
-    labels: fn(Option<&str>) -> Labels,
+    labels: fn() -> Labels,
     /// The icon as pixels, for a desktop that has no icon of Arke's name in its theme.
     pixmap: Vec<ksni::Icon>,
 }
@@ -42,13 +40,11 @@ static SETUP: OnceLock<Setup> = OnceLock::new();
 struct Shown {
     handle: Option<Handle<Item>>,
     takeover: bool,
-    update: Option<String>,
 }
 
 static SHOWN: Mutex<Shown> = Mutex::new(Shown {
     handle: None,
     takeover: false,
-    update: None,
 });
 
 /// The xdg-activation token the desktop gave with the last click on the icon or its menu (the
@@ -65,7 +61,7 @@ pub fn take_activation_token() -> Option<String> {
 /// Sets up the command receiver (once); `labels` gives the menu's words each time it opens and
 /// `icon_png` is the icon as a PNG. Show the icon separately with [`set_visible`].
 pub fn install(
-    labels: fn(Option<&str>) -> Labels,
+    labels: fn() -> Labels,
     icon_png: &[u8],
 ) -> Option<flume::Receiver<TrayCommand>> {
     let (tx, rx) = flume::unbounded();
@@ -146,7 +142,6 @@ pub fn set_visible(visible: bool) -> bool {
         labels: setup.labels,
         pixmap: setup.pixmap.clone(),
         takeover: shown.takeover,
-        update: shown.update.clone(),
     };
     // Without a watcher yet (a desktop that is still starting, GNOME's extension off) the icon
     // is made all the same and appears when one comes.
@@ -172,15 +167,6 @@ pub fn set_takeover(on: bool) {
     }
 }
 
-/// The menu's update entry: the version of an update found, or none.
-pub fn set_update(version: Option<String>) {
-    let mut shown = SHOWN.lock();
-    shown.update.clone_from(&version);
-    if let Some(handle) = &shown.handle {
-        handle.update(|item| item.update = version);
-    }
-}
-
 /// Takes the icon away.
 pub fn remove() {
     let handle = SHOWN.lock().handle.take();
@@ -192,10 +178,9 @@ pub fn remove() {
 /// The icon the desktop shows.
 struct Item {
     commands: flume::Sender<TrayCommand>,
-    labels: fn(Option<&str>) -> Labels,
+    labels: fn() -> Labels,
     pixmap: Vec<ksni::Icon>,
     takeover: bool,
-    update: Option<String>,
 }
 
 impl Item {
@@ -259,11 +244,8 @@ impl ksni::Tray for Item {
     }
 
     fn menu(&self) -> Vec<MenuItem<Self>> {
-        let labels = (self.labels)(self.update.as_deref());
+        let labels = (self.labels)();
         let mut out = vec![Self::entry(labels.open, TrayCommand::Open)];
-        if let Some(update) = labels.update {
-            out.push(Self::entry(update, TrayCommand::Update));
-        }
         out.push(
             CheckmarkItem {
                 label: labels.takeover,
@@ -324,23 +306,21 @@ mod tests {
 
     use super::*;
 
-    fn labels(update: Option<&str>) -> Labels {
+    fn labels() -> Labels {
         Labels {
             open: "Open".to_owned(),
             takeover: "Open folders in Arke".to_owned(),
             quit: "Quit".to_owned(),
-            update: update.map(|v| format!("Update {v}")),
         }
     }
 
-    fn item(takeover: bool, update: Option<&str>) -> (Item, flume::Receiver<TrayCommand>) {
+    fn item(takeover: bool) -> (Item, flume::Receiver<TrayCommand>) {
         let (commands, rx) = flume::unbounded();
         let item = Item {
             commands,
             labels,
             pixmap: Vec::new(),
             takeover,
-            update: update.map(str::to_owned),
         };
         (item, rx)
     }
@@ -396,27 +376,12 @@ mod tests {
     }
 
     fn item_checked() -> (Item, flume::Receiver<TrayCommand>) {
-        item(true, None)
-    }
-
-    #[test]
-    fn the_update_found_is_an_entry_of_its_own() {
-        let (item, _) = item(false, Some("1.2.3"));
-        assert_eq!(
-            rows(&item),
-            [
-                "Open",
-                "Update 1.2.3",
-                "[ ] Open folders in Arke",
-                "---",
-                "Quit"
-            ]
-        );
+        item(true)
     }
 
     #[test]
     fn clicks_and_entries_send_their_commands() {
-        let (mut item, rx) = item(false, Some("1"));
+        let (mut item, rx) = item(false);
         item.activate(0, 0);
         assert_eq!(rx.try_recv(), Ok(TrayCommand::Open));
         let menu = item.menu();
@@ -433,7 +398,6 @@ mod tests {
             chosen,
             [
                 TrayCommand::Open,
-                TrayCommand::Update,
                 TrayCommand::ToggleTakeover,
                 TrayCommand::Quit
             ]

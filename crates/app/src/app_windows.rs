@@ -14,7 +14,7 @@ use crate::window_place::{
     clear_of_open_windows, default_window_size, later_window_bounds, restored_bounds,
 };
 use crate::workspace::Workspace;
-use crate::{explorer, platform, session, settings, theme, update, workspace};
+use crate::{explorer, platform, session, settings, theme, workspace};
 
 /// How long after a maximized window opened behind the others Windows may still activate it: it
 /// shows such a window later (`ShowWindowAsync(SW_MAXIMIZE)`), and maximizing always activates.
@@ -280,7 +280,7 @@ pub(crate) fn open_explorer_window(
     let (last, sessions, pinned, place, remembered, single_window, loaded) = {
         let store = settings::SettingsStore::global(cx).read(cx);
         let state = store.state.get();
-        let start = update::start_location(store.settings.start_location);
+        let start = store.settings.start_location;
         let last =
             (asked.is_none() && store.loaded && start == settings::StartLocation::LastFolder)
                 .then(|| state.recent.first().cloned())
@@ -311,9 +311,6 @@ pub(crate) fn open_explorer_window(
             .flatten();
         let remembered = state.window.clone();
         drop(state);
-        if store.loaded {
-            update::start_handled();
-        }
         (
             last,
             sessions,

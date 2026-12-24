@@ -7,7 +7,7 @@ use gpui::App;
 use crate::app_windows::{bring_to_front, last_window, open_explorer};
 use crate::explorer::Services;
 use crate::open_request::note_open_by;
-use crate::{platform, settings, update, update_quiet, workspace};
+use crate::{platform, settings, update_quiet};
 
 /// Resident mode: a notification area icon so Arke is reachable with all windows closed (left click
 /// opens a window, the menu can quit). `ARKE_NO_TRAY` skips it (temporary processes for automated
@@ -77,28 +77,6 @@ pub(crate) fn install_tray(
                     // The icon goes as Arke quits (below), which may wait for a copy.
                     update_quiet::quit(update_quiet::QuitReason::User, cx);
                 }
-                platform::tray::TrayCommand::Update => {
-                    platform::tray::apply_activation_token(cx);
-                    // The window used last (or a new one) shows the update's notes, with Download.
-                    let window = last_window(cx).or_else(|| {
-                        open_explorer(cx, &services, None, None, Instant::now())
-                            .then(|| last_window(cx))
-                            .flatten()
-                    });
-                    if let (Some(window), update::UpdateState::Available(release)) =
-                        (window, update::UpdateState::get(cx))
-                    {
-                        let _ = window.update(cx, |ws, window, cx| {
-                            bring_to_front(window, None);
-                            ws.open_whats_new(
-                                workspace::whats_new_page::Mode::Available(release),
-                                window,
-                                cx,
-                            );
-                        });
-                        cx.activate(true);
-                    }
-                }
             });
         }
     })
@@ -107,12 +85,4 @@ pub(crate) fn install_tray(
     // icon lingers until hovered.
     cx.on_app_quit(|_| async { platform::tray::remove() })
         .detach();
-    // The menu offers an update that was found (and not yet installed).
-    cx.observe_global::<update::UpdateState>(|cx| {
-        platform::tray::set_update(match update::UpdateState::get(cx) {
-            update::UpdateState::Available(r) if !update_quiet::hidden(cx) => Some(r.version),
-            _ => None,
-        });
-    })
-    .detach();
 }

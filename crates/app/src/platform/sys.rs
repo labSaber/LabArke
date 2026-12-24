@@ -137,14 +137,10 @@ pub(crate) use super::port::sys::windows_version;
 pub(crate) use super::port::sys::{
     background_work_ok, clock, lower_io_priority, open_in_explorer, run_elevated,
 };
-#[cfg(not(windows))]
-pub(crate) use super::port::sys::{connection_metered, shutting_down};
 #[cfg(windows)]
 pub(crate) use super::windows::{
     background_work_ok, clock, lower_io_priority, open_in_explorer, run_elevated, windows_version,
 };
-#[cfg(windows)]
-pub(crate) use super::windows::{connection_metered, shutting_down};
 
 // Drives
 #[cfg(not(windows))]
@@ -376,27 +372,18 @@ pub(crate) use super::windows::redirection_guard::{
 };
 
 // Arke's processes: priority and memory while waiting in the background, and starting helpers
-/// The program that replaced the running one on disk while it ran (a package manager's upgrade):
-/// Linux only. Windows' installer closes Arke before it replaces the file.
-#[cfg(not(windows))]
-pub(crate) use super::port::sys::replaced_program;
-#[cfg(windows)]
-pub(crate) const fn replaced_program() -> Option<std::path::PathBuf> {
-    None
-}
 #[cfg(not(windows))]
 pub(crate) use super::port::sys::{
     Crash, attach_parent_console, end_with_arke, memory_use, on_crash, process_running,
-    resource_counts, set_background_priority, set_thread_background_priority, wait_for_process,
-    without_any_console, without_console,
+    resource_counts, set_background_priority, without_any_console, without_console,
 };
 #[cfg(windows)]
 pub(crate) use super::windows::process::{
     Crash, allow_foreground, as_background_helper, attach_parent_console, cap_working_set,
     end_with_arke, gpu_memory, has_visible_window, keep_stdio_private, lift_working_set_cap,
     memory_use, on_crash, private_working_set, process_running, resource_counts,
-    set_background_priority, set_memory_priority_low, set_thread_background_priority,
-    trim_working_set, wait_for_process, without_any_console, without_console,
+    set_background_priority, set_memory_priority_low,
+    trim_working_set, without_any_console, without_console,
 };
 /// The private working set and the video memory this process uses, for the problem report's
 /// memory line: not read where the system has no such counters.

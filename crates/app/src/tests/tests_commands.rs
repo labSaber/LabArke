@@ -156,7 +156,7 @@ fn a_web_address_in_the_palette_opens_in_the_browser(cx: &mut TestAppContext) {
     cx.run_until_parked();
     cx.simulate_keystrokes("enter");
     cx.run_until_parked();
-    let opened = cx.update(|_, cx| crate::workspace::update_page::opened_urls_for_test(cx));
+    let opened = cx.update(|_, cx| cx.try_global::<crate::workspace::open_url::OpenedUrls>().map(|u| u.0.clone()).unwrap_or_default());
     assert_eq!(opened, ["https://example.com/a?b=1"]);
     ws.read_with(cx, |ws, _| {
         assert!(ws.palette.open.is_none());

@@ -342,7 +342,6 @@ dependencies = [
  "arke-core",
  "arke-indexd",
  "arke-lang",
- "arke-notes",
  "arke-platform",
  "arke-remote",
  "arke-ui",
@@ -357,8 +356,6 @@ dependencies = [
  "gpui-pre-windows",
  "image",
  "log",
- "minisign",
- "minisign-verify",
  "parking_lot",
  "percent-encoding",
  "proptest",
@@ -4713,12 +4710,6 @@ dependencies = [
  "rpassword",
  "scrypt 0.11.0",
 ]
-
-[[package]]
-name = "minisign-verify"
-version = "0.2.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "22f9645cb765ea72b8111f36c522475d2daa0d22c957a9826437e97534bc4e9e"
 
 [[package]]
 name = "miniz_oxide"

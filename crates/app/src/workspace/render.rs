@@ -11,7 +11,7 @@ use super::tooltips::note_menu_open;
 use super::{
     CompareFolders, DuplicateTab, GoHome, OpenPalette, OpenSetupGuide, OpenTerminal,
     OpenWorkspaces, SelectDifferences, ToggleSyncBrowsing, Workspace, drag_area, sidebar,
-    strip_drag_area, tabmove, tabstrip, update_page,
+    strip_drag_area, tabmove, tabstrip,
 };
 use crate::a11y::A11yExt as _;
 use crate::theme::{self, UiFont as _};
@@ -65,12 +65,10 @@ impl Render for Workspace {
         self.home_follow_navigation(cx);
         self.home_sync_favorite_images(window, cx);
         self.sync_history_pages(cx);
-        self.whats_new_follow_navigation(cx);
         self.welcome_follow_navigation(cx);
         // Once the pages followed the navigation: what the tab shows now is settled.
         self.keys_follow_content(window, cx);
         let questions = self.render_covered_questions(window, cx);
-        Self::whats_new_on_startup(window, cx);
         Self::welcome_on_startup(window, cx);
         self.save_session_if_changed(window, cx);
         self.refresh_compare(cx);
@@ -302,8 +300,6 @@ impl Render for Workspace {
             .children(place_menu)
             .children(questions)
             .children(self.render_welcome_tip(cx))
-            .children(update_page::update_notice(cx))
-            .children(self.render_updated_notice(cx))
             .children(self.render_recycle_ask())
             .children(self.dialogs.net())
             .children(self.dialogs.archive_password())
@@ -402,9 +398,7 @@ impl Workspace {
                 None => match self.render_home_page(window, cx) {
                     Some(page) => page,
                     None => {
-                        if let Some(page) = self.render_whats_new_page(window, cx) {
-                            self.over_covered_pane(page, cx)
-                        } else if let Some(page) = self.render_welcome_page(window, cx) {
+                        if let Some(page) = self.render_welcome_page(window, cx) {
                             self.over_covered_pane(page, cx)
                         } else {
                             self.hand_start_clock(start_clock, cx);

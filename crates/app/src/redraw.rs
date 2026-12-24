@@ -47,8 +47,6 @@ impl Stores {
     pub(crate) const UNDO: Self = Self(1 << 8);
     /// The items cut to the clipboard, drawn faded (`CutMarks`).
     pub(crate) const CUT: Self = Self(1 << 9);
-    /// The update found, and its download in the background (`UpdateState`, `update_quiet`).
-    pub(crate) const UPDATE: Self = Self(1 << 10);
     /// Why the global shortcut isn't registered (`global_hotkey`).
     pub(crate) const HOTKEY: Self = Self(1 << 11);
     /// The problem report as it will be sent, and the result of sending it (`report_page`).
@@ -121,10 +119,6 @@ pub(crate) fn follow<V: 'static>(stores: Stores, cx: &mut Context<V>) -> Vec<Sub
     }
     if stores.has(Stores::SIZES) {
         watch.push(cx.observe_global::<crate::explorer::sizes::SizesOutdated>(|_, cx| cx.notify()));
-    }
-    if stores.has(Stores::UPDATE) {
-        watch.push(cx.observe_global::<crate::update::UpdateState>(|_, cx| cx.notify()));
-        watch.push(cx.observe_global::<crate::update_quiet::Quiet>(|_, cx| cx.notify()));
     }
     if stores.has(Stores::HOTKEY) {
         watch.push(cx.observe_global::<crate::global_hotkey::State>(|_, cx| cx.notify()));

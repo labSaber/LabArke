@@ -41,7 +41,6 @@ const ICON_ID: u32 = 1;
 const MENU_OPEN: usize = 1;
 const MENU_QUIT: usize = 2;
 const MENU_TAKEOVER: usize = 3;
-const MENU_UPDATE: usize = 4;
 
 /// The menu's words, in the user's language when the menu opens.
 pub struct Labels {
@@ -51,13 +50,11 @@ pub struct Labels {
     pub takeover: String,
     /// Quits Arke.
     pub quit: String,
-    /// Shows the update that was found; `None` when there is none.
-    pub update: Option<String>,
 }
 
 static COMMANDS: OnceLock<flume::Sender<TrayCommand>> = OnceLock::new();
-/// Gives the menu's words, with the version of the update found (if any); set by [`install`].
-static LABELS: OnceLock<fn(Option<&str>) -> Labels> = OnceLock::new();
+/// Gives the menu's words; set by [`install`].
+static LABELS: OnceLock<fn() -> Labels> = OnceLock::new();
 static WINDOW: AtomicIsize = AtomicIsize::new(0);
 /// The icon is only there for a notification: the setting has it off.
 static FOR_NOTICE: AtomicBool = AtomicBool::new(false);
@@ -68,8 +65,6 @@ const NOTICE_TIMER: usize = 1;
 const NOTICE_AT_MOST_MS: u32 = 60_000;
 /// Whether "Open folders in Arke" is on, for the menu's check mark.
 static TAKEOVER: AtomicBool = AtomicBool::new(false);
-/// Version of an update that was found and isn't installed, for the menu.
-static UPDATE: parking_lot::Mutex<Option<String>> = parking_lot::Mutex::new(None);
 /// Message Windows broadcasts when the taskbar is recreated (id registered at runtime)
 static TASKBAR_CREATED: AtomicU32 = AtomicU32::new(0);
 /// Who is told when the taskbar is created again ([`follow_taskbar_restarts`]).
@@ -85,10 +80,7 @@ pub fn follow_taskbar_restarts(tx: Option<flume::Sender<()>>) {
 /// Set up the command receiver (once); `labels` gives the menu's words each time it opens. Show
 /// the icon separately with [`set_visible`]. `unnamed`: this copy has no shortcut of the
 /// installer's, which tells Windows its name for notifications. Call on the UI thread.
-pub fn install(
-    labels: fn(Option<&str>) -> Labels,
-    unnamed: bool,
-) -> Option<flume::Receiver<TrayCommand>> {
+pub fn install(labels: fn() -> Labels, unnamed: bool) -> Option<flume::Receiver<TrayCommand>> {
     let (tx, rx) = flume::unbounded();
     COMMANDS.set(tx).ok()?;
     UNNAMED.store(unnamed, Ordering::Relaxed);
@@ -226,10 +218,6 @@ pub fn set_takeover(on: bool) {
     TAKEOVER.store(on, Ordering::Relaxed);
 }
 
-/// Tells the menu about an update that was found (`None` once there is none to offer).
-pub fn set_update(version: Option<String>) {
-    *UPDATE.lock() = version;
-}
 
 /// Remove the icon (before quitting or when the setting is turned off). No-op if never added.
 pub fn remove() {
@@ -323,11 +311,10 @@ fn show_menu(hwnd: HWND) {
     let Some(labels) = LABELS.get() else {
         return;
     };
-    let labels = labels(UPDATE.lock().as_deref());
+    let labels = labels();
     let open = wide(&labels.open);
     let takeover = wide(&labels.takeover);
     let quit = wide(&labels.quit);
-    let update: Option<Vec<u16>> = labels.update.as_deref().map(wide);
     // SAFETY: a new popup menu; nothing is passed.
     let Ok(menu) = (unsafe { CreatePopupMenu() }) else {
         return;
@@ -336,12 +323,6 @@ fn show_menu(hwnd: HWND) {
     let menu = unsafe { Owned::new(menu) };
     // The AppendMenuW results below are ignored: an item that can't be added is missing from the
     // menu, and the rest still works.
-    if let Some(update) = &update {
-        // SAFETY: the menu is ours; the string outlives the call.
-        let _ = unsafe { AppendMenuW(*menu, MF_STRING, MENU_UPDATE, PCWSTR(update.as_ptr())) };
-        // SAFETY: the menu is ours.
-        let _ = unsafe { AppendMenuW(*menu, MF_SEPARATOR, 0, PCWSTR::null()) };
-    }
     // SAFETY: the menu is ours; the string outlives the call.
     let _ = unsafe { AppendMenuW(*menu, MF_STRING, MENU_OPEN, PCWSTR(open.as_ptr())) };
     let checked = if TAKEOVER.load(Ordering::Relaxed) {
@@ -388,7 +369,6 @@ fn show_menu(hwnd: HWND) {
         MENU_OPEN => send(TrayCommand::Open),
         MENU_TAKEOVER => send(TrayCommand::ToggleTakeover),
         MENU_QUIT => send(TrayCommand::Quit),
-        MENU_UPDATE => send(TrayCommand::Update),
         _ => {}
     }
 }

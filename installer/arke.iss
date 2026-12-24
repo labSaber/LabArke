@@ -7,18 +7,11 @@
 ; "all users" (Program Files). Besides the files it only writes the uninstall entry Windows lists
 ; under Settings > Apps, and for all users Arke's COM class (see [Registry]).
 ;
-; Arke's own updater runs a newer setup with /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
-; /NOREDIRECTIONGUARD, and /LAUNCH to start Arke again when it is done (with /BACKGROUND: in the
-; background, no window). Without /LAUNCH (Arke was quit) nothing starts; the next start is the new
-; version.
-;
 ; RedirectionGuard (#406): Inno Setup 6.7.0 and later turn on this Windows mitigation for Setup,
 ; and a process with it can't follow junctions a standard user made (Scoop's `current`: os error
 ; 448). 6.7.0 to 6.7.3 pass it on to the Arke started by [Run], and so does 6.7.4 when Setup didn't
 ; have to ask for elevation, as in a per-user install; Arke then starts itself again through the
-; desktop shell (crates/app/src/platform/windows/redirection_guard.rs). An update is per-user and
-; silent, so the updater turns the mitigation off for it (/NOREDIRECTIONGUARD); an install started
-; by hand keeps it.
+; desktop shell (crates/app/src/platform/windows/redirection_guard.rs).
 ; Uninstalling runs `arke.exe --uninstall --quiet` first, which undoes what Arke changed itself
 ; (the search service, "Open folders in Arke", saved passwords, its data folders). Settings are
 ; kept or removed as asked; /KEEPSETTINGS or /REMOVESETTINGS answer for the in-app "Remove Arke".
@@ -29,11 +22,8 @@
 ; a rename that failed left no Arke at all (#1723); and whatever runs from arke.exe had to be ended
 ; first, with the windows of the programs in Arke's menu helper (#1739). A running program can be
 ; renamed, and goes on with the file it started from.
-; When an update fails, the old version is there or goes back, and is started again. If no arke.exe
-; can be had at all, folders are handed back to File Explorer. Setup's log is kept as
-; setup-failed.log beside Arke's own log, and the download's signature is renamed to .failed: no
-; Arke runs a download without its signature, and one that knows the mark doesn't put that version
-; in by itself again (crates/app/src/update.rs, `failed_setups`).
+; If no arke.exe can be had at all, folders are handed back to File Explorer. Setup's log is kept
+; as setup-failed.log beside Arke's own log.
 
 ; 6.7.0 to 6.7.3 pass RedirectionGuard on to the programs [Run] starts (see above).
 #if Ver < EncodeVer(6,7,4)
@@ -345,14 +335,9 @@ Root: HKLM; Subkey: "Software\Classes\CLSID\{{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E33
 Root: HKLM; Subkey: "Software\Classes\AppID\{{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}"; ValueType: string; ValueName: "RunAs"; ValueData: "Interactive User"; Flags: uninsdeletekey; Check: IsAdminInstallMode
 
 [Run]
-; Each Arke started here says so (`--from-setup`, and 0 in `--after-update 0`): it starts itself
-; again through the desktop shell, or the programs it opens stay tied to Setup (#414).
+; Each Arke started here says so (`--from-setup`): it starts itself again through the desktop
+; shell, or the programs it opens stay tied to Setup (#414).
 Filename: "{app}\arke.exe"; Parameters: "--from-setup"; Description: "{cm:LaunchProgram,Arke}"; Flags: nowait postinstall skipifsilent runasoriginaluser
-; After an update Arke reopens the tabs that were open (`--after-update`; 0: the old process is
-; already gone, there is nothing to wait for).
-Filename: "{app}\arke.exe"; Parameters: "--after-update 0"; Check: LaunchAfterUpdate; Flags: nowait runasoriginaluser
-; Updated while Arke ran in the background with no window open: back in the background.
-Filename: "{app}\arke.exe"; Parameters: "--from-setup --background"; Check: LaunchInBackground; Flags: nowait runasoriginaluser
 
 [Code]
 const
@@ -388,18 +373,6 @@ end;
 function ShouldSkipPage(PageID: Integer): Boolean;
 begin
   Result := (PageID = wpSelectTasks) and RegKeyExists(HKA, UninstallKey);
-end;
-
-{ Arke's updater passes /LAUNCH so the new version starts when the silent update is done. }
-function LaunchAfterUpdate: Boolean;
-begin
-  Result := WizardSilent and HasParam('/LAUNCH') and not HasParam('/BACKGROUND');
-end;
-
-{ /LAUNCH /BACKGROUND: Arke ran in the background with no window, and goes back to that. }
-function LaunchInBackground: Boolean;
-begin
-  Result := WizardSilent and HasParam('/LAUNCH') and HasParam('/BACKGROUND');
 end;
 
 { Without the Ready page, the page before it starts the install: say so on its button. }
@@ -525,30 +498,12 @@ end;
 
 { What is done after a failure, with the old version back or not. }
 procedure AfterFailure(Back: Boolean);
-var
-  Code: Integer;
-  Source, Arguments: String;
 begin
-  { Arke would find the download again and put it in by itself, over and over. The file itself is
-    in use while Setup runs. }
-  Source := ExpandConstant('{srcexe}');
-  if Pos('\arke\updates\', Lowercase(Source)) > 0 then
-  begin
-    DeleteFile(Source + '.failed');
-    RenameFile(Source + '.minisig', Source + '.failed');
-  end;
   { Windows' list of apps got the new version's number when the files went in. }
   if Back and (KeptVersion <> '') then
     RegWriteStringValue(HKA, UninstallKey, 'DisplayVersion', KeptVersion);
   if not Back then
-    HandFoldersBack
-  else if not StartedByRun and WizardSilent and HasParam('/LAUNCH') then
-  begin
-    Arguments := '--after-update 0';
-    if HasParam('/BACKGROUND') then
-      Arguments := '--from-setup --background';
-    ExecAsOriginalUser(Exe, Arguments, '', SW_SHOWNORMAL, ewNoWait, Code);
-  end;
+    HandFoldersBack;
   Log(Format('Arke was not installed. The version from before is there: %d', [Ord(Back)]));
   if DirExists(ExpandConstant('{localappdata}\Arke')) then
     FileCopy(ExpandConstant('{log}'), ExpandConstant('{localappdata}\Arke\setup-failed.log'), False);

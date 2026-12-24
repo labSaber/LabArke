@@ -4472,21 +4472,21 @@ settings.folder_sizes_desc:
   pl: Tylko dyski lokalne
   uk: Лише локальні диски
 settings.about:
-  en: "About and updates"
-  zh-TW: "關於與更新"
-  zh-CN: "关于与更新"
-  de: "Info und Updates"
-  es: "Acerca de y actualizaciones"
-  pt-BR: "Sobre e atualizações"
-  ja: "バージョン情報と更新"
-  ru: "О программе и обновления"
-  fr: "À propos et mises à jour"
-  ko: "정보 및 업데이트"
-  th: "เกี่ยวกับและการอัปเดต"
-  vi: Giới thiệu và cập nhật
-  it: Informazioni e aggiornamenti
-  pl: Informacje i aktualizacje
-  uk: Про програму й оновлення
+  en: About
+  zh-TW: 關於
+  zh-CN: 关于
+  de: Info
+  es: Acerca de
+  pt-BR: Sobre
+  ja: バージョン情報
+  ru: О программе
+  fr: À propos
+  ko: 정보
+  th: เกี่ยวกับ
+  vi: Giới thiệu
+  it: Informazioni
+  pl: Informacje
+  uk: Про програму
 settings.about_tagline:
   en: A fast file explorer for Windows
   zh-TW: 快速的 Windows 檔案總管
@@ -5788,21 +5788,21 @@ uninstall.step_jump_list:
   pl: Lista skoków na pasku zadań
   uk: Список переходів на панелі завдань
 uninstall.step_data:
-  en: "Search index, log and downloaded updates (%{path})"
-  zh-TW: "搜尋索引、記錄與下載的更新（%{path}）"
-  zh-CN: "搜索索引、日志和下载的更新（%{path}）"
-  de: Suchindex, Protokoll und heruntergeladene Updates (%{path})
-  es: Índice de búsqueda, registro y actualizaciones descargadas (%{path})
-  pt-BR: Índice de pesquisa, log e atualizações baixadas (%{path})
-  ja: 検索インデックス、ログ、ダウンロードした更新 (%{path})
-  ru: "Индекс поиска, журнал и скачанные обновления (%{path})"
-  fr: "Index de recherche, journal et mises à jour téléchargées (%{path})"
-  ko: "검색 인덱스, 로그, 다운로드한 업데이트(%{path})"
-  th: "ดัชนีการค้นหา บันทึก และการอัปเดตที่ดาวน์โหลดไว้ (%{path})"
-  vi: Chỉ mục tìm kiếm, nhật ký và các bản cập nhật đã tải xuống (%{path})
-  it: Indice di ricerca, log e aggiornamenti scaricati (%{path})
-  pl: Indeks wyszukiwania, dziennik i pobrane aktualizacje (%{path})
-  uk: Індекс пошуку, журнал і завантажені оновлення (%{path})
+  en: "Search index and log (%{path})"
+  zh-TW: "搜尋索引與記錄（%{path}）"
+  zh-CN: "搜索索引和日志（%{path}）"
+  de: Suchindex und Protokoll (%{path})
+  es: Índice de búsqueda y registro (%{path})
+  pt-BR: Índice de pesquisa e log (%{path})
+  ja: 検索インデックスとログ (%{path})
+  ru: "Индекс поиска и журнал (%{path})"
+  fr: "Index de recherche et journal (%{path})"
+  ko: "검색 인덱스 및 로그(%{path})"
+  th: "ดัชนีการค้นหาและบันทึก (%{path})"
+  vi: Chỉ mục tìm kiếm và nhật ký (%{path})
+  it: Indice di ricerca e log (%{path})
+  pl: Indeks wyszukiwania i dziennik (%{path})
+  uk: Індекс пошуку та журнал (%{path})
 uninstall.step_settings:
   en: "Settings, favorites, workspaces and trusted hosts (%{path})"
   zh-TW: "設定、最愛、工作區與信任的主機（%{path}）"

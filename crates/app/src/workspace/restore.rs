@@ -185,8 +185,7 @@ impl Workspace {
             return;
         }
         let startup = std::mem::replace(&mut self.startup, Startup::Done);
-        let start = crate::update::start_location(store.settings.start_location);
-        crate::update::start_handled();
+        let start = store.settings.start_location;
         // The last session, as read with the settings: a copy, so nothing holds it while the tabs
         // open (they save themselves into it).
         let last = store.state.get().clone();

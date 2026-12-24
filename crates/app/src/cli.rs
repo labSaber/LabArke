@@ -5,7 +5,7 @@ use std::path::PathBuf;
 
 use crate::bench::BenchMode;
 use crate::instance::{NEW_WINDOW_ARG, Page};
-use crate::{platform, text_input, update};
+use crate::{platform, text_input};
 
 /// What `--bench` asked for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -41,8 +41,7 @@ pub(crate) struct Args {
     /// Started by COM for the folder verbs (`-Embedding`, `platform/windows/folder_com.rs`): like
     /// `--background`, and when another Arke is resident, pass the calls on to it
     pub(crate) embedding: bool,
-    /// Started by the installer (`--from-setup`, or an update's `--after-update 0`): starts again
-    /// through the desktop shell (#414)
+    /// Started by the installer (`--from-setup`): starts again through the desktop shell (#414)
     pub(crate) from_setup: bool,
 }
 
@@ -133,24 +132,11 @@ fn parse_args_from(mut it: impl Iterator<Item = std::ffi::OsString>) -> Args {
             // nothing to do.
             Some(platform::sys::RELAUNCHED_ARG) => {}
             Some(platform::sys::FROM_SETUP_ARG) => args.from_setup = true,
-            // Just updated: the old process's pid follows (already waited for at the start of
-            // app_main); 0 from the installer, which started this copy.
-            Some(update::AFTER_UPDATE_ARG) => {
-                if it.next().is_some_and(|pid| pid == "0") {
-                    args.from_setup = true;
-                }
-                update::mark_just_updated();
-            }
             Some(flag) if platform::takeover::is_server_start_arg(flag) => args.embedding = true,
             // An empty argument (`arke.exe ""`, a shortcut with an empty %1) names no folder.
             _ if arg.is_empty() => {}
             _ => args.path = Some(path_arg(&arg)),
         }
-    }
-    // Updated in the background with no window open: the next window opens where the settings
-    // say, as after any background start; there were no tabs to bring back.
-    if args.background {
-        update::start_handled();
     }
     args
 }
@@ -267,20 +253,14 @@ mod arg_tests {
         assert!(args.new_window);
     }
 
-    /// #414: an Arke the installer started knows it, from `--from-setup` or an update's pid 0; one
-    /// the old Arke started after updating itself (its pid) doesn't.
+    /// #414: an Arke the installer started knows it from `--from-setup`.
     #[test]
     fn a_start_by_the_installer_is_told() {
         use crate::platform::sys::FROM_SETUP_ARG;
-        for setup in [
-            &[FROM_SETUP_ARG][..],
-            &["--after-update", "0"],
-            &[FROM_SETUP_ARG, "--background"],
-        ] {
+        for setup in [&[FROM_SETUP_ARG][..], &[FROM_SETUP_ARG, "--background"]] {
             let args = parse(setup);
             assert!(args.from_setup && args.path.is_none(), "{setup:?}");
         }
-        assert!(!parse(&["--after-update", "4242"]).from_setup);
         assert!(!parse(&["--background"]).from_setup);
         assert!(!parse(&[]).from_setup);
     }
