@@ -7,983 +7,190 @@ _version: 2
 
 start.too_old:
   en: "This version of Windows is too old for Arke. It needs Windows 10 version 1809, Windows Server 2019 or later."
-  zh-TW: "這個 Windows 版本太舊，無法執行 Arke。需要 Windows 10 1809、Windows Server 2019 或更新的版本。"
   zh-CN: "此 Windows 版本太旧，无法运行 Arke。需要 Windows 10 1809、Windows Server 2019 或更新的版本。"
-  de: "Diese Windows-Version ist zu alt für Arke. Erforderlich ist Windows 10 Version 1809, Windows Server 2019 oder neuer."
-  es: "Esta versión de Windows es demasiado antigua para Arke. Se necesita Windows 10 versión 1809, Windows Server 2019 o posterior."
-  pt-BR: "Esta versão do Windows é antiga demais para o Arke. É necessário o Windows 10 versão 1809, o Windows Server 2019 ou mais recente."
-  ja: "この Windows は古いため、Arke を実行できません。Windows 10 バージョン 1809、Windows Server 2019 以降が必要です。"
-  ru: "Эта версия Windows слишком старая для Arke. Требуется Windows 10 версии 1809, Windows Server 2019 или новее."
-  fr: "Cette version de Windows est trop ancienne pour Arke. Il faut Windows 10 version 1809, Windows Server 2019 ou une version ultérieure."
-  ko: "이 Windows 버전은 너무 오래되어 Arke를 실행할 수 없습니다. Windows 10 버전 1809, Windows Server 2019 이상이 필요합니다."
-  th: "Windows รุ่นนี้เก่าเกินไปสำหรับ Arke ต้องใช้ Windows 10 เวอร์ชัน 1809, Windows Server 2019 หรือใหม่กว่า"
-  vi: "Phiên bản Windows này quá cũ để chạy Arke. Cần Windows 10 phiên bản 1809, Windows Server 2019 trở lên."
-  it: "Questa versione di Windows è troppo vecchia per Arke. Serve Windows 10 versione 1809, Windows Server 2019 o successiva."
-  pl: "Ta wersja systemu Windows jest za stara dla Arke. Wymagany jest Windows 10 w wersji 1809, Windows Server 2019 lub nowszy."
-  uk: "Ця версія Windows застаріла для Arke. Потрібна Windows 10 версії 1809, Windows Server 2019 або новіша."
 welcome.later_hint:
   en: "You can change these later in Settings › General and Settings › Integration"
-  zh-TW: "之後可以在 設定 › 一般 與 設定 › 整合 更改"
   zh-CN: "之后可以在 设置 › 常规 和 设置 › 集成 中更改"
-  de: "Sie können dies später unter Einstellungen › Allgemein und Einstellungen › Integration ändern"
-  es: "Puede cambiarlo más tarde en Configuración › General y Configuración › Integración"
-  pt-BR: "Você pode mudar isso depois em Configurações › Geral e Configurações › Integração"
-  ja: "後から [設定] › [全般] と [設定] › [統合] で変更できます"
-  ru: "Позже это можно изменить в разделах Параметры › Общие и Параметры › Интеграция"
-  fr: "Vous pourrez les modifier plus tard dans Paramètres › Général et Paramètres › Intégration"
-  ko: "나중에 설정 › 일반 및 설정 › 통합에서 변경할 수 있습니다"
-  th: "คุณเปลี่ยนค่าเหล่านี้ภายหลังได้ใน การตั้งค่า › ทั่วไป และ การตั้งค่า › การผสานรวม"
-  vi: Bạn có thể thay đổi những mục này sau trong Cài đặt › Chung và Cài đặt › Tích hợp
-  it: Puoi cambiarle in seguito in Impostazioni › Generali e Impostazioni › Integrazione
-  pl: Możesz to później zmienić w obszarach Ustawienia › Ogólne i Ustawienia › Integracja
-  uk: Це можна змінити пізніше в розділах Налаштування › Загальні та Налаштування › Інтеграція
 # ─── Welcome page sections (first run, Settings > About, command palette)
 onboarding.welcome:
   en: "Welcome to Arke"
-  zh-TW: "歡迎使用 Arke"
   zh-CN: "欢迎使用 Arke"
-  de: "Willkommen bei Arke"
-  es: "Le damos la bienvenida a Arke"
-  pt-BR: "Boas-vindas ao Arke"
-  ja: "Arke へようこそ"
-  ru: "Добро пожаловать в Arke"
-  fr: "Bienvenue dans Arke"
-  ko: "Arke에 오신 것을 환영합니다"
-  th: "ยินดีต้อนรับสู่ Arke"
-  vi: Chào mừng bạn đến với Arke
-  it: Ti diamo il benvenuto in Arke
-  pl: Witamy w Arke
-  uk: Вітаємо в Arke
 onboarding.source_title:
   en: "Where are you coming from?"
-  zh-TW: "你之前用哪個檔案管理工具？"
   zh-CN: "你之前用哪个文件管理器？"
-  de: "Welchen Dateimanager haben Sie bisher benutzt?"
-  es: "¿Qué administrador de archivos usaba?"
-  pt-BR: "Qual gerenciador de arquivos você usava?"
-  ja: "これまで使っていたファイル マネージャーは?"
-  ru: "Чем вы пользовались раньше?"
-  fr: "D'où venez-vous ?"
-  ko: "이전에 어떤 파일 관리자를 사용하셨나요?"
-  th: "คุณย้ายมาจากโปรแกรมใด"
-  vi: Trước đây bạn dùng gì?
-  it: Da quale programma arrivi?
-  pl: Z jakiego programu przechodzisz?
-  uk: Яким файловим менеджером ви користувалися раніше?
 onboarding.source_desc:
   en: "Arke can work the way you're used to. Everything can be changed later in Settings."
-  zh-TW: "Arke 可以照你習慣的方式運作。之後都能在設定裡更改。"
   zh-CN: "Arke 可以按你习惯的方式工作。之后都能在设置中更改。"
-  de: "Arke kann so arbeiten, wie Sie es gewohnt sind. Alles lässt sich später in den Einstellungen ändern."
-  es: "Arke puede funcionar como está acostumbrado. Puede cambiarlo todo más tarde en Configuración."
-  pt-BR: "O Arke pode funcionar do jeito que você está acostumado. Tudo pode ser mudado depois em Configurações."
-  ja: "使い慣れた動作に合わせられます。あとから [設定] ですべて変更できます。"
-  ru: "Arke может работать так, как вы привыкли. Все можно изменить позже в параметрах."
-  fr: "Arke peut fonctionner comme vous en avez l'habitude. Tout peut être modifié plus tard dans les paramètres."
-  ko: "Arke는 익숙한 방식대로 동작할 수 있습니다. 모든 항목은 나중에 설정에서 변경할 수 있습니다."
-  th: "Arke ทำงานได้ตามแบบที่คุณคุ้นเคย เปลี่ยนทุกอย่างได้ภายหลังในการตั้งค่า"
-  vi: Arke có thể hoạt động theo cách bạn quen dùng. Mọi thứ đều có thể thay đổi sau trong Cài đặt.
-  it: Arke può funzionare come sei abituato. Tutto si può cambiare in seguito nelle Impostazioni.
-  pl: Arke może działać tak, jak jesteś przyzwyczajony. Wszystko można później zmienić w Ustawieniach.
-  uk: Arke може працювати так, як вам звично. Усе можна змінити пізніше в налаштуваннях.
 onboarding.from_explorer:
   en: "Windows File Explorer"
-  zh-TW: "Windows 檔案總管"
   zh-CN: "Windows 文件资源管理器"
-  de: "Windows-Datei-Explorer"
-  es: "Explorador de archivos"
-  pt-BR: "Explorador de Arquivos"
-  ja: "Windows エクスプローラー"
-  ru: "Проводник Windows"
-  fr: "Explorateur de fichiers Windows"
-  ko: "Windows 파일 탐색기"
-  th: "File Explorer ของ Windows"
-  vi: Windows File Explorer
-  it: Esplora file di Windows
-  pl: Eksplorator plików systemu Windows
-  uk: Провідник Windows
 onboarding.changes:
   en: "Get started changes:"
-  zh-TW: "按「開始使用」後會變更："
   zh-CN: "点击“开始使用”后会更改："
-  de: "Mit „Los geht’s“ ändert sich:"
-  es: "Al pulsar Empezar cambia:"
-  pt-BR: "Ao clicar em Começar, muda:"
-  ja: "[始める] で変わる設定:"
-  ru: "Что изменится при начале работы:"
-  fr: "Ce que « Commencer » modifie :"
-  ko: "시작하기로 바뀌는 설정:"
-  th: "สิ่งที่จะเปลี่ยนเมื่อเริ่มต้นใช้งาน:"
-  vi: "Bắt đầu sẽ thay đổi:"
-  it: "Con Inizia cambia:"
-  pl: "Po wybraniu opcji Rozpocznij zmieni się:"
-  uk: "Після «Почати» буде змінено:"
 onboarding.no_changes:
   en: "Arke already works this way."
-  zh-TW: "Arke 已經是這樣設定了。"
   zh-CN: "Arke 已经是这样设置的。"
-  de: "Arke ist bereits so eingestellt."
-  es: "Arke ya funciona así."
-  pt-BR: "O Arke já funciona assim."
-  ja: "Arke はすでにこの設定です。"
-  ru: "Arke уже работает так."
-  fr: "Arke fonctionne déjà ainsi."
-  ko: "Arke는 이미 이렇게 동작합니다."
-  th: "Arke ทำงานแบบนี้อยู่แล้ว"
-  vi: Arke đã hoạt động theo cách này rồi.
-  it: Arke funziona già in questo modo.
-  pl: Arke już tak działa.
-  uk: Arke вже працює так.
 onboarding.column:
   en: "%{name} column"
-  zh-TW: "「%{name}」欄"
   zh-CN: "“%{name}”列"
-  de: "Spalte „%{name}“"
-  es: "Columna %{name}"
-  pt-BR: "Coluna %{name}"
-  ja: "[%{name}] 列"
-  ru: "Столбец «%{name}»"
-  fr: "Colonne %{name}"
-  ko: "'%{name}' 열"
-  th: "คอลัมน์%{name}"
-  vi: Cột %{name}
-  it: Colonna “%{name}”
-  pl: Kolumna „%{name}”
-  uk: Стовпець «%{name}»
 onboarding.on:
   en: "On"
-  zh-TW: "開啟"
   zh-CN: "开启"
-  de: "Ein"
-  es: "Activado"
-  pt-BR: "Ativado"
-  ja: "オン"
-  ru: "Вкл."
-  fr: "Activé"
-  ko: "켜짐"
-  th: "เปิด"
-  vi: Bật
-  it: Attivo
-  pl: Włączone
-  uk: Увімкнено
 onboarding.off:
   en: "Off"
-  zh-TW: "關閉"
   zh-CN: "关闭"
-  de: "Aus"
-  es: "Desactivado"
-  pt-BR: "Desativado"
-  ja: "オフ"
-  ru: "Выкл."
-  fr: "Désactivé"
-  ko: "꺼짐"
-  th: "ปิด"
-  vi: Tắt
-  it: Disattivato
-  pl: Wyłączone
-  uk: Вимкнено
 onboarding.look_title:
   en: "Pick a look"
-  zh-TW: "選擇外觀"
   zh-CN: "选择外观"
-  de: "Aussehen wählen"
-  es: "Elija una apariencia"
-  pt-BR: "Escolha a aparência"
-  ja: "外観を選ぶ"
-  ru: "Выберите оформление"
-  fr: "Choisissez une apparence"
-  ko: "모양 선택"
-  th: "เลือกรูปลักษณ์"
-  vi: Chọn giao diện
-  it: Scegli un aspetto
-  pl: Wybierz wygląd
-  uk: Виберіть вигляд
 onboarding.look_desc:
   en: "Changes show right away."
-  zh-TW: "選了馬上套用。"
   zh-CN: "选择后立即生效。"
-  de: "Änderungen sind sofort zu sehen."
-  es: "Los cambios se ven al instante."
-  pt-BR: "As mudanças aparecem na hora."
-  ja: "選ぶとすぐに反映されます。"
-  ru: "Изменения видны сразу."
-  fr: "Les changements s'appliquent tout de suite."
-  ko: "변경 사항이 바로 표시됩니다."
-  th: "การเปลี่ยนแปลงจะแสดงทันที"
-  vi: Thay đổi được áp dụng ngay.
-  it: Le modifiche si vedono subito.
-  pl: Zmiany są widoczne od razu.
-  uk: Зміни застосовуються одразу.
 onboarding.connect_title:
   en: "Open folders in Arke?"
-  zh-TW: "要用 Arke 開啟資料夾嗎？"
   zh-CN: "要用 Arke 打开文件夹吗？"
-  de: "Ordner in Arke öffnen?"
-  es: "¿Abrir carpetas en Arke?"
-  pt-BR: "Abrir pastas no Arke?"
-  ja: "フォルダーを Arke で開きますか?"
-  ru: "Открывать папки в Arke?"
-  fr: "Ouvrir les dossiers dans Arke ?"
-  ko: "Arke에서 폴더를 여시겠습니까?"
-  th: "เปิดโฟลเดอร์ใน Arke ไหม"
-  vi: Mở thư mục bằng Arke?
-  it: Aprire le cartelle in Arke?
-  pl: Otwierać foldery w Arke?
-  uk: Відкривати папки в Arke?
 onboarding.connect_desc:
   en: "Choose how much of File Explorer's work Arke takes on."
-  zh-TW: "選擇要讓 Arke 接手多少檔案總管的工作。"
   zh-CN: "选择让 Arke 接手多少文件资源管理器的工作。"
-  de: "Wählen Sie, wie viel Arke vom Datei-Explorer übernimmt."
-  es: "Elija cuánto del trabajo del Explorador de archivos asume Arke."
-  pt-BR: "Escolha quanto do trabalho do Explorador de Arquivos o Arke assume."
-  ja: "エクスプローラーの役割をどこまで Arke に任せるかを選びます。"
-  ru: "Выберите, какую часть работы Проводника возьмет на себя Arke."
-  fr: "Choisissez la part du travail de l'Explorateur de fichiers qu'Arke reprend."
-  ko: "파일 탐색기의 역할을 Arke가 어디까지 맡을지 선택하세요."
-  th: "เลือกว่าจะให้ Arke รับช่วงงานของ File Explorer มากน้อยเพียงใด"
-  vi: Chọn mức độ Arke đảm nhận công việc của File Explorer.
-  it: Scegli quanto del lavoro di Esplora file deve svolgere Arke.
-  pl: Wybierz, jak dużo pracy Eksploratora plików ma przejąć Arke.
-  uk: Виберіть, яку частину роботи Провідника Arke візьме на себе.
 onboarding.takeover_off:
   en: "Keep File Explorer"
-  zh-TW: "繼續用檔案總管"
   zh-CN: "继续使用文件资源管理器"
-  de: "Datei-Explorer behalten"
-  es: "Seguir con el Explorador de archivos"
-  pt-BR: "Manter o Explorador de Arquivos"
-  ja: "エクスプローラーのまま"
-  ru: "Оставить Проводник"
-  fr: "Garder l'Explorateur de fichiers"
-  ko: "파일 탐색기 유지"
-  th: "ใช้ File Explorer ต่อไป"
-  vi: Giữ File Explorer
-  it: Mantieni Esplora file
-  pl: Zachowaj Eksplorator plików
-  uk: Залишити Провідник
 # The same choice on Linux, where the desktop's own file manager (GNOME Files, Dolphin...) opens
 # folders until Arke does.
 onboarding.takeover_off_linux:
   en: "Keep the current file manager"
-  zh-TW: "繼續用目前的檔案管理員"
   zh-CN: "继续使用当前的文件管理器"
-  de: "Bisherigen Dateimanager behalten"
-  es: "Seguir con el gestor de archivos actual"
-  pt-BR: "Manter o gerenciador de arquivos atual"
-  ja: "今のファイル マネージャーのまま"
-  ru: "Оставить текущий файловый менеджер"
-  fr: "Garder le gestionnaire de fichiers actuel"
-  ko: "현재 파일 관리자 유지"
-  th: "ใช้ตัวจัดการไฟล์ปัจจุบันต่อไป"
-  vi: Giữ trình quản lý tệp hiện tại
-  it: Mantieni il gestore file attuale
-  pl: Zachowaj obecny menedżer plików
-  uk: Залишити поточний файловий менеджер
 onboarding.takeover_off_desc:
   en: "Arke opens only when you start it"
-  zh-TW: "只有你自己啟動時才開 Arke"
   zh-CN: "只有你自己启动时才打开 Arke"
-  de: "Arke öffnet sich nur, wenn Sie es starten"
-  es: "Arke solo se abre cuando usted lo inicia"
-  pt-BR: "O Arke só abre quando você o inicia"
-  ja: "Arke は自分で起動したときだけ開きます"
-  ru: "Arke открывается только когда вы его запускаете"
-  fr: "Arke ne s'ouvre que lorsque vous le lancez"
-  ko: "Arke는 직접 실행할 때만 열립니다"
-  th: "Arke จะเปิดเมื่อคุณเริ่มใช้งานเองเท่านั้น"
-  vi: Arke chỉ mở khi bạn tự khởi động nó
-  it: Arke si apre solo quando lo avvii tu
-  pl: Arke otwiera się tylko po jego uruchomieniu
-  uk: Arke відкривається, лише коли ви його запустите
 onboarding.takeover_folders_desc:
   en: "Folders from other apps open in Arke"
-  zh-TW: "其他程式開的資料夾改用 Arke 開啟"
   zh-CN: "其他程序打开的文件夹改用 Arke 打开"
-  de: "Ordner aus anderen Apps öffnen sich in Arke"
-  es: "Las carpetas de otras aplicaciones se abren en Arke"
-  pt-BR: "Pastas de outros apps abrem no Arke"
-  ja: "ほかのアプリのフォルダーを Arke で開きます"
-  ru: "Папки из других приложений открываются в Arke"
-  fr: "Les dossiers d'autres applications s'ouvrent dans Arke"
-  ko: "다른 앱의 폴더를 Arke에서 엽니다"
-  th: "โฟลเดอร์จากแอปอื่นจะเปิดใน Arke"
-  vi: Thư mục từ các ứng dụng khác sẽ mở trong Arke
-  it: Le cartelle aperte da altre app si aprono in Arke
-  pl: Foldery z innych aplikacji otwierają się w Arke
-  uk: Папки з інших застосунків відкриваються в Arke
 onboarding.takeover_all:
   en: "Also Win+E"
-  zh-TW: "連 Win+E 也是"
   zh-CN: "包括 Win+E"
-  de: "Auch Win+E"
-  es: "También Win+E"
-  pt-BR: "Também Win+E"
-  ja: "Win+E も"
-  ru: "И Win+E"
-  fr: "Win+E aussi"
-  ko: "Win+E도"
-  th: "รวมถึง Win+E"
-  vi: Cả Win+E
-  it: Anche Win+E
-  pl: Także Win+E
-  uk: Також Win+E
 onboarding.takeover_all_desc:
   en: "Win+E and the File Explorer icon open Arke too"
-  zh-TW: "Win+E 和檔案總管圖示也開 Arke"
   zh-CN: "Win+E 和文件资源管理器图标也打开 Arke"
-  de: "Win+E und das Datei-Explorer-Symbol öffnen ebenfalls Arke"
-  es: "Win+E y el icono del Explorador también abren Arke"
-  pt-BR: "Win+E e o ícone do Explorador também abrem o Arke"
-  ja: "Win+E とエクスプローラーのアイコンでも Arke を開きます"
-  ru: "Win+E и значок Проводника тоже открывают Arke"
-  fr: "Win+E et l'icône de l'Explorateur de fichiers ouvrent aussi Arke"
-  ko: "Win+E와 파일 탐색기 아이콘으로도 Arke를 엽니다"
-  th: "Win+E และไอคอน File Explorer จะเปิด Arke ด้วย"
-  vi: Win+E và biểu tượng File Explorer cũng mở Arke
-  it: Win+E e l’icona di Esplora file aprono anche Arke
-  pl: Win+E i ikona Eksploratora plików również otwierają Arke
-  uk: Win+E і значок Провідника теж відкривають Arke
 onboarding.registry_note:
   en: "Arke registers itself for your account only, under HKEY_CURRENT_USER\\Software\\Classes. Turning it off puts back exactly what was there."
-  zh-TW: "Arke 只為你的帳戶登錄，位置在 HKEY_CURRENT_USER\\Software\\Classes。關閉時會原樣還原。"
   zh-CN: "Arke 只为你的账户注册，位置在 HKEY_CURRENT_USER\\Software\\Classes。关闭时会原样还原。"
-  de: "Arke registriert sich nur für Ihr Konto unter HKEY_CURRENT_USER\\Software\\Classes. Beim Ausschalten wird genau der vorherige Zustand wiederhergestellt."
-  es: "Arke se registra solo para su cuenta, en HKEY_CURRENT_USER\\Software\\Classes. Al desactivarlo se restaura exactamente lo que había."
-  pt-BR: "O Arke se registra só para a sua conta, em HKEY_CURRENT_USER\\Software\\Classes. Ao desativar, tudo volta exatamente como estava."
-  ja: "Arke は HKEY_CURRENT_USER\\Software\\Classes に、このアカウントだけを対象に登録します。オフにすると元の状態にそのまま戻ります。"
-  ru: "Arke регистрируется только для вашей учетной записи, в HKEY_CURRENT_USER\\Software\\Classes. Если отключить, все возвращается точно как было."
-  fr: "Arke s'enregistre uniquement pour votre compte, sous HKEY_CURRENT_USER\\Software\\Classes. Le désactiver remet exactement ce qui était là."
-  ko: "Arke는 HKEY_CURRENT_USER\\Software\\Classes 아래에 현재 계정에 대해서만 등록됩니다. 끄면 원래 상태 그대로 되돌립니다."
-  th: "Arke ลงทะเบียนเฉพาะบัญชีของคุณ ภายใต้ HKEY_CURRENT_USER\\Software\\Classes เมื่อปิดใช้งาน ระบบจะคืนค่าเดิมทุกประการ"
-  vi: "Arke chỉ đăng ký cho tài khoản của bạn, trong HKEY_CURRENT_USER\\Software\\Classes. Khi tắt đi, mọi thứ được trả về đúng như trước."
-  it: "Arke si registra solo per il tuo account, in HKEY_CURRENT_USER\\Software\\Classes. Se lo disattivi, viene ripristinato esattamente ciò che c’era."
-  pl: "Arke rejestruje się tylko dla Twojego konta, w HKEY_CURRENT_USER\\Software\\Classes. Wyłączenie przywraca dokładnie to, co tam było."
-  uk: "Arke реєструється лише для вашого облікового запису, у HKEY_CURRENT_USER\\Software\\Classes. Вимкнення повертає все, як було."
 onboarding.registry_none:
   en: "Nothing changes in Windows."
-  zh-TW: "不會變更 Windows 的任何設定。"
   zh-CN: "不会更改 Windows 的任何设置。"
-  de: "An Windows wird nichts geändert."
-  es: "No se cambia nada en Windows."
-  pt-BR: "Nada muda no Windows."
-  ja: "Windows の設定は何も変わりません。"
-  ru: "В Windows ничего не меняется."
-  fr: "Rien ne change dans Windows."
-  ko: "Windows에서는 아무것도 바뀌지 않습니다."
-  th: "ไม่มีการเปลี่ยนแปลงใน Windows"
-  vi: Không có gì thay đổi trong Windows.
-  it: Non cambia nulla in Windows.
-  pl: W systemie Windows nic się nie zmienia.
-  uk: У Windows нічого не змінюється.
 onboarding.background_needed:
   en: "Needed to open folders in Arke"
-  zh-TW: "用 Arke 開啟資料夾時必須開著"
   zh-CN: "用 Arke 打开文件夹时必须开启"
-  de: "Nötig, um Ordner in Arke zu öffnen"
-  es: "Necesario para abrir carpetas en Arke"
-  pt-BR: "Necessário para abrir pastas no Arke"
-  ja: "フォルダーを Arke で開くには必要です"
-  ru: "Нужно, чтобы открывать папки в Arke"
-  fr: "Nécessaire pour ouvrir les dossiers dans Arke"
-  ko: "Arke에서 폴더를 열려면 필요합니다"
-  th: "จำเป็นสำหรับการเปิดโฟลเดอร์ใน Arke"
-  vi: Cần có để mở thư mục bằng Arke
-  it: Necessario per aprire le cartelle in Arke
-  pl: Wymagane do otwierania folderów w Arke
-  uk: Потрібно для відкриття папок в Arke
 onboarding.pins_title:
   en: "Bring your Quick access folders"
-  zh-TW: "帶入快速存取的資料夾"
   zh-CN: "导入快速访问中的文件夹"
-  de: "Ordner aus dem Schnellzugriff übernehmen"
-  es: "Traiga sus carpetas de Acceso rápido"
-  pt-BR: "Traga suas pastas do Acesso rápido"
-  ja: "クイック アクセスのフォルダーを取り込む"
-  ru: "Перенести папки быстрого доступа"
-  fr: "Importer vos dossiers de l'Accès rapide"
-  ko: "빠른 실행 폴더 가져오기"
-  th: "นำโฟลเดอร์เข้าถึงด่วนของคุณมาด้วย"
-  vi: Đưa vào các thư mục Truy cập nhanh của bạn
-  it: Porta le cartelle di Accesso rapido
-  pl: Przenieś foldery z Szybkiego dostępu
-  uk: Перенесіть папки зі «Швидкого доступу»
 onboarding.pins_desc:
   en: "Folders pinned in File Explorer, added to your favorites. File Explorer stays as it is."
-  zh-TW: "把檔案總管裡釘選的資料夾加到最愛。檔案總管不會被更動。"
   zh-CN: "把文件资源管理器中固定的文件夹添加到收藏夹。文件资源管理器不会被改动。"
-  de: "In Datei-Explorer angeheftete Ordner werden zu Ihren Favoriten. Datei-Explorer bleibt, wie er ist."
-  es: "Las carpetas ancladas en el Explorador de archivos se agregan a sus favoritos. El Explorador no cambia."
-  pt-BR: "Pastas fixadas no Explorador de Arquivos entram nos seus favoritos. O Explorador fica como está."
-  ja: "エクスプローラーでピン留めしたフォルダーをお気に入りに追加します。エクスプローラーは変更しません。"
-  ru: "Папки, закрепленные в Проводнике, добавляются в избранное. Проводник остается как есть."
-  fr: "Les dossiers épinglés dans l'Explorateur de fichiers, ajoutés à vos favoris. L'Explorateur de fichiers reste tel quel."
-  ko: "파일 탐색기에 고정한 폴더를 즐겨찾기에 추가합니다. 파일 탐색기는 그대로 유지됩니다."
-  th: "โฟลเดอร์ที่ปักหมุดใน File Explorer จะถูกเพิ่มในรายการโปรดของคุณ File Explorer จะไม่เปลี่ยนแปลง"
-  vi: Các thư mục được ghim trong File Explorer, được thêm vào Mục yêu thích của bạn. File Explorer vẫn giữ nguyên.
-  it: Le cartelle fissate in Esplora file vengono aggiunte ai preferiti. Esplora file resta invariato.
-  pl: Foldery przypięte w Eksploratorze plików zostaną dodane do ulubionych. Eksplorator plików pozostanie bez zmian.
-  uk: Папки, закріплені в Провіднику, додаються до вашого вибраного. Провідник лишається без змін.
 onboarding.pins_reading:
   en: "Reading Quick access…"
-  zh-TW: "正在讀取快速存取…"
   zh-CN: "正在读取快速访问…"
-  de: "Schnellzugriff wird gelesen…"
-  es: "Leyendo Acceso rápido…"
-  pt-BR: "Lendo o Acesso rápido…"
-  ja: "クイック アクセスを読み込んでいます…"
-  ru: "Чтение быстрого доступа…"
-  fr: "Lecture de l'Accès rapide…"
-  ko: "빠른 실행을 읽는 중…"
-  th: "กำลังอ่านเข้าถึงด่วน…"
-  vi: Đang đọc Truy cập nhanh…
-  it: Lettura di Accesso rapido…
-  pl: Odczytywanie Szybkiego dostępu…
-  uk: Читання швидкого доступу…
 onboarding.pins_failed:
   en: "File Explorer's Quick access couldn't be read."
-  zh-TW: "無法讀取檔案總管的快速存取。"
   zh-CN: "无法读取文件资源管理器的快速访问。"
-  de: "Der Schnellzugriff von Datei-Explorer konnte nicht gelesen werden."
-  es: "No se pudo leer el Acceso rápido del Explorador de archivos."
-  pt-BR: "Não foi possível ler o Acesso rápido do Explorador de Arquivos."
-  ja: "エクスプローラーのクイック アクセスを読み込めませんでした。"
-  ru: "Не удалось прочитать быстрый доступ Проводника."
-  fr: "L'Accès rapide de l'Explorateur de fichiers n'a pas pu être lu."
-  ko: "파일 탐색기의 빠른 실행을 읽을 수 없습니다."
-  th: "อ่านเข้าถึงด่วนของ File Explorer ไม่ได้"
-  vi: Không thể đọc Truy cập nhanh của File Explorer.
-  it: Impossibile leggere Accesso rapido di Esplora file.
-  pl: Nie można odczytać Szybkiego dostępu Eksploratora plików.
-  uk: Не вдалося прочитати швидкий доступ Провідника.
 # The same section on Linux: the folders bookmarked in the file manager (GTK's bookmarks, shared by
 # GNOME Files, Caja, Nemo and Thunar).
 onboarding.pins_title_linux:
   en: "Bring your bookmarked folders"
-  zh-TW: "帶入書籤中的資料夾"
   zh-CN: "导入书签中的文件夹"
-  de: "Ordner aus den Lesezeichen übernehmen"
-  es: "Traiga sus carpetas de marcadores"
-  pt-BR: "Traga as pastas dos seus marcadores"
-  ja: "ブックマークのフォルダーを取り込む"
-  ru: "Перенести папки из закладок"
-  fr: "Importer vos dossiers des signets"
-  ko: "북마크한 폴더 가져오기"
-  th: "นำโฟลเดอร์ที่บุ๊กมาร์กไว้มาด้วย"
-  vi: Đưa vào các thư mục trong dấu trang của bạn
-  it: Porta le cartelle dei segnalibri
-  pl: Przenieś foldery z zakładek
-  uk: Перенесіть папки із закладок
 onboarding.pins_desc_linux:
   en: "Folders bookmarked in your file manager, added to your favorites. The file manager stays as it is."
-  zh-TW: "把檔案管理員書籤裡的資料夾加到最愛。檔案管理員不會被更動。"
   zh-CN: "把文件管理器书签中的文件夹添加到收藏夹。文件管理器不会被改动。"
-  de: "Im Dateimanager mit Lesezeichen versehene Ordner werden zu Ihren Favoriten. Der Dateimanager bleibt, wie er ist."
-  es: "Las carpetas de los marcadores de su gestor de archivos se agregan a sus favoritos. El gestor no cambia."
-  pt-BR: "As pastas dos marcadores do seu gerenciador de arquivos entram nos seus favoritos. O gerenciador fica como está."
-  ja: "ファイル マネージャーのブックマークにあるフォルダーをお気に入りに追加します。ファイル マネージャーは変更しません。"
-  ru: "Папки из закладок файлового менеджера добавляются в избранное. Файловый менеджер остается как есть."
-  fr: "Les dossiers des signets de votre gestionnaire de fichiers, ajoutés à vos favoris. Le gestionnaire de fichiers reste tel quel."
-  ko: "파일 관리자 북마크의 폴더를 즐겨찾기에 추가합니다. 파일 관리자는 그대로 유지됩니다."
-  th: "โฟลเดอร์ที่บุ๊กมาร์กไว้ในตัวจัดการไฟล์ของคุณจะถูกเพิ่มในรายการโปรด ตัวจัดการไฟล์จะยังคงเหมือนเดิม"
-  vi: Các thư mục có dấu trang trong trình quản lý tệp, được thêm vào Mục yêu thích của bạn. Trình quản lý tệp vẫn giữ nguyên.
-  it: Le cartelle nei segnalibri del gestore file vengono aggiunte ai preferiti. Il gestore file resta invariato.
-  pl: Foldery z zakładek menedżera plików zostaną dodane do ulubionych. Menedżer plików pozostanie bez zmian.
-  uk: Папки із закладок вашого файлового менеджера додаються до вашого вибраного. Файловий менеджер лишається без змін.
 onboarding.pins_reading_linux:
   en: "Reading bookmarks…"
-  zh-TW: "正在讀取書籤…"
   zh-CN: "正在读取书签…"
-  de: "Lesezeichen werden gelesen…"
-  es: "Leyendo marcadores…"
-  pt-BR: "Lendo os marcadores…"
-  ja: "ブックマークを読み込んでいます…"
-  ru: "Чтение закладок…"
-  fr: "Lecture des signets…"
-  ko: "북마크를 읽는 중…"
-  th: "กำลังอ่านบุ๊กมาร์ก…"
-  vi: Đang đọc dấu trang…
-  it: Lettura dei segnalibri…
-  pl: Odczytywanie zakładek…
-  uk: Читання закладок…
 onboarding.pins_failed_linux:
   en: "The file manager's bookmarks couldn't be read."
-  zh-TW: "無法讀取檔案管理員的書籤。"
   zh-CN: "无法读取文件管理器的书签。"
-  de: "Die Lesezeichen des Dateimanagers konnten nicht gelesen werden."
-  es: "No se pudieron leer los marcadores del gestor de archivos."
-  pt-BR: "Não foi possível ler os marcadores do gerenciador de arquivos."
-  ja: "ファイル マネージャーのブックマークを読み込めませんでした。"
-  ru: "Не удалось прочитать закладки файлового менеджера."
-  fr: "Les signets du gestionnaire de fichiers n'ont pas pu être lus."
-  ko: "파일 관리자의 북마크를 읽을 수 없습니다."
-  th: "ไม่สามารถอ่านบุ๊กมาร์กของตัวจัดการไฟล์ได้"
-  vi: Không thể đọc dấu trang của trình quản lý tệp.
-  it: Impossibile leggere i segnalibri del gestore file.
-  pl: Nie można odczytać zakładek menedżera plików.
-  uk: Не вдалося прочитати закладки файлового менеджера.
 onboarding.pins_none:
   en: "Everything pinned there is already in your favorites."
-  zh-TW: "那裡釘選的資料夾都已經在最愛裡了。"
   zh-CN: "那里固定的文件夹都已经在收藏夹中了。"
-  de: "Alles, was dort angeheftet ist, ist bereits in Ihren Favoriten."
-  es: "Todo lo anclado allí ya está en sus favoritos."
-  pt-BR: "Tudo o que está fixado lá já está nos seus favoritos."
-  ja: "そこにピン留めされたフォルダーはすべてお気に入りにあります。"
-  ru: "Все закрепленное там уже есть в вашем избранном."
-  fr: "Tout ce qui y est épinglé est déjà dans vos favoris."
-  ko: "고정된 폴더는 모두 이미 즐겨찾기에 있습니다."
-  th: "ทุกอย่างที่ปักหมุดไว้ที่นั่นอยู่ในรายการโปรดของคุณแล้ว"
-  vi: Mọi thứ được ghim ở đó đều đã có trong Mục yêu thích của bạn.
-  it: Tutto ciò che è fissato lì è già nei preferiti.
-  pl: Wszystko, co tam przypięto, jest już w ulubionych.
-  uk: Усе закріплене там уже є у вашому вибраному.
 onboarding.settings_title:
   en: "Welcome page"
-  zh-TW: "歡迎頁"
   zh-CN: "欢迎页"
-  de: "Willkommensseite"
-  es: "Página de bienvenida"
-  pt-BR: "Página de boas-vindas"
-  ja: "ようこそページ"
-  ru: "Страница приветствия"
-  fr: "Page de bienvenue"
-  ko: "시작 페이지"
-  th: "หน้าต้อนรับ"
-  vi: Trang chào mừng
-  it: Pagina di benvenuto
-  pl: Strona powitalna
-  uk: Вітальна сторінка
 onboarding.settings_desc:
   en: "Where you're coming from, the look, and how Arke opens folders"
-  zh-TW: "之前用的工具、外觀，以及 Arke 如何開啟資料夾"
   zh-CN: "之前用的工具、外观，以及 Arke 如何打开文件夹"
-  de: "Bisheriger Dateimanager, Aussehen und wie Arke Ordner öffnet"
-  es: "De dónde viene, la apariencia y cómo abre Arke las carpetas"
-  pt-BR: "De onde você vem, a aparência e como o Arke abre pastas"
-  ja: "以前のツール、外観、Arke でフォルダーを開く方法"
-  ru: "Чем вы пользовались раньше, оформление и способ открытия папок в Arke"
-  fr: "D'où vous venez, l'apparence et la façon dont Arke ouvre les dossiers"
-  ko: "이전에 사용하던 도구, 모양, Arke에서 폴더를 여는 방법"
-  th: "โปรแกรมที่คุณย้ายมา รูปลักษณ์ และวิธีที่ Arke เปิดโฟลเดอร์"
-  vi: Công cụ bạn dùng trước đây, giao diện và cách Arke mở thư mục
-  it: Da dove arrivi, l’aspetto e come Arke apre le cartelle
-  pl: Skąd przychodzisz, wygląd i sposób otwierania folderów przez Arke
-  uk: Звідки ви прийшли, вигляд і спосіб відкриття папок в Arke
 onboarding.settings_open:
   en: "Reopen"
-  zh-TW: "重新開啟"
   zh-CN: "重新打开"
-  de: "Erneut öffnen"
-  es: "Volver a abrir"
-  pt-BR: "Reabrir"
-  ja: "もう一度開く"
-  ru: "Открыть снова"
-  fr: "Rouvrir"
-  ko: "다시 열기"
-  th: "เปิดอีกครั้ง"
-  vi: Mở lại
-  it: Riapri
-  pl: Otwórz ponownie
-  uk: Відкрити знову
 # ─── Welcome page (first run's first tab; `onboarding.*` above are its sections)
 welcome.lead:
   en: "Already set the way most people like it: press Get started. You can change any of it later in Settings."
-  zh-TW: "已經照多數人的習慣選好了，按「開始使用」就好。之後都能在「設定」裡改。"
   zh-CN: "已经按多数人的习惯选好了，点“开始使用”就好。之后都能在“设置”里改。"
-  de: "Schon so eingestellt, wie es die meisten mögen: Klicken Sie auf „Los geht’s“. Alles lässt sich später in den Einstellungen ändern."
-  es: "Ya está configurado como lo prefiere la mayoría: pulse Empezar. Puede cambiarlo todo más tarde en Configuración."
-  pt-BR: "Já está configurado como a maioria prefere: clique em Começar. Tudo pode ser mudado depois em Configurações."
-  ja: "多くの人に合う設定を選んであります。[始める] を押すだけです。あとから [設定] でいつでも変更できます。"
-  ru: "Уже настроено так, как нравится большинству: нажмите «Начать». Все это можно изменить позже в параметрах."
-  fr: "Déjà réglé comme la plupart des gens l'aiment : appuyez sur Commencer. Vous pourrez tout modifier plus tard dans les Paramètres."
-  ko: "대부분의 사람들이 선호하는 방식으로 이미 설정되어 있습니다. 시작하기를 누르세요. 나중에 설정에서 언제든지 변경할 수 있습니다."
-  th: "ตั้งค่าตามที่คนส่วนใหญ่ชอบไว้แล้ว: กด เริ่มต้นใช้งาน คุณเปลี่ยนค่าใดก็ได้ภายหลังในการตั้งค่า"
-  vi: "Mọi thứ đã được đặt như nhiều người ưa thích: nhấn Bắt đầu. Bạn có thể thay đổi bất kỳ mục nào sau trong Cài đặt."
-  it: "Già impostato come piace alla maggior parte delle persone: premi Inizia. Puoi cambiare tutto in seguito nelle Impostazioni."
-  pl: "Wszystko jest już ustawione tak, jak lubi większość osób: wybierz Rozpocznij. Każdą rzecz możesz później zmienić w Ustawieniach."
-  uk: "Уже налаштовано так, як подобається більшості: натисніть «Почати». Усе можна змінити пізніше в налаштуваннях."
 welcome.start:
   en: "Get started"
-  zh-TW: "開始使用"
   zh-CN: "开始使用"
-  de: "Los geht’s"
-  es: "Empezar"
-  pt-BR: "Começar"
-  ja: "始める"
-  ru: "Начать"
-  fr: "Commencer"
-  ko: "시작하기"
-  th: "เริ่มต้นใช้งาน"
-  vi: Bắt đầu
-  it: Inizia
-  pl: Rozpocznij
-  uk: Почати
 welcome.customize:
   en: "Customize"
-  zh-TW: "自訂"
   zh-CN: "自定义"
-  de: "Anpassen"
-  es: "Personalizar"
-  pt-BR: "Personalizar"
-  ja: "カスタマイズ"
-  ru: "Настроить"
-  fr: "Personnaliser"
-  ko: "사용자 지정"
-  th: "กำหนดเอง"
-  vi: Tùy chỉnh
-  it: Personalizza
-  pl: Dostosuj
-  uk: Налаштувати
 welcome.sum_source:
   en: "Coming from"
-  zh-TW: "之前用的工具"
   zh-CN: "之前用的工具"
-  de: "Bisher benutzt"
-  es: "Viene de"
-  pt-BR: "Vindo de"
-  ja: "以前のツール"
-  ru: "Вы пришли из"
-  fr: "Vous venez de"
-  ko: "이전 도구"
-  th: "ย้ายมาจาก"
-  vi: Trước đây dùng
-  it: Provenienza
-  pl: Poprzedni program
-  uk: Звідки ви прийшли
 welcome.sum_look:
   en: "Look"
-  zh-TW: "外觀"
   zh-CN: "外观"
-  de: "Aussehen"
-  es: "Apariencia"
-  pt-BR: "Aparência"
-  ja: "外観"
-  ru: "Оформление"
-  fr: "Apparence"
-  ko: "모양"
-  th: "รูปลักษณ์"
-  vi: Giao diện
-  it: Aspetto
-  pl: Wygląd
-  uk: Вигляд
 welcome.sum_connect:
   en: "Opening folders"
-  zh-TW: "開啟資料夾"
   zh-CN: "打开文件夹"
-  de: "Ordner öffnen"
-  es: "Abrir carpetas"
-  pt-BR: "Abrir pastas"
-  ja: "フォルダーを開く"
-  ru: "Открытие папок"
-  fr: "Ouverture des dossiers"
-  ko: "폴더 열기"
-  th: "การเปิดโฟลเดอร์"
-  vi: Mở thư mục
-  it: Apertura delle cartelle
-  pl: Otwieranie folderów
-  uk: Відкриття папок
 welcome.sum_pins:
   en: "Quick access"
-  zh-TW: "快速存取"
   zh-CN: "快速访问"
-  de: "Schnellzugriff"
-  es: "Acceso rápido"
-  pt-BR: "Acesso rápido"
-  ja: "クイック アクセス"
-  ru: "Быстрый доступ"
-  fr: "Accès rapide"
-  ko: "빠른 실행"
-  th: "เข้าถึงด่วน"
-  vi: Truy cập nhanh
-  it: Accesso rapido
-  pl: Szybki dostęp
-  uk: Швидкий доступ
 welcome.source_arke:
   en: "Arke as it is"
-  zh-TW: "維持 Arke 的設定"
   zh-CN: "保持 Arke 的设置"
-  de: "Arke, wie es ist"
-  es: "Arke tal como está"
-  pt-BR: "O Arke como está"
-  ja: "Arke のまま"
-  ru: "Arke как есть"
-  fr: "Arke tel quel"
-  ko: "Arke 그대로"
-  th: "Arke ตามค่าเดิม"
-  vi: Arke như hiện tại
-  it: Arke così com’è
-  pl: Arke bez zmian
-  uk: Arke як є
 welcome.source_keep:
   en: "Arke's settings stay as they are."
-  zh-TW: "Arke 的設定維持不變。"
   zh-CN: "Arke 的设置保持不变。"
-  de: "Die Einstellungen von Arke bleiben, wie sie sind."
-  es: "La configuración de Arke se queda como está."
-  pt-BR: "As configurações do Arke ficam como estão."
-  ja: "Arke の設定はそのままです。"
-  ru: "Параметры Arke остаются как есть."
-  fr: "Les paramètres d'Arke restent inchangés."
-  ko: "Arke의 설정은 그대로 유지됩니다."
-  th: "การตั้งค่าของ Arke จะไม่เปลี่ยนแปลง"
-  vi: Cài đặt của Arke được giữ nguyên.
-  it: Le impostazioni di Arke restano invariate.
-  pl: Ustawienia Arke pozostają bez zmian.
-  uk: Налаштування Arke лишаються без змін.
 welcome.source_sub_one:
   en: "1 setting is set the way it works there"
-  zh-TW: "%{count} 項設定改成那邊的習慣"
   zh-CN: "%{count} 项设置改为那边的习惯"
-  de: "1 Einstellung wird so gesetzt, wie es dort funktioniert"
-  es: "1 ajuste se configura como funciona allí"
-  pt-BR: "1 configuração fica como funciona lá"
-  ja: "%{count} 個の設定をそのツールに合わせます"
-  ru: "1 параметр настроен так, как это работает там"
-  fr: "1 paramètre est réglé comme dans ce programme"
-  ko: "설정 1개를 해당 도구에 맞춥니다"
-  th: "ตั้งค่า 1 รายการให้ทำงานแบบเดียวกับที่นั่น"
-  vi: "%{count} cài đặt được đặt theo cách bên đó hoạt động"
-  it: 1 impostazione è configurata come funziona lì
-  pl: 1 ustawienie dostosowane do tamtego programu
-  uk: 1 налаштування змінено на звичний там варіант
 welcome.source_sub_other:
   en: "%{count} settings are set the way it works there"
-  zh-TW: "%{count} 項設定改成那邊的習慣"
   zh-CN: "%{count} 项设置改为那边的习惯"
-  de: "%{count} Einstellungen werden so gesetzt, wie es dort funktioniert"
-  es: "%{count} ajustes se configuran como funciona allí"
-  pt-BR: "%{count} configurações ficam como funciona lá"
-  ja: "%{count} 個の設定をそのツールに合わせます"
-  ru: "Параметров, настроенных так, как это работает там: %{count}"
-  fr: "%{count} paramètres sont réglés comme dans ce programme"
-  ko: "설정 %{count}개를 해당 도구에 맞춥니다"
-  th: "ตั้งค่า %{count} รายการให้ทำงานแบบเดียวกับที่นั่น"
-  vi: "%{count} cài đặt được đặt theo cách bên đó hoạt động"
-  it: "%{count} impostazioni sono configurate come funziona lì"
-  pl: "Ustawienia dostosowane do tamtego programu: %{count}"
-  uk: "Налаштувань змінено на звичний там варіант: %{count}"
 welcome.pins_nothing:
   en: "No folders to bring in"
-  zh-TW: "沒有要帶入的資料夾"
   zh-CN: "没有要导入的文件夹"
-  de: "Keine Ordner zu übernehmen"
-  es: "No hay carpetas que traer"
-  pt-BR: "Nenhuma pasta para trazer"
-  ja: "取り込むフォルダーはありません"
-  ru: "Нет папок для переноса"
-  fr: "Aucun dossier à importer"
-  ko: "가져올 폴더가 없습니다"
-  th: "ไม่มีโฟลเดอร์ให้นำเข้า"
-  vi: Không có thư mục nào để đưa vào
-  it: Nessuna cartella da importare
-  pl: Brak folderów do przeniesienia
-  uk: Немає папок для перенесення
 welcome.pins_value_one:
   en: "Bring 1 pinned folder to your favorites"
-  zh-TW: "帶入 %{count} 個釘選資料夾到最愛"
   zh-CN: "导入 %{count} 个固定的文件夹到收藏夹"
-  de: "1 angehefteten Ordner zu den Favoriten übernehmen"
-  es: "Traer 1 carpeta anclada a sus favoritos"
-  pt-BR: "Trazer 1 pasta fixada para os favoritos"
-  ja: "ピン留めしたフォルダー %{count} 個をお気に入りに取り込む"
-  ru: "Перенести 1 закрепленную папку в избранное"
-  fr: "Importer 1 dossier épinglé dans vos favoris"
-  ko: "고정된 폴더 1개를 즐겨찾기로 가져오기"
-  th: "นำโฟลเดอร์ที่ปักหมุด 1 โฟลเดอร์เข้าสู่รายการโปรด"
-  vi: Đưa %{count} thư mục đã ghim vào Mục yêu thích
-  it: Aggiungi 1 cartella fissata ai preferiti
-  pl: Przenieś 1 przypięty folder do ulubionych
-  uk: Перенести 1 закріплену папку до вибраного
 welcome.pins_value_other:
   en: "Bring %{count} pinned folders to your favorites"
-  zh-TW: "帶入 %{count} 個釘選資料夾到最愛"
   zh-CN: "导入 %{count} 个固定的文件夹到收藏夹"
-  de: "%{count} angeheftete Ordner zu den Favoriten übernehmen"
-  es: "Traer %{count} carpetas ancladas a sus favoritos"
-  pt-BR: "Trazer %{count} pastas fixadas para os favoritos"
-  ja: "ピン留めしたフォルダー %{count} 個をお気に入りに取り込む"
-  ru: "Перенести закрепленные папки в избранное: %{count}"
-  fr: "Importer %{count} dossiers épinglés dans vos favoris"
-  ko: "고정된 폴더 %{count}개를 즐겨찾기로 가져오기"
-  th: "นำโฟลเดอร์ที่ปักหมุด %{count} โฟลเดอร์เข้าสู่รายการโปรด"
-  vi: Đưa %{count} thư mục đã ghim vào Mục yêu thích
-  it: Aggiungi %{count} cartelle fissate ai preferiti
-  pl: "Przenieś przypięte foldery do ulubionych: %{count}"
-  uk: "Перенести закріплені папки до вибраного: %{count}"
 welcome.pins_sub:
   en: "%{names}. File Explorer stays as it is."
-  zh-TW: "%{names}；檔案總管不會被更動。"
   zh-CN: "%{names}；文件资源管理器不会被改动。"
-  de: "%{names}. Datei-Explorer bleibt, wie er ist."
-  es: "%{names}. El Explorador no cambia."
-  pt-BR: "%{names}. O Explorador fica como está."
-  ja: "%{names}。エクスプローラーは変更しません。"
-  ru: "%{names}. Проводник остается как есть."
-  fr: "%{names}. L'Explorateur de fichiers reste tel quel."
-  ko: "%{names}. 파일 탐색기는 그대로 유지됩니다."
-  th: "%{names} File Explorer จะไม่เปลี่ยนแปลง"
-  vi: "%{names}. File Explorer vẫn giữ nguyên."
-  it: "%{names}. Esplora file resta invariato."
-  pl: "%{names}. Eksplorator plików pozostanie bez zmian."
-  uk: "%{names}. Провідник лишається без змін."
 welcome.pins_sub_linux:
   en: "%{names}. The file manager stays as it is."
-  zh-TW: "%{names}；檔案管理員不會被更動。"
   zh-CN: "%{names}；文件管理器不会被改动。"
-  de: "%{names}. Der Dateimanager bleibt, wie er ist."
-  es: "%{names}. El gestor de archivos no cambia."
-  pt-BR: "%{names}. O gerenciador de arquivos fica como está."
-  ja: "%{names}。ファイル マネージャーは変更しません。"
-  ru: "%{names}. Файловый менеджер остается как есть."
-  fr: "%{names}. Le gestionnaire de fichiers reste tel quel."
-  ko: "%{names}. 파일 관리자는 그대로 유지됩니다."
-  th: "%{names} ตัวจัดการไฟล์จะยังคงเหมือนเดิม"
-  vi: "%{names}. Trình quản lý tệp vẫn giữ nguyên."
-  it: "%{names}. Il gestore file resta invariato."
-  pl: "%{names}. Menedżer plików pozostanie bez zmian."
-  uk: "%{names}. Файловий менеджер лишається без змін."
 welcome.sum_pins_linux:
   en: "Bookmarks"
-  zh-TW: "書籤"
   zh-CN: "书签"
-  de: "Lesezeichen"
-  es: "Marcadores"
-  pt-BR: "Marcadores"
-  ja: "ブックマーク"
-  ru: "Закладки"
-  fr: "Signets"
-  ko: "북마크"
-  th: "บุ๊กมาร์ก"
-  vi: Dấu trang
-  it: Segnalibri
-  pl: Zakładki
-  uk: Закладки
 welcome.will_title:
   en: "Get started will:"
-  zh-TW: "按「開始使用」會："
   zh-CN: "点击“开始使用”会："
-  de: "„Los geht’s“ wird:"
-  es: "Empezar hará lo siguiente:"
-  pt-BR: "Começar vai:"
-  ja: "[始める] で次のようになります:"
-  ru: "При нажатии «Начать»:"
-  fr: "« Commencer » va :"
-  ko: "시작하기를 누르면:"
-  th: "เมื่อกด เริ่มต้นใช้งาน จะ:"
-  vi: "Bắt đầu sẽ:"
-  it: "Inizia farà quanto segue:"
-  pl: "Rozpocznij:"
-  uk: "Що зробить «Почати»:"
 welcome.will_nothing:
   en: "Get started changes nothing: every setting stays as it is."
-  zh-TW: "按「開始使用」不會變更任何設定。"
   zh-CN: "点击“开始使用”不会更改任何设置。"
-  de: "„Los geht’s“ ändert nichts: Alle Einstellungen bleiben, wie sie sind."
-  es: "Empezar no cambia nada: toda la configuración se queda como está."
-  pt-BR: "Começar não muda nada: todas as configurações ficam como estão."
-  ja: "[始める] を押しても設定は何も変わりません。"
-  ru: "«Начать» ничего не изменит: все параметры остаются как есть."
-  fr: "« Commencer » ne change rien : chaque paramètre reste tel quel."
-  ko: "시작하기를 눌러도 아무것도 바뀌지 않습니다. 모든 설정이 그대로 유지됩니다."
-  th: "เริ่มต้นใช้งานไม่เปลี่ยนแปลงอะไร: ทุกการตั้งค่าจะคงเดิม"
-  vi: "Bắt đầu không thay đổi gì: mọi cài đặt đều giữ nguyên."
-  it: "Inizia non cambia nulla: ogni impostazione resta com’è."
-  pl: "Rozpocznij niczego nie zmienia: wszystkie ustawienia pozostają bez zmian."
-  uk: "«Почати» нічого не змінює: усі налаштування лишаються як є."
 welcome.will_preset_one:
   en: "Set 1 setting the way %{program} works"
-  zh-TW: "把 %{count} 項設定改成 %{program} 的習慣"
   zh-CN: "把 %{count} 项设置改为 %{program} 的习惯"
-  de: "1 Einstellung so setzen, wie %{program} arbeitet"
-  es: "Configurar 1 ajuste como funciona %{program}"
-  pt-BR: "Ajustar 1 configuração como o %{program} funciona"
-  ja: "%{count} 個の設定を %{program} に合わせる"
-  ru: "Будет настроен 1 параметр так, как работает %{program}"
-  fr: "Régler 1 paramètre comme le fait %{program}"
-  ko: "설정 1개를 %{program}에 맞추기"
-  th: "ตั้งค่า 1 รายการให้ทำงานแบบ %{program}"
-  vi: Đặt %{count} cài đặt theo cách %{program} hoạt động
-  it: Imposta 1 impostazione come funziona %{program}
-  pl: Dostosuje 1 ustawienie do programu %{program}
-  uk: Змінити 1 налаштування за звичками %{program}
 welcome.will_preset_other:
   en: "Set %{count} settings the way %{program} works"
-  zh-TW: "把 %{count} 項設定改成 %{program} 的習慣"
   zh-CN: "把 %{count} 项设置改为 %{program} 的习惯"
-  de: "%{count} Einstellungen so setzen, wie %{program} arbeitet"
-  es: "Configurar %{count} ajustes como funciona %{program}"
-  pt-BR: "Ajustar %{count} configurações como o %{program} funciona"
-  ja: "%{count} 個の設定を %{program} に合わせる"
-  ru: "Будут настроены параметры (%{count}) так, как работает %{program}"
-  fr: "Régler %{count} paramètres comme le fait %{program}"
-  ko: "설정 %{count}개를 %{program}에 맞추기"
-  th: "ตั้งค่า %{count} รายการให้ทำงานแบบ %{program}"
-  vi: Đặt %{count} cài đặt theo cách %{program} hoạt động
-  it: Imposta %{count} impostazioni come funziona %{program}
-  pl: "Dostosuje ustawienia do programu %{program}: %{count}"
-  uk: "Змінити налаштування за звичками %{program}: %{count}"
 welcome.will_setting:
   en: "%{name}: %{value}"
-  zh-TW: "%{name}：%{value}"
   zh-CN: "%{name}：%{value}"
-  de: "%{name}: %{value}"
-  es: "%{name}: %{value}"
-  pt-BR: "%{name}: %{value}"
-  ja: "%{name}: %{value}"
-  ru: "%{name}: %{value}"
-  fr: "%{name} : %{value}"
-  ko: "%{name}: %{value}"
-  th: "%{name}: %{value}"
-  vi: "%{name}: %{value}"
-  it: "%{name}: %{value}"
-  pl: "%{name}: %{value}"
-  uk: "%{name}: %{value}"
 welcome.will_pins_one:
   en: "Add 1 folder to your favorites"
-  zh-TW: "把 %{count} 個資料夾加到最愛"
   zh-CN: "把 %{count} 个文件夹添加到收藏夹"
-  de: "1 Ordner zu den Favoriten hinzufügen"
-  es: "Agregar 1 carpeta a sus favoritos"
-  pt-BR: "Adicionar 1 pasta aos favoritos"
-  ja: "%{count} 個のフォルダーをお気に入りに追加する"
-  ru: "В избранное будет добавлена 1 папка"
-  fr: "Ajouter 1 dossier à vos favoris"
-  ko: "폴더 1개를 즐겨찾기에 추가"
-  th: "เพิ่ม 1 โฟลเดอร์ในรายการโปรดของคุณ"
-  vi: Thêm %{count} thư mục vào Mục yêu thích
-  it: Aggiungi 1 cartella ai preferiti
-  pl: Doda 1 folder do ulubionych
-  uk: Додати 1 папку до вибраного
 welcome.will_pins_other:
   en: "Add %{count} folders to your favorites"
-  zh-TW: "把 %{count} 個資料夾加到最愛"
   zh-CN: "把 %{count} 个文件夹添加到收藏夹"
-  de: "%{count} Ordner zu den Favoriten hinzufügen"
-  es: "Agregar %{count} carpetas a sus favoritos"
-  pt-BR: "Adicionar %{count} pastas aos favoritos"
-  ja: "%{count} 個のフォルダーをお気に入りに追加する"
-  ru: "В избранное будут добавлены папки: %{count}"
-  fr: "Ajouter %{count} dossiers à vos favoris"
-  ko: "폴더 %{count}개를 즐겨찾기에 추가"
-  th: "เพิ่ม %{count} โฟลเดอร์ในรายการโปรดของคุณ"
-  vi: Thêm %{count} thư mục vào Mục yêu thích
-  it: Aggiungi %{count} cartelle ai preferiti
-  pl: "Doda foldery do ulubionych: %{count}"
-  uk: "Додати папки до вибраного: %{count}"
 welcome.tip:
   en: "You can open the welcome page again in Settings › About."
-  zh-TW: "之後可以在 設定 › 關於 重新開啟歡迎頁。"
   zh-CN: "之后可以在 设置 › 关于 重新打开欢迎页。"
-  de: "Sie können die Willkommensseite unter Einstellungen › Info erneut öffnen."
-  es: "Puede volver a abrir la página de bienvenida en Configuración › Acerca de."
-  pt-BR: "Você pode abrir a página de boas-vindas de novo em Configurações › Sobre."
-  ja: "ようこそページは [設定] › [バージョン情報] からもう一度開けます。"
-  ru: "Страницу приветствия можно открыть снова: Параметры › О программе."
-  fr: "Vous pouvez rouvrir la page de bienvenue dans Paramètres › À propos."
-  ko: "시작 페이지는 설정 › 정보에서 다시 열 수 있습니다."
-  th: "คุณเปิดหน้าต้อนรับอีกครั้งได้ใน การตั้งค่า › เกี่ยวกับ"
-  vi: Bạn có thể mở lại trang chào mừng trong Cài đặt › Giới thiệu.
-  it: Puoi riaprire la pagina di benvenuto in Impostazioni › Informazioni.
-  pl: Stronę powitalną możesz ponownie otworzyć w obszarze Ustawienia › Informacje.
-  uk: Вітальну сторінку можна відкрити знову в розділі Налаштування › Про програму.

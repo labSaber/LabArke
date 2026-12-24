@@ -589,7 +589,7 @@ mod access_tests {
         ];
         // Not every language: these are the ones compared with File Explorer's menu; the letters
         // of the others were chosen by hand to fit their words.
-        for locale in ["en", "zh-TW", "zh-CN"] {
+        for locale in ["en", "zh-CN"] {
             for (name, letter_wanted) in want {
                 // On Linux the row naming the desktop's file manager takes a letter of that
                 // (`access_key`).

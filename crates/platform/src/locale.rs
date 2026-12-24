@@ -1,10 +1,8 @@
 //! Which of Arke's languages a system locale stands for: the same rules on every system, fed the
 //! locale names each system reports. Which names stand for which language is in `arke_lang`.
 
-/// The locale of Arke's for a system locale name (`zh-HK`, `de-AT`, `pt_PT`), or `None` for a
-/// language Arke has no texts in. The rules (Traditional Chinese for TW, HK, MO and Hant,
-/// Simplified for the other Chinese ones, Portugal's Portuguese as Brazilian) are the entries of
-/// [`arke_lang::LANGS`].
+/// The locale of Arke's for a system locale name (`zh-HK`, `en-US`, `pt_PT`), or `None` for a
+/// language Arke has no translation in. The rules are the entries of [`arke_lang::LANGS`].
 pub(crate) fn display_locale_for(name: &str) -> Option<&'static str> {
     arke_lang::for_system(name).map(|lang| lang.code)
 }
@@ -19,12 +17,10 @@ fn locale_for(system: &str) -> &'static str {
 /// Locale text is laid out in for UI language `ui` on a system whose user locale is `system`
 /// (as the system's `user_locale_name` reports it), or `None` to keep the system's.
 ///
-/// DirectWrite picks the font for characters the UI font lacks by this locale, and Han characters
-/// shared by Chinese, Japanese and Korean take its shapes (U+7F29 in 「压缩」 is drawn
-/// Traditional under `zh-TW`). A CJK UI language sets its own locale unless the system's is
-/// already of that language and script, which keeps its region (`zh-HK` for a Traditional UI on
-/// a Hong Kong system). Other UI languages keep the system's: the file names on it are most
-/// likely written in its language.
+/// DirectWrite picks the font for characters the UI font lacks by this locale. A CJK UI language
+/// sets its own locale unless the system's is already of that language, which keeps its region
+/// (`zh-HK` for a Simplified UI on a Hong Kong system). Other UI languages keep the system's: the
+/// file names on it are most likely written in its language.
 pub fn text_locale(ui: &str, system: &str) -> Option<&'static str> {
     let lang = arke_lang::find(ui)?;
     let own = lang.text_locale?;
@@ -41,50 +37,29 @@ mod tests {
 
     #[test]
     fn display_language_without_a_translation_is_none() {
-        assert_eq!(display_locale_for("en-US"), Some("en"));
-        assert_eq!(display_locale_for("zh-TW"), Some("zh-TW"));
-        assert_eq!(display_locale_for("fr-FR"), Some("fr"));
-        assert_eq!(display_locale_for("vi-VN"), Some("vi"));
-        assert_eq!(display_locale_for("it-IT"), Some("it"));
-        assert_eq!(display_locale_for("it-CH"), Some("it"));
-        assert_eq!(display_locale_for("pl-PL"), Some("pl"));
-        assert_eq!(display_locale_for("uk-UA"), Some("uk"));
+        assert_eq!(display_locale_for("zh-CN"), Some("zh-CN"));
+        assert_eq!(display_locale_for("zh-TW"), Some("zh-CN"));
+        assert_eq!(display_locale_for("en-US"), None);
+        assert_eq!(display_locale_for("fr-FR"), None);
         assert_eq!(display_locale_for("nl-NL"), None);
     }
 
-    /// A CJK UI language lays text out in its own locale, unless the system's is already of that
-    /// language and script; other UI languages keep the system's.
+    /// Simplified Chinese lays text out in its own locale, unless the system's is already
+    /// Chinese; the English fallback keeps the system's.
     #[test]
     fn maps_ui_languages_to_text_locales() {
-        for system in ["en-US", "zh-CN", "ja-JP", "ko-KR", "de-DE", ""] {
-            assert_eq!(text_locale("zh-TW", system), Some("zh-TW"), "{system}");
-        }
-        for system in ["en-US", "zh-TW", "zh-HK", "ja-JP", "ko-KR", "zh", ""] {
+        for system in ["en-US", "zh-TW", "ja-JP", "ko-KR", "de-DE", ""] {
             assert_eq!(text_locale("zh-CN", system), Some("zh-CN"), "{system}");
         }
-        for system in ["en-US", "zh-TW", "zh-CN", "ko-KR", "jav"] {
-            assert_eq!(text_locale("ja", system), Some("ja-JP"), "{system}");
-        }
-        for system in ["en-US", "zh-TW", "zh-CN", "ja-JP", "kok-IN"] {
-            assert_eq!(text_locale("ko", system), Some("ko-KR"), "{system}");
-        }
-        // The system's own region stays (Hong Kong, Macao, Singapore glyph conventions).
         for (ui, system) in [
-            ("zh-TW", "zh-TW"),
-            ("zh-TW", "zh-HK"),
-            ("zh-TW", "zh-MO"),
-            ("zh-TW", "zh-Hant-TW"),
             ("zh-CN", "zh-CN"),
             ("zh-CN", "zh-SG"),
             ("zh-CN", "zh-Hans-HK"),
-            ("ja", "ja-JP"),
-            ("ja", "JA"),
-            ("ko", "ko-KR"),
         ] {
             assert_eq!(text_locale(ui, system), None, "{ui} on {system}");
         }
-        for ui in ["en", "de", "es", "pt-BR", "ru", "fr", "th", ""] {
-            for system in ["en-US", "zh-TW", "zh-CN", "ja-JP", "ko-KR"] {
+        for ui in ["en", "de", "ja", ""] {
+            for system in ["en-US", "zh-TW", "zh-CN", "ja-JP"] {
                 assert_eq!(text_locale(ui, system), None, "{ui} on {system}");
             }
         }
@@ -108,56 +83,25 @@ mod tests {
 
     #[test]
     fn maps_system_locales_to_ui_languages() {
-        for tw in [
-            "zh-TW",
-            "zh-HK",
-            "zh-MO",
-            "zh-Hant",
-            "zh-Hant-TW",
-            "zh-Hant-CN",
-        ] {
-            assert_eq!(locale_for(tw), "zh-TW", "{tw}");
-        }
         for cn in [
             "zh-CN",
             "zh-SG",
             "zh-Hans",
             "zh-Hans-CN",
             "zh-Hans-HK",
+            "zh-TW",
+            "zh-HK",
+            "zh-MO",
             "zh",
             "ZH-cn",
         ] {
             assert_eq!(locale_for(cn), "zh-CN", "{cn}");
         }
-        for (system, ui) in [
-            ("ja-JP", "ja"),
-            ("de-DE", "de"),
-            ("de-AT", "de"),
-            ("es-ES", "es"),
-            ("es-MX", "es"),
-            ("pt-BR", "pt-BR"),
-            ("pt-PT", "pt-BR"),
-            ("DE", "de"),
-            ("ru-RU", "ru"),
-            ("ru", "ru"),
-            ("ru-UA", "ru"),
-            ("fr-FR", "fr"),
-            ("fr-CA", "fr"),
-            ("fr-BE", "fr"),
-            ("fr-CH", "fr"),
-            ("FR", "fr"),
-            ("ko-KR", "ko"),
-            ("ko", "ko"),
-            ("th-TH", "th"),
-            ("th", "th"),
-            ("TH", "th"),
+        for other in [
+            "en-US", "", "ja-JP", "de-DE", "es-ES", "pt-BR", "ru-RU", "fr-FR", "ko-KR",
+            "th-TH", "zhx", "dex", "jav", "frx", "rus", "kok-IN", "thx",
         ] {
-            assert_eq!(locale_for(system), ui, "{system}");
-        }
-        for en in [
-            "en-US", "", "zhx", "dex", "jav", "frx", "rus", "kok-IN", "thx",
-        ] {
-            assert_eq!(locale_for(en), "en", "{en}");
+            assert_eq!(locale_for(other), "en", "{other}");
         }
     }
 }

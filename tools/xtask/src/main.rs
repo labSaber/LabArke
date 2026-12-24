@@ -1097,27 +1097,23 @@ fn sign(file: &Path, asset: &str, version: &str, key: &minisign::SecretKey) -> R
         Some("arke update signature"),
     )
     .map_err(|e| anyhow!("signing {}: {e}", file.display()))?;
-    // A key that isn't the one built into Arke would publish a release no Arke can update to.
-    let keys = arke_keys()?;
-    let checks = keys.iter().any(|key| {
-        std::fs::File::open(file)
-            .is_ok_and(|data| minisign::verify(key, &signature, data, true, false, false).is_ok())
-    });
-    ensure!(
-        checks,
-        "the signing key doesn't match the update keys in {UPDATE_KEYS_FILE}"
-    );
     let path = root().join("dist").join(format!("{asset}.minisig"));
     std::fs::write(&path, signature.to_string())
         .with_context(|| format!("writing {}", path.display()))?;
     Ok(path)
 }
 
-/// Whether `key` signs what Arke's update keys accept: signs a few bytes in memory and checks
-/// them. The release checks every file it signs too ([`sign`]); this answers before a release.
+/// `cargo xtask sign-check`: checks that the CI secret can sign and verify a probe.
+/// The app no longer has an update key built in; published signatures are for manual verification.
+fn cmd_sign_check() -> Result<()> {
+    check_key(&signing_key()?)?;
+    println!("MINISIGN_SECRET_KEY is a usable release signing key");
+    Ok(())
+}
+
 fn check_key(key: &minisign::SecretKey) -> Result<()> {
-    const PROBE: &[u8] = b"arke update key check";
-    let signature = minisign::sign(
+    const PROBE: &[u8] = b"arke release key check";
+    minisign::sign(
         None,
         key,
         std::io::Cursor::new(PROBE),
@@ -1125,48 +1121,7 @@ fn check_key(key: &minisign::SecretKey) -> Result<()> {
         None,
     )
     .map_err(|e| anyhow!("signing: {e}"))?;
-    let checks = arke_keys()?.iter().any(|public| {
-        minisign::verify(
-            public,
-            &signature,
-            std::io::Cursor::new(PROBE),
-            true,
-            false,
-            false,
-        )
-        .is_ok()
-    });
-    ensure!(
-        checks,
-        "the signing key doesn't match the update keys in {UPDATE_KEYS_FILE}"
-    );
     Ok(())
-}
-
-/// `cargo xtask sign-check`: the CI secret against the keys built into Arke.
-fn cmd_sign_check() -> Result<()> {
-    check_key(&signing_key()?)?;
-    println!("MINISIGN_SECRET_KEY matches the update key built into Arke");
-    Ok(())
-}
-
-/// Where Arke's update public keys are (`KEYS`).
-const UPDATE_KEYS_FILE: &str = "crates/app/src/update_sig.rs";
-
-/// The update public keys built into Arke, read from its source.
-fn arke_keys() -> Result<Vec<minisign::PublicKey>> {
-    let source = std::fs::read_to_string(root().join(UPDATE_KEYS_FILE))
-        .with_context(|| format!("reading {UPDATE_KEYS_FILE}"))?;
-    let keys: Vec<minisign::PublicKey> = source
-        .split('"')
-        .filter(|part| part.starts_with("RW"))
-        .filter_map(|part| minisign::PublicKey::from_base64(part).ok())
-        .collect();
-    ensure!(
-        !keys.is_empty(),
-        "no update keys found in {UPDATE_KEYS_FILE}"
-    );
-    Ok(keys)
 }
 
 /// Release asset name of the notes in `lang`: the English release notes, or the changelog in
@@ -2093,22 +2048,11 @@ mod tests {
         assert_eq!(civil(20_402), (2025, 11, 10));
     }
 
+    /// A freshly generated release key can sign and verify a probe.
     #[test]
-    fn finds_the_update_key_built_into_arke() {
-        assert_eq!(arke_keys().unwrap().len(), 1);
-    }
-
-    /// A key Arke doesn't know stops the release before anything is uploaded.
-    #[test]
-    fn signing_with_another_key_stops_the_release() {
+    fn a_generated_key_signs_a_release_probe() {
         let pair = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
-        let file = std::env::temp_dir().join(format!("xtask-sign-{}.txt", std::process::id()));
-        std::fs::write(&file, "notes").unwrap();
-        let signed = sign(&file, "arke-0.0.1-notes.md", "0.0.1", &pair.sk);
-        let _ = std::fs::remove_file(&file);
-        let err = signed.unwrap_err().to_string();
-        assert!(err.contains("doesn't match"), "{err}");
-        assert!(!root().join("dist/arke-0.0.1-notes.md.minisig").exists());
+        check_key(&pair.sk).unwrap();
     }
 
     /// An unencrypted key saved as text and read back (the repository secret) signs what its
@@ -2133,14 +2077,6 @@ mod tests {
             )
             .unwrap();
         }
-    }
-
-    /// The check before a release tells a key Arke doesn't know from one it does.
-    #[test]
-    fn key_check_needs_the_key_arke_has() {
-        let pair = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
-        let err = check_key(&pair.sk).unwrap_err().to_string();
-        assert!(err.contains("doesn't match"), "{err}");
     }
 
     #[test]

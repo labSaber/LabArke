@@ -413,10 +413,10 @@ mod tests {
             validate(&new)
         };
         assert!(with("xx", "xx", "Xxish").is_ok());
-        assert!(with("ja", "xx", "Xxish").is_err(), "a language of the list");
-        assert!(with("en", "xx", "Xxish").is_err());
-        assert!(with("xx", "de", "Xxish").is_err(), "German's locale");
-        assert!(with("xx", "xx", "Deutsch").is_err(), "German's name");
+        assert!(with("zh-CN", "xx", "Xxish").is_err(), "a language of the list");
+        assert!(with("xx", "zh", "Xxish").is_err(), "Chinese's locale");
+        assert!(with("xx", "zh-CN", "Xxish").is_err(), "Chinese's code");
+        assert!(with("xx", "xx", "简体中文").is_err(), "Chinese's name");
         assert!(with("xx", "XX", "Xxish").is_err(), "upper case");
         assert!(with("xx", "", "Xxish").is_err());
     }
@@ -487,8 +487,8 @@ mod tests {
         .unwrap();
         std::fs::write(
             root.join("crates/x/locales/x.yml"),
-            "_version: 2\na.one:\n  en: One\n  zh-TW: 一\na.two:\n  en: \"Hi %{name}\"\n  zh-TW: 你好\n\
-             a.three:\n  en: Three\n  zh-TW: 三\n",
+            "_version: 2\na.one:\n  en: One\n  zh-CN: 一\na.two:\n  en: \"Hi %{name}\"\n  zh-CN: 你好\n\
+             a.three:\n  en: Three\n  zh-CN: 三\n",
         )
         .unwrap();
         let files = root.join("theirs");
@@ -519,7 +519,7 @@ mod tests {
                 "--out",
                 out.to_str().unwrap(),
                 "--with",
-                "zh-TW",
+                "zh-CN",
             ]),
         )
         .unwrap();
@@ -528,8 +528,8 @@ mod tests {
         let typos = std::fs::read_to_string(root.join(".typos.toml")).unwrap();
         assert!(typos.contains("(ja|de|xx): .*$"));
         let yml = std::fs::read_to_string(root.join("crates/x/locales/x.yml")).unwrap();
-        assert!(yml.contains("  zh-TW: 一\n  xx: Eins\n"), "{yml}");
-        assert!(yml.contains("  zh-TW: 三\n  xx: Drei\n"), "{yml}");
+        assert!(yml.contains("  zh-CN: 一\n  xx: Eins\n"), "{yml}");
+        assert!(yml.contains("  zh-CN: 三\n  xx: Drei\n"), "{yml}");
         assert!(
             !yml.contains("Hallo"),
             "their {{0}} is not our %{{name}}: {yml}"

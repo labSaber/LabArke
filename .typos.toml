@@ -2,13 +2,8 @@
 # so the list doesn't grow into something that lets real typos through.
 
 [default]
-# Translations in the locale files are other languages, not English typos (the English lines are
-# still checked).
-extend-ignore-re = [
-  "(?m)^  (ja|de|es|pt-BR|ru|fr|ko|th|vi|it|pl|uk): .*$",
-  # The installer's own lines in other languages (installer/arke.iss, `de.KeepSettings=...`)
-  "(?m)^(ja|de|es|ptbr|ru|fr|ko|th|vi|it|pl|uk)\\.[A-Za-z0-9]+=.*$",
-]
+# Only English and Simplified Chinese remain in the locale files and the installer, so no
+# other-language lines need to be skipped here.
 
 [default.extend-words]
 # Windows shell API: FOF_* flags of SHFILEOPSTRUCT, and the `fo` variable holding one
@@ -67,13 +62,6 @@ extend-exclude = [
   "crates/core/data/pinyin.txt",
   "crates/core/data/pinyin-more.txt",
   "third_party",
-  "README.ja.md",
-  "README.de.md",
-  "README.es.md",
-  "README.pt-BR.md",
-  "README.ru.md",
-  "README.fr.md",
-  "README.ko.md",
   "CONTRIBUTING.ja.md",
   "CONTRIBUTING.de.md",
   "CONTRIBUTING.es.md",

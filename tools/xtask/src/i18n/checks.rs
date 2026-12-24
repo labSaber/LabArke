@@ -103,13 +103,24 @@ pub(super) fn warnings(en: &str, text: &str) -> Vec<String> {
 mod tests {
     use super::*;
 
-    fn lang(code: &str) -> Rules {
-        Rules::from(arke_lang::find(code).unwrap())
+    /// Rules by shape, independent of which languages this build ships.
+    fn lang(shape: &str) -> Rules {
+        match shape {
+            "in-word" => Rules {
+                plural: Plural::OneOther,
+                keys: AccessKeys::InWord,
+            },
+            "after-text" => Rules {
+                plural: Plural::Single,
+                keys: AccessKeys::AfterText,
+            },
+            _ => unreachable!(),
+        }
     }
 
     #[test]
     fn a_text_has_the_variables_and_line_breaks_of_the_english_one() {
-        let de = lang("de");
+        let de = lang("in-word");
         assert!(problems("a.b", de, "Hi %{name}", "Hallo %{name}").is_empty());
         let lacks = problems("a.b", de, "Hi %{name}", "Hallo");
         assert_eq!(lacks, ["lacks %{name}"]);
@@ -123,7 +134,7 @@ mod tests {
 
     #[test]
     fn a_text_is_not_empty_unless_the_english_one_is_blank() {
-        let de = lang("de");
+        let de = lang("in-word");
         assert_eq!(problems("a.b", de, "Open", " "), ["is empty"]);
         assert!(problems("confirm.gap", de, " ", "").is_empty());
     }
@@ -132,7 +143,7 @@ mod tests {
     /// English one says "1 file"; one with two forms may not.
     #[test]
     fn count_in_a_one_text_is_for_the_languages_without_plural_forms() {
-        let (ja, de) = (lang("ja"), lang("de"));
+        let (ja, de) = (lang("after-text"), lang("in-word"));
         assert!(problems("x.done_one", ja, "1 file", "%{count} 個").is_empty());
         let other = problems("x.done_other", ja, "%{count} files", "個");
         assert_eq!(other, ["lacks %{count}"]);
@@ -142,10 +153,10 @@ mod tests {
 
     #[test]
     fn an_access_key_is_one_letter_or_a_dash() {
-        let (de, ja) = (lang("de"), lang("ja"));
+        let (de, ja) = (lang("in-word"), lang("after-text"));
         assert!(problems("access.copy", de, "C", "K").is_empty());
         assert!(problems("access.copy", de, "C", "-").is_empty());
-        assert!(problems("access.copy", lang("ru"), "C", "К").is_empty());
+        assert!(problems("access.copy", lang("in-word"), "C", "К").is_empty());
         assert_eq!(problems("access.copy", de, "C", "Ko").len(), 1);
         assert_eq!(problems("access.copy", de, "C", "").len(), 2);
         assert_eq!(problems("access.copy", de, "C", "(").len(), 1);
