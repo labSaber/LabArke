@@ -1,5 +1,5 @@
-//! Texts built into the exe compressed (`build.rs`): the interface texts of `locales/*.yml`, the
-//! changelogs and the license texts. Each is unpacked when something first asks for it.
+//! Texts built into the exe compressed (`build.rs`): the interface texts of `locales/*.yml` and
+//! the license texts. Each is unpacked when something first asks for it.
 //!
 //! The interface texts are one block per language plus one for the keys, which the languages
 //! share. Only the languages used are unpacked: the one shown, and English for a text it doesn't

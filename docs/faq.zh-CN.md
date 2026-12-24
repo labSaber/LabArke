@@ -1,9 +1,7 @@
 # 常见问题与已知限制
 
-[English](faq.md)
-
 大家反复问到的问题。每条都写了会发生什么、为什么、怎么办。这里没有的，使用问题请到
-[Discussions](https://github.com/Koimsurai/Arke/discussions)，设置 › 关于与更新 › 反馈问题 会开好一份附上版本和日志的问题回报。
+[Discussions](https://github.com/Koimsurai/Arke/discussions)，设置 › 关于 › 反馈问题与建议 会开好一份附上版本和日志的问题回报。
 
 ## 打开文件夹与 Win+E
 
@@ -13,8 +11,7 @@
 （Windows 从 2026 年底开始陆续推送的改动）。这种电脑上 Arke 仍然能接住 Win+E，但只在它运行时：请保持
 **设置 › 常规 › 关闭窗口后继续在后台运行** 打开。从通知区域退出 Arke 后，Win+E 会再打开文件资源管理器，这在这些电脑上是正常的。
 
-任务栏图标 Arke 不处理：请把文件资源管理器从任务栏取消固定，改固定 Arke。详细说明：
-[Arke 对系统做的更改](system-changes.md#open-folders-in-arke)（英文）。
+任务栏图标 Arke 不处理：请把文件资源管理器从任务栏取消固定，改固定 Arke。
 
 ### 在桌面双击文件夹，会闪一下文件资源管理器窗口
 
@@ -58,7 +55,6 @@ Arke 在另一个进程里读取其他程序的菜单项，这样慢或坏掉的
 
 没开搜索服务时，Arke 在运行期间靠监看文件夹保持索引最新，所以关闭期间的改动可能缺少。打开
 **设置 › 搜索 › 实时更新（后台服务）**：服务会读取每个 NTFS 磁盘的更改日志，Arke 一启动索引就是最新的。
-详细说明：[NTFS 更改日志](change-journal.md)（英文）。
 
 ## 设备与网络
 
@@ -67,7 +63,7 @@ Arke 在另一个进程里读取其他程序的菜单项，这样慢或坏掉的
 Arke 能像文件资源管理器一样把文件复制到手机和电子书阅读器，但有些设备通过 USB 只能读：iPhone、大部分相机和锁定的存储卡。
 这类设备做不到的操作，Arke 不会提供。Android 手机插上后，在 USB 通知里选**文件传输**；手机没解锁时只会显示部分文件夹，或一个都没有。
 
-## 安装与更新
+## 安装与日志
 
 ### Linux 上升级后，设置 › 关于 还是显示旧版本
 
@@ -79,4 +75,4 @@ Windows 是 `%LOCALAPPDATA%\Arke\arke.log`，Linux 是 `~/.local/state/arke/arke
 
 ### 这个下载是真的 Arke 吗？
 
-只有 [安全说明 › 官方下载](../SECURITY.md#official-downloads)（英文）列出的才是 Arke 的。其他地方的副本曾被发现夹带恶意软件。
+请只从 [LabArke 仓库](https://github.com/labSaber/LabArke) 或其注明的来源获取；其他地方的副本曾被发现夹带恶意软件。

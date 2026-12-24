@@ -3,8 +3,8 @@
 //! A preset is a list of existing Arke settings set to the defaults of another file manager, so
 //! someone moving from it finds Arke working the way they are used to. It sets exactly the fields
 //! of Settings that the same options in Settings set: nothing here is a setting of its own.
-//! Where each value comes from is in `docs/onboarding-presets.md`; only values the program's
-//! documentation, its source code or its well-known out-of-the-box behavior back are mapped, and
+//! Only values the program's documentation, its source code or its well-known out-of-the-box
+//! behavior back are mapped, and
 //! where Directory Opus and XYplorer (or Total Commander and Double Commander) may differ, the
 //! setting is left alone.
 //!
@@ -78,7 +78,7 @@ impl Source {
 }
 
 /// Windows 11 File Explorer. Extensions stay shown: Explorer hides them out of the box, but
-/// that is left out on purpose (`docs/onboarding-presets.md`).
+/// that is left out on purpose.
 const EXPLORER: &[Item] = &[
     Item::SingleClick(false),
     Item::Folders(FolderOrder::First),

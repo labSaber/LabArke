@@ -3,7 +3,7 @@
 //!
 //! It is hidden. It exists only in a process started with `ARKE_TEST_COMMANDS` set (the sender
 //! and the Arke it asks both need it), is no command of the palette or a setting, and is asked for
-//! through the integration API's channel (it is not in `docs/integration.md`):
+//! through the integration API's channel (not a public API command):
 //!
 //! ```text
 //! set ARKE_TEST_COMMANDS=1

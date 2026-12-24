@@ -12,8 +12,7 @@
 //!                                           below it with how std does (see `check_listing.rs`)
 //!   arke --no-resident [path]   don't use or become the resident process
 //!   arke --quit                 quit the resident process
-//!   arke --api <json>           an integration API request; prints the JSON reply (see `api.rs`
-//!                               and `docs/integration.md`)
+//!   arke --api <json>           an integration API request; prints the JSON reply (see `api.rs`)
 //!   arke --home                 what Win+E runs while "Open folders in Arke" is on: opens a window
 //!                               like starting Arke (Settings › "New windows open to")
 //!   arke --search <text>        a new window searching the whole computer for <text>

@@ -869,39 +869,25 @@ mod tests {
         assert_eq!(plain("a <!-- open"), "a <!-- open");
     }
 
-    /// The changelogs in the repo parse, every version is in all three, and the Chinese ones use
-    /// their own headings.
+    /// The Simplified Chinese changelog in the repo parses and uses its own headings.
     #[test]
     fn the_changelogs_in_the_repo_match() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-        let read = |lang: &str| {
-            parse_changelog(&std::fs::read_to_string(root.join(changelog_file(lang))).unwrap())
-        };
-        let en = read("en");
-        assert!(!en.is_empty());
-        for lang in &LANGS[1..] {
-            let other = read(lang);
-            let versions = |r: &[Release]| r.iter().map(|r| r.version.clone()).collect::<Vec<_>>();
-            assert_eq!(versions(&other), versions(&en), "{lang}");
-            for (a, b) in en.iter().zip(&other) {
-                let shape = |r: &Release| {
-                    r.blocks
-                        .iter()
-                        .map(|b| matches!(b, Block::Item(_)))
-                        .collect::<Vec<_>>()
-                };
-                assert_eq!(shape(b), shape(a), "{lang} {}: same items", a.version);
-                for block in &b.blocks {
-                    if let Block::Heading(h) = block {
-                        assert!(
-                            highlights_heading(lang) == h
-                                || [Bump::Major, Bump::Minor, Bump::Patch]
-                                    .iter()
-                                    .any(|k| k.heading(lang) == h),
-                            "{lang} {}: heading {h}",
-                            a.version
-                        );
-                    }
+        let zh = parse_changelog(
+            &std::fs::read_to_string(root.join(changelog_file("zh-CN"))).unwrap(),
+        );
+        assert!(!zh.is_empty());
+        for release in &zh {
+            for block in &release.blocks {
+                if let Block::Heading(h) = block {
+                    assert!(
+                        highlights_heading("zh-CN") == h
+                            || [Bump::Major, Bump::Minor, Bump::Patch]
+                                .iter()
+                                .any(|k| k.heading("zh-CN") == h),
+                        "zh-CN {}: heading {h}",
+                        release.version
+                    );
                 }
             }
         }

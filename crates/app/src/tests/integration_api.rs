@@ -1,4 +1,4 @@
-//! GPUI tests for the integration API (`api.rs`, `docs/integration.md`): the state a window
+//! GPUI tests for the integration API (`api.rs`): the state a window
 //! publishes, and `open` and `run` as the UI thread applies them. The `WM_COPYDATA` and Z-order
 //! parts need real windows and are left thin (`third_party/gpui-pre-windows`,
 //! `platform::sys::windows_front_to_back`).

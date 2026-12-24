@@ -11,8 +11,7 @@
 //! cargo xtask status                              next version, pending changes, and what the
 //!                                                 highlights still lack
 //! cargo xtask version                             bump version from changesets, write the three
-//!                                                 changelogs (CHANGELOG.md, .zh-TW.md, .zh-CN.md)
-//!                                                 and move the highlights' pictures into
+//!                                                 changelogs and move the highlights' pictures into
 //!                                                 crates/app/assets/whats_new
 //! cargo xtask release-version <stable|rc|nightly> [--number N]
 //!                                                 print the version a build would get
@@ -528,7 +527,7 @@ fn release_version(channel: &str, args: &[String]) -> Result<String> {
 /// nightly.
 fn release_notes(channel: &str, version: &str) -> String {
     if channel == "stable" {
-        let changelog = std::fs::read_to_string(root().join("CHANGELOG.md")).unwrap_or_default();
+        let changelog = std::fs::read_to_string(root().join("CHANGELOG.zh-CN.md")).unwrap_or_default();
         let head = format!("## {version}");
         if let Some(at) = changelog.find(&head) {
             let rest = &changelog[at + head.len()..];
@@ -637,7 +636,7 @@ fn cmd_change(args: &[String]) -> Result<()> {
     if let Some(media) = &media {
         println!(
             "its picture: {CHANGESET_MEDIA}/{media}.webp and {media}-dark.webp (the light and the \
-             dark theme's), each at most 500 KB; .changeset/README.md has the sizes"
+             dark theme's), each at most 500 KB"
         );
     }
     let missing: Vec<&str> = LANGS[1..]

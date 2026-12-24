@@ -1,6 +1,6 @@
 //! The integration API: one JSON interface for launchers and scripts (ALTRun, Listary, AutoHotkey,
-//! PowerShell) to read what Arke shows and ask it to open a folder or run a command. The format is
-//! documented in `docs/integration.md`; Arke has no code for any single tool.
+//! PowerShell) to read what Arke shows and ask it to open a folder or run a command. Arke has no
+//! code for any single tool.
 //!
 //! Two channels carry the same JSON:
 //! - A message sent to one of Arke's windows (Windows: `WM_COPYDATA` to an `ArkeWindow`, see
@@ -122,7 +122,7 @@ pub(crate) enum Request {
         limit: usize,
     },
     /// Tests only, and only with `ARKE_TEST_COMMANDS` set: every window draws again from nothing
-    /// (`fresh_redraw.rs`). Not in `docs/integration.md`.
+    /// (`fresh_redraw.rs`). Not part of the public API.
     FreshRedraw,
 }
 

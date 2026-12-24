@@ -2,7 +2,7 @@
 //! File Explorer's Continue does; what it grants, and which folders it leaves alone, is in
 //! `arke_platform::windows::folder_access`.
 //!
-//! - Arke itself never runs as administrator (`docs/what-arke-wont-do.md`). A separate, short run
+//! - Arke itself never runs as administrator. A separate, short run
 //!   of the same exe does the change after the system's permission prompt ([`run_cli`]):
 //!   `arke.exe --grant-folder-access <SID> "<folder>"`. It takes exactly those two arguments:
 //!   an account's SID (a local, domain or Microsoft Entra account, never a group such as

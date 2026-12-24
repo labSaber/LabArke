@@ -1,6 +1,6 @@
 # 更新日志
 
-由 `cargo xtask version` 根据 `.changeset/` 中的文件生成；英文版是 [CHANGELOG.md](CHANGELOG.md)。
+由 `cargo xtask version` 根据 `.changeset/` 中的文件生成。
 
 ## 0.14.2 (2026-12-22)
 

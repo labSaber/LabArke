@@ -530,7 +530,7 @@ fn the_routing_fs_passes_everything_on() {
     );
 }
 
-/// Controls come from `arke_ui::components` (`docs/design.md`): a function in the app named like
+/// Controls come from `arke_ui::components`: a function in the app named like
 /// a control (`...button`, `...toggle`, `...switch`, `...checkbox`, `...card`, `...chip`,
 /// `...menu_row`, `...dialog_button`, `...keycap`, `...segment`) that returns an element draws
 /// one of the components, or is listed in `STAYS_LOCAL` with the reason it stays local. A new

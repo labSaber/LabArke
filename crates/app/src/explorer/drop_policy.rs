@@ -57,8 +57,8 @@
 //! [`DragDefault`] is what a drag with no key does. [`DragDefault::Explorer`] (the default) follows
 //! the volume rule above. [`DragDefault::Copy`] always copies, as Total Commander and Double
 //! Commander do; Shift still moves. It is the setting `drag_default`, which the setup guide's
-//! Total / Double Commander preset sets to [`DragDefault::Copy`] (`onboarding.rs`, with its basis
-//! in `docs/onboarding-presets.md`); Settings has no row for it yet.
+//! Total / Double Commander preset sets to [`DragDefault::Copy`] (`onboarding.rs`); Settings has
+//! no row for it yet.
 //!
 //! # The shelf
 //!
