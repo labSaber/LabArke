@@ -1,5 +1,4 @@
 _version: 2
-
 start.too_old:
   en: "This version of Windows is too old for Arke. It needs Windows 10 version 1809, Windows Server 2019 or later."
   zh-CN: "此 Windows 版本太旧，无法运行 Arke。需要 Windows 10 1809、Windows Server 2019 或更新的版本。"

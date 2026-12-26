@@ -1,5 +1,4 @@
 _version: 2
-
 confirm.recycle_title_trash:
   en: "Move to Trash?"
   zh-CN: "移到回收站？"

@@ -1,5 +1,4 @@
 _version: 2
-
 remote.no_host:
   en: "Can't find the server %{host}"
   zh-CN: "找不到服务器 %{host}"
