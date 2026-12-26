@@ -46,9 +46,6 @@ onboarding.takeover_folders_desc:
 onboarding.takeover_all:
   en: "Also Win+E"
   zh-CN: "包括 Win+E"
-onboarding.takeover_all_desc:
-  en: "Win+E and the File Explorer icon open Arke too"
-  zh-CN: "Win+E 和任务栏的文件资源管理器也打开 Arke"
 
 
 onboarding.background_needed:

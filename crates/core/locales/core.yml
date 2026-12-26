@@ -204,6 +204,12 @@ archive.encrypted:
 archive.wrong_password:
   en: The password is incorrect
   zh-CN: 密码不正确
+archive.locked:
+  en: "Arke can't unlock %{format} files that have a password"
+  zh-CN: "Arke 无法解开有密码的 %{format} 文件"
+archive.unreadable:
+  en: "Arke can't read this %{format} file"
+  zh-CN: "Arke 无法读取这个 %{format} 文件"
 archive.unsupported_method:
   en: "Compressed with %{method}, which Arke can't read"
   zh-CN: "以 %{method} 压缩，Arke 无法读取"

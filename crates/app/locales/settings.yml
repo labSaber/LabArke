@@ -261,6 +261,9 @@ menuorder.shown:
 menuorder.add_line:
   en: "Add separator"
   zh-CN: "添加分隔线"
+menuorder.no_line:
+  en: "A separator goes between two items. Select one that has another right below it"
+  zh-CN: "分隔线要放在两个项目之间，请选择下面紧接着另一个项目的项目"
 menuorder.line:
   en: "Separator"
   zh-CN: "分隔线"
@@ -858,11 +861,11 @@ settings.single_window_desc:
   en: "Folders opened from elsewhere open as tabs, not new windows"
   zh-CN: "从别处打开的文件夹加为标签页，不另开窗口"
 settings.win_e:
-  en: "Win+E and the File Explorer icon open Arke too"
-  zh-CN: "Win+E 和文件资源管理器图标也打开 Arke"
+  en: "Win+E opens Arke too"
+  zh-CN: "Win+E 也打开 Arke"
 settings.win_e_desc:
-  en: "Off: File Explorer you start yourself stays File Explorer"
-  zh-CN: "关闭时，自己打开的文件资源管理器仍是文件资源管理器"
+  en: "The File Explorer icon too, on PCs where Windows allows it"
+  zh-CN: "文件资源管理器图标也会，但有些电脑的 Windows 不允许"
 settings.nav_scope:
   en: "Back and forward"
   zh-CN: "上一页／下一页"
@@ -936,8 +939,8 @@ settings.folder_sizes_desc:
   en: "Local drives only"
   zh-CN: "仅限本地磁盘"
 settings.about:
-  en: About
-  zh-CN: 关于
+  en: "About"
+  zh-CN: "关于"
 settings.about_tagline:
   en: A fast file explorer for Windows
   zh-CN: 快速的 Windows 文件管理器

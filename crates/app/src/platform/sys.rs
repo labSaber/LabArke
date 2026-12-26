@@ -71,6 +71,12 @@ pub(crate) use super::windows::text::{
     resolve_indirect as resolve_indirect_string,
 };
 
+// The encoding of the system's language, for bytes that say none (`None`: UTF-8, or not known)
+#[cfg(not(windows))]
+pub(crate) use super::port::sys::ansi_encoding;
+#[cfg(windows)]
+pub(crate) use super::windows::text::ansi_encoding;
+
 // Locale
 #[cfg(not(windows))]
 pub(crate) use super::port::sys::{
@@ -257,6 +263,13 @@ pub(crate) use super::windows::{
 pub(crate) use super::port::sys::{drop_allows, show_drop_effect};
 #[cfg(windows)]
 pub(crate) use super::windows::{drop_allows, show_drop_effect};
+// Drags from other programs: whether a drop where the cursor is can start before the files are
+// there (while a drag move is handled), and asking for them in the background as it is dropped
+// (`None`: they are there, or this drop can't wait)
+#[cfg(not(windows))]
+pub(crate) use super::port::sys::{files_after_drop, let_drop_wait};
+#[cfg(windows)]
+pub(crate) use super::windows::late_drop::{files_after_drop, let_drop_wait};
 // Drags from other programs: whether the one under way is made with the right button, whose drop
 // asks what to do (false with no such drag)
 #[cfg(not(windows))]
@@ -405,11 +418,11 @@ pub(crate) use super::port::sys::{
 };
 #[cfg(windows)]
 pub(crate) use super::windows::process::{
-    Crash, allow_foreground, as_background_helper, attach_parent_console, cap_working_set,
-    end_with_arke, gpu_memory, has_visible_window, keep_stdio_private, lift_working_set_cap,
-    memory_use, on_crash, private_working_set, process_running, resource_counts,
-    set_background_priority, set_memory_priority_low,
-    trim_working_set, without_any_console, without_console,
+    Crash, allow_foreground, attach_parent_console, cap_working_set, end_with_arke, gpu_memory,
+    has_visible_window, keep_stdio_private, lift_working_set_cap, memory_use, on_crash,
+    private_working_set, process_running, resource_counts, set_background_priority,
+    set_memory_priority_low, start_background_helper, trim_working_set, without_any_console,
+    without_console,
 };
 /// The private working set and the video memory this process uses, for the problem report's
 /// memory line: not read where the system has no such counters.
