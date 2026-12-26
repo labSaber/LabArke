@@ -6,9 +6,9 @@
 //!
 //!   cargo run -p genicon
 //!
-//! Reads `crates/app/assets/brand/arke.svg` (large sizes) and `arke-small.svg` (40 px and below),
-//! both embedding the Windows 11 File Explorer icon as a PNG (rendered via resvg's
-//! `raster-images` feature), and writes
+//! Reads `crates/app/assets/brand/arke.svg` (large sizes, detailed) and `arke-small.svg` (40 px
+//! and below: solid, no gradients or shadows, aligned to a 32 px grid so the taskbar and
+//! notification area stay crisp), and writes
 //! - `crates/app/assets/brand/arke.ico`: the exe icon (taskbar, title bar, Explorer), multi-size
 //! - `crates/app/assets/brand/arke-32.png`: the sidebar mark (16 px at 2x, small design)
 //! - `crates/app/assets/brand/arke-96.png`: the About page mark (48 px at 2x)
